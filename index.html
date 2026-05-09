@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Vocab Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f1a;
+    --surface: #161929;
+    --surface2: #1e2336;
+    --border: rgba(255,255,255,0.08);
+    --accent: #6ee7b7;
+    --accent2: #818cf8;
+    --text: #f0f4ff;
+    --muted: #8b91b0;
+    --correct-bg: #0d2e23;
+    --correct-border: #6ee7b7;
+    --correct-text: #6ee7b7;
+    --wrong-bg: #2e0d0d;
+    --wrong-border: #f87171;
+    --wrong-text: #f87171;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: 0;
+  }
+
+  /* Subtle background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(99,102,241,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(110,231,183,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 32px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .score-badge {
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    border-radius: 99px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .score-badge b { color: var(--accent); }
+
+  /* Mode selector */
+  .mode-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    border: 0.5px solid var(--border);
+  }
+
+  .mode-btn {
+    flex: 1;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 4px;
+    font-size: 11px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .mode-btn.active {
+    background: var(--surface2);
+    color: var(--accent);
+    border: 0.5px solid rgba(110,231,183,0.3);
+  }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 18px; }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    opacity: 0.6;
+  }
+
+  .q-type-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+
+  /* Choices */
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 14px;
+    font-family: 'Sora', sans-serif;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    line-height: 1.4;
+  }
+
+  .choice-btn:active:not(:disabled) { transform: scale(0.98); }
+  .choice-btn:hover:not(:disabled) {
+    background: var(--surface2);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  .choice-letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+
+  .choice-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+  }
+  .choice-btn.correct .choice-letter {
+    background: rgba(110,231,183,0.2);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+  }
+
+  .choice-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+  .choice-btn.wrong .choice-letter {
+    background: rgba(248,113,113,0.2);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+
+  .choice-btn:disabled { cursor: default; }
+
+  /* Feedback */
+  .feedback {
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    padding: 4px 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .feedback.show { opacity: 1; }
+  .feedback.ok { color: var(--accent); }
+  .feedback.no { color: var(--wrong-text); }
+
+  /* Next button */
+  .next-btn {
+    display: none;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent2), #4f46e5);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Sora', sans-serif;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .next-btn:active { transform: scale(0.98); opacity: 0.9; }
+
+  /* Result screen */
+  .result-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+    padding: 32px 16px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .result-emoji { font-size: 56px; margin-bottom: 20px; line-height: 1; }
+
+  .result-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .result-score {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+    line-height: 1.1;
+  }
+
+  .result-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .result-bar-wrap {
+    width: 100%;
+    max-width: 280px;
+    margin-bottom: 32px;
+  }
+
+  .result-bar-track {
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .result-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .result-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .restart-btn {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'Sora', sans-serif;
+    padding: 14px 40px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .restart-btn:active { transform: scale(0.97); background: var(--surface2); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo">Vocab<span>.</span></div>
+    <div class="score-badge">Score: <b id="scoreDisplay">0</b>/<span id="totalDisplay">0</span></div>
+  </div>
+
+  <div class="mode-row">
+    <button class="mode-btn active" onclick="setMode('def2word')">Def → Word</button>
+    <button class="mode-btn" onclick="setMode('word2def')">Word → Def</button>
+    <button class="mode-btn" onclick="setMode('mixed')">Mixed</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="qCounter">Question 1 of 20</span>
+      <span id="pctLabel">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="q-type-label" id="qTypeLabel">What word matches this definition?</div>
+    <div class="question-text" id="questionText">Loading...</div>
+  </div>
+
+  <div class="choices" id="choices"></div>
+
+  <div class="feedback" id="feedback"></div>
+  <button class="next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
+
+  <!-- Result screen -->
+  <div class="result-screen" id="resultScreen">
+    <div class="result-emoji" id="resultEmoji">🎉</div>
+    <div class="result-title" id="resultTitle">Well done!</div>
+    <div class="result-score" id="resultScore">0/20</div>
+    <div class="result-sub" id="resultSub">Keep it up!</div>
+    <div class="result-bar-wrap">
+      <div class="result-label"><span>Accuracy</span><span id="resultPct">0%</span></div>
+      <div class="result-bar-track"><div class="result-bar-fill" id="resultBarFill" style="width:0%"></div></div>
+    </div>
+    <button class="restart-btn" onclick="startQuiz()">Play again</button>
+  </div>
+
+</div>
+
+<script>
+const words = [
+  ["accomplice","a person who joins with another in carrying out some plan"],
+  ["adamant","impervious to pleas, persuasion, requests, or reason"],
+  ["aloof","distant, cold, or detached in manner"],
+  ["ambivalent","uncertain or unable to decide about what course to follow"],
+  ["amorphous","having no definite form or distinct shape"],
+  ["annihilate","kill in large numbers"],
+  ["apathy","an absence of emotion or enthusiasm"],
+  ["arduous","characterized by effort to the point of exhaustion"],
+  ["audacious","disposed to venture or take risks"],
+  ["awe","an overwhelming feeling of wonder or admiration"],
+  ["barren","providing no shelter or sustenance"],
+  ["bedlam","a state of extreme confusion and disorder"],
+  ["behemoth","someone or something that is abnormally large and powerful"],
+  ["belligerent","characteristic of an enemy or one eager to fight"],
+  ["bequeath","leave or give, especially by will after one's death"],
+  ["catharsis","purging of emotional tensions"],
+  ["colloquial","characteristic of informal spoken language or conversation"],
+  ["contemporaneous","occurring in the same period of time"],
+  ["deleterious","harmful to living things"],
+  ["detrimental","causing harm or injury"],
+  ["diabolical","showing cunning or ingenuity or wickedness"],
+  ["dissipate","cause to separate and go in different directions"],
+  ["docile","willing to be taught or led or supervised or directed"],
+  ["dubious","fraught with uncertainty or doubt"],
+  ["dwindle","become smaller or lose substance"],
+  ["effervescent","marked by high spirits or excitement"],
+  ["egotistical","having an inflated idea of one's own importance"],
+  ["enigma","something that baffles understanding and cannot be explained"],
+  ["ephemeral","anything short-lived, as an insect that lives only for a day"],
+  ["euphemism","an inoffensive expression substituted for an offensive one"],
+  ["euphoria","a feeling of great elation"],
+  ["exacerbate","make worse"],
+  ["exorbitant","greatly exceeding bounds of reason or moderation"],
+  ["extemporaneous","with little or no preparation or forethought"],
+  ["fallacy","a misconception resulting from incorrect reasoning"],
+  ["feign","give a false appearance of"],
+  ["flabbergasted","as if struck dumb with astonishment and surprise"],
+  ["forlorn","marked by or showing hopelessness"],
+  ["furtive","secret and sly"],
+  ["halcyon","idyllically calm and peaceful; suggesting happy tranquility"],
+  ["hearsay","gossip passed around by word of mouth"],
+  ["hiatus","an interruption in the intensity or amount of something"],
+  ["hoax","something intended to deceive"],
+  ["hysteria","state of violent mental agitation"],
+  ["idyllic","charmingly simple and serene"],
+  ["impromptu","without advance preparation"],
+  ["infamous","known widely and usually unfavorably"],
+  ["jeopardize","pose a threat to; present a danger to"],
+  ["juxtapose","place side by side"],
+  ["kindle","cause to start burning"],
+  ["laconic","brief and to the point"],
+  ["lethargic","deficient in alertness or activity"],
+  ["loquacious","full of trivial conversation; talkative"],
+  ["malaise","a feeling of mild sickness or depression"],
+  ["melancholy","characterized by or causing or expressing sadness"],
+  ["mirage","optical illusion"],
+  ["mnemonic","of or relating to the practice of aiding the memory"],
+  ["monotonous","sounded or spoken in a tone unvarying in pitch"],
+  ["mundane","found in the ordinary course of events"],
+  ["myriad","a large indefinite number"],
+  ["naive","marked by or showing unaffected simplicity; innocent"],
+  ["noble","having high or elevated character"],
+  ["nonchalant","marked by casual unconcern or indifference"],
+  ["notion","a vague idea in which some confidence is placed"],
+  ["oblivious","lacking conscious awareness of"],
+  ["odyssey","a long wandering and eventful journey"],
+  ["omnipotent","having unlimited power"],
+  ["opaque","not transmitting or reflecting light or radiant energy"],
+  ["ornithologist","a scientist who studies birds"],
+  ["patriotism","love of country and willingness to sacrifice for it"],
+  ["philanthropist","someone who makes charitable donations"],
+  ["poignant","keenly distressing to the mind or feelings"],
+  ["pristine","completely free from dirt or contamination; clear"],
+  ["queue","form a line or stand in line"],
+  ["rampant","occurring or increasing in an unrestrained way"],
+  ["rapport","a relationship of mutual understanding between people"],
+  ["rendezvous","a meeting place; tryst"],
+  ["sacrilegious","grossly irreverent toward what is considered holy"],
+  ["satirical","exposing human folly to ridicule"],
+  ["scrupulous","characterized by extreme care and great effort"],
+  ["solace","comfort offered to one who is disappointed or miserable"],
+  ["sporadic","recurring in scattered or unpredictable instances"],
+  ["squander","spend extravagantly"],
+  ["supersede","take the place or move into the position of"],
+  ["surreal","characterized by fantastic and incongruous imagery"],
+  ["tantamount","being essentially equal to something"],
+  ["threshold","the entrance for passing through a room or building"],
+  ["tranquility","a state of peace and quiet"],
+  ["tremulous","quivering as from weakness or fear"],
+  ["tyranny","dominance through threat of punishment and violence"],
+  ["ubiquitous","being present everywhere at once"],
+  ["unanimous","in complete agreement"],
+  ["unfathomable","resembling an abyss in depth; so deep as to be immeasurable"],
+  ["unscathed","not injured"],
+  ["vague","lacking clarity or distinctness"],
+  ["verbatim","using exactly the same words"],
+  ["vivid","evoking lifelike images within the mind"],
+  ["wayward","resistant to guidance or discipline"],
+  ["wither","shrink, as with a loss of moisture"],
+  ["wrath","intense anger"],
+  ["yearning","prolonged unfulfilled desire or need"],
+  ["yonder","distant but within sight"],
+  ["zealous","passionate or enthusiastic"],
+  ["zest","vigorous and enthusiastic enjoyment"],
+  ["zippy","fast or lively"]
+];
+
+const TOTAL = 20;
+const LETTERS = ['A','B','C','D'];
+let mode = 'def2word', deck = [], qi = 0, score = 0, answered = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.mode-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['def2word','word2def','mixed'][i]===m);
+  });
+  startQuiz();
+}
+
+function startQuiz() {
+  deck = shuffle(words).slice(0, TOTAL);
+  qi = 0; score = 0; answered = false;
+  document.getElementById('resultScreen').style.display = 'none';
+  document.querySelector('.question-card').style.display = '';
+  document.getElementById('choices').style.display = '';
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('nextBtn').style.display = 'none';
+  renderQ();
+}
+
+function renderQ() {
+  if(qi >= TOTAL) { showResult(); return; }
+  const pct = Math.round(qi/TOTAL*100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('pctLabel').textContent = pct + '%';
+  document.getElementById('qCounter').textContent = `Question ${qi+1} of ${TOTAL}`;
+  document.getElementById('scoreDisplay').textContent = score;
+  document.getElementById('totalDisplay').textContent = qi;
+
+  const [word, def] = deck[qi];
+  const useMode = mode==='mixed' ? (Math.random()<0.5?'def2word':'word2def') : mode;
+  const isD2W = useMode==='def2word';
+  const question = isD2W ? def : word;
+  const correctAnswer = isD2W ? word : def;
+  const distractors = shuffle(words.filter(w=>w[0]!==word)).slice(0,3).map(w=>isD2W?w[0]:w[1]);
+  const choices = shuffle([correctAnswer, ...distractors]);
+
+  document.getElementById('qTypeLabel').textContent = isD2W ? 'What word matches this definition?' : 'What is the definition of:';
+  document.getElementById('questionText').textContent = question;
+
+  const choicesEl = document.getElementById('choices');
+  choicesEl.innerHTML = '';
+  choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-letter">${LETTERS[i]}</span><span>${c}</span>`;
+    btn.onclick = () => pick(btn, c, correctAnswer);
+    choicesEl.appendChild(btn);
+  });
+
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('nextBtn').style.display = 'none';
+  answered = false;
+}
+
+function pick(btn, chosen, correct) {
+  if(answered) return;
+  answered = true;
+  const isCorrect = chosen === correct;
+  if(isCorrect) score++;
+
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  document.querySelectorAll('.choice-btn').forEach(b => {
+    b.disabled = true;
+    if(b.querySelector('span:last-child').textContent === correct) b.classList.add('correct');
+  });
+
+  const fb = document.getElementById('feedback');
+  fb.textContent = isCorrect ? '✓ Correct!' : `✗ The answer is: "${correct}"`;
+  fb.className = 'feedback show ' + (isCorrect ? 'ok' : 'no');
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.textContent = qi+1 < TOTAL ? 'Next →' : 'See Results →';
+  nextBtn.style.display = 'block';
+
+  document.getElementById('scoreDisplay').textContent = score;
+  document.getElementById('totalDisplay').textContent = qi+1;
+}
+
+function nextQ() { qi++; renderQ(); }
+
+function showResult() {
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('pctLabel').textContent = '100%';
+  document.querySelector('.question-card').style.display = 'none';
+  document.getElementById('choices').style.display = 'none';
+  document.getElementById('feedback').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const pct = Math.round(score/TOTAL*100);
+  const rs = document.getElementById('resultScreen');
+  rs.style.display = 'flex';
+
+  document.getElementById('resultEmoji').textContent = pct>=90?'🏆':pct>=70?'🎉':pct>=50?'👍':'📚';
+  document.getElementById('resultTitle').textContent = pct>=90?'Outstanding!':pct>=70?'Great job!':pct>=50?'Good effort!':'Keep studying!';
+  document.getElementById('resultScore').textContent = `${score}/${TOTAL}`;
+  document.getElementById('resultSub').textContent = `You answered ${pct}% correctly`;
+  document.getElementById('resultPct').textContent = pct + '%';
+
+  setTimeout(() => {
+    document.getElementById('resultBarFill').style.width = pct + '%';
+  }, 100);
+
+  document.getElementById('feedback').style.display = '';
+}
+
+startQuiz();
+</script>
+</body>
+</html>
