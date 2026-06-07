@@ -3,410 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Vocab Quiz</title>
+<title>Civil Service Reviewer</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #0d0f1a;
-    --surface: #161929;
-    --surface2: #1e2336;
-    --border: rgba(255,255,255,0.08);
-    --accent: #6ee7b7;
-    --accent2: #818cf8;
-    --text: #f0f4ff;
-    --muted: #8b91b0;
-    --correct-bg: #0d2e23;
-    --correct-border: #6ee7b7;
-    --correct-text: #6ee7b7;
-    --wrong-bg: #2e0d0d;
-    --wrong-border: #f87171;
-    --wrong-text: #f87171;
-    --radius: 16px;
-    --radius-sm: 10px;
+    --bg: #0d0f1a; --surface: #161929; --surface2: #1e2336;
+    --border: rgba(255,255,255,0.08); --accent: #6ee7b7; --accent2: #818cf8;
+    --text: #f0f4ff; --muted: #8b91b0;
+    --correct-bg: #0d2e23; --correct-border: #6ee7b7; --correct-text: #6ee7b7;
+    --wrong-bg: #2e0d0d; --wrong-border: #f87171; --wrong-text: #f87171;
+    --radius: 16px; --radius-sm: 10px;
   }
-
-  html, body {
-    height: 100%;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Sora', sans-serif;
-    -webkit-tap-highlight-color: transparent;
-    overscroll-behavior: none;
-  }
-
-  body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
-    padding: 0;
-  }
-
-  /* Subtle background texture */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(99,102,241,0.12) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(110,231,183,0.08) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .app {
-    position: relative;
-    z-index: 1;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    max-width: 480px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 20px 16px 32px;
-  }
-
-  /* Header */
-  .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-
-  .logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 22px;
-    color: var(--text);
-    letter-spacing: -0.3px;
-  }
-
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Sora', sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+  body { display: flex; flex-direction: column; min-height: 100dvh; }
+  body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse 80% 50% at 20% 0%, rgba(99,102,241,0.12) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 80% 100%, rgba(110,231,183,0.08) 0%, transparent 60%); pointer-events: none; z-index: 0; }
+  .app { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; max-width: 560px; width: 100%; margin: 0 auto; padding: 16px 16px 32px; }
+  .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 21px; color: var(--text); }
   .logo span { color: var(--accent); }
-
-  .score-badge {
-    background: var(--surface2);
-    border: 0.5px solid var(--border);
-    border-radius: 99px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-  }
-
+  .score-badge { background: var(--surface2); border: 0.5px solid var(--border); border-radius: 99px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: var(--muted); }
   .score-badge b { color: var(--accent); }
-
-  /* Mode selector */
-  .mode-row {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 18px;
-    background: var(--surface);
-    border-radius: var(--radius-sm);
-    padding: 4px;
-    border: 0.5px solid var(--border);
-  }
-
-  .mode-btn {
-    flex: 1;
-    border: none;
-    border-radius: 7px;
-    padding: 8px 4px;
-    font-size: 11px;
-    font-family: 'Sora', sans-serif;
-    font-weight: 500;
-    cursor: pointer;
-    background: transparent;
-    color: var(--muted);
-    transition: all 0.2s;
-  }
-
-  .mode-btn.active {
-    background: var(--surface2);
-    color: var(--accent);
-    border: 0.5px solid rgba(110,231,183,0.3);
-  }
-
-  /* Progress */
-  .progress-wrap { margin-bottom: 18px; }
-
-  .progress-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-
-  .progress-track {
-    height: 4px;
-    background: var(--surface2);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent2), var(--accent));
-    border-radius: 99px;
-    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
-  }
-
-  /* Question card */
-  .question-card {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px 20px;
-    margin-bottom: 16px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .question-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent2), var(--accent));
-    opacity: 0.6;
-  }
-
-  .q-type-label {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .question-text {
-    font-family: 'DM Serif Display', serif;
-    font-size: 19px;
-    line-height: 1.4;
-    color: var(--text);
-  }
-
-  /* Choices */
-  .choices { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-
-  .choice-btn {
-    width: 100%;
-    text-align: left;
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    font-size: 14px;
-    font-family: 'Sora', sans-serif;
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, transform 0.1s;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    line-height: 1.4;
-  }
-
+  .cat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 5px; }
+  .subject-tabs { display: flex; gap: 6px; margin-bottom: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .subject-tabs::-webkit-scrollbar { display: none; }
+  .subject-tab { flex-shrink: 0; border: 0.5px solid var(--border); border-radius: 99px; padding: 7px 13px; font-size: 12px; font-family: 'Sora', sans-serif; font-weight: 500; cursor: pointer; background: var(--surface); color: var(--muted); transition: all 0.2s; white-space: nowrap; }
+  .subject-tab.active { background: linear-gradient(135deg, rgba(129,140,248,0.25), rgba(110,231,183,0.15)); color: var(--accent); border-color: rgba(110,231,183,0.4); }
+  .mode-row { display: flex; gap: 6px; background: var(--surface); border-radius: var(--radius-sm); padding: 4px; border: 0.5px solid var(--border); margin-top: 10px; margin-bottom: 14px; }
+  .mode-btn { flex: 1; border: none; border-radius: 7px; padding: 8px 4px; font-size: 11px; font-family: 'Sora', sans-serif; font-weight: 500; cursor: pointer; background: transparent; color: var(--muted); transition: all 0.2s; white-space: nowrap; }
+  .mode-btn.active { background: var(--surface2); color: var(--accent); border: 0.5px solid rgba(110,231,183,0.3); }
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+  .progress-track { height: 4px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 99px; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .question-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 20px 18px; margin-bottom: 12px; position: relative; overflow: hidden; }
+  .question-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent2), var(--accent)); opacity: 0.6; }
+  .q-type-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; }
+  .question-text { font-family: 'DM Serif Display', serif; font-size: 18px; line-height: 1.45; color: var(--text); }
+  .analogy-blank { color: var(--accent); border-bottom: 2px solid var(--accent); padding: 0 4px; font-style: italic; }
+  .choices { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+  .choice-btn { width: 100%; text-align: left; background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 13px 16px; font-size: 14px; font-family: 'Sora', sans-serif; color: var(--text); cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.1s; display: flex; align-items: center; gap: 12px; line-height: 1.4; }
   .choice-btn:active:not(:disabled) { transform: scale(0.98); }
-  .choice-btn:hover:not(:disabled) {
-    background: var(--surface2);
-    border-color: rgba(255,255,255,0.15);
-  }
-
-  .choice-letter {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--surface2);
-    border: 0.5px solid var(--border);
-    font-size: 12px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--muted);
-    transition: all 0.15s;
-  }
-
-  .choice-btn.correct {
-    background: var(--correct-bg);
-    border-color: var(--correct-border);
-    color: var(--correct-text);
-  }
-  .choice-btn.correct .choice-letter {
-    background: rgba(110,231,183,0.2);
-    border-color: var(--correct-border);
-    color: var(--correct-text);
-  }
-
-  .choice-btn.wrong {
-    background: var(--wrong-bg);
-    border-color: var(--wrong-border);
-    color: var(--wrong-text);
-  }
-  .choice-btn.wrong .choice-letter {
-    background: rgba(248,113,113,0.2);
-    border-color: var(--wrong-border);
-    color: var(--wrong-text);
-  }
-
+  .choice-btn:hover:not(:disabled) { background: var(--surface2); border-color: rgba(255,255,255,0.15); }
+  .choice-letter { width: 26px; height: 26px; border-radius: 50%; background: var(--surface2); border: 0.5px solid var(--border); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--muted); transition: all 0.15s; }
+  .choice-btn.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+  .choice-btn.correct .choice-letter { background: rgba(110,231,183,0.2); border-color: var(--correct-border); color: var(--correct-text); }
+  .choice-btn.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-text); }
+  .choice-btn.wrong .choice-letter { background: rgba(248,113,113,0.2); border-color: var(--wrong-border); color: var(--wrong-text); }
   .choice-btn:disabled { cursor: default; }
-
-  /* Feedback */
-  .feedback {
-    min-height: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-    padding: 4px 0;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
+  .feedback { min-height: 20px; font-size: 13px; font-weight: 600; text-align: center; padding: 4px 0; opacity: 0; transition: opacity 0.2s; }
   .feedback.show { opacity: 1; }
   .feedback.ok { color: var(--accent); }
   .feedback.no { color: var(--wrong-text); }
-
-  /* Next button */
-  .next-btn {
-    display: none;
-    width: 100%;
-    padding: 16px;
-    background: linear-gradient(135deg, var(--accent2), #4f46e5);
-    border: none;
-    border-radius: var(--radius-sm);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    font-family: 'Sora', sans-serif;
-    cursor: pointer;
-    margin-top: 8px;
-    transition: opacity 0.15s, transform 0.1s;
-  }
+  .next-btn { display: none; width: 100%; padding: 15px; background: linear-gradient(135deg, var(--accent2), #4f46e5); border: none; border-radius: var(--radius-sm); color: #fff; font-size: 15px; font-weight: 600; font-family: 'Sora', sans-serif; cursor: pointer; margin-top: 8px; transition: opacity 0.15s, transform 0.1s; }
   .next-btn:active { transform: scale(0.98); opacity: 0.9; }
-
-  /* Result screen */
-  .result-screen {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    text-align: center;
-    padding: 32px 16px;
-    animation: fadeIn 0.4s ease;
-  }
-
+  .hint-box { display: none; background: rgba(129,140,248,0.08); border: 0.5px solid rgba(129,140,248,0.3); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+  .hint-box.show { display: block; }
+  .hint-box strong { color: var(--accent2); }
+  .meaning-box { padding: 12px 14px; }
+  .wrong-meaning, .correct-meaning { font-size: 13px; line-height: 1.5; padding: 7px 10px; border-radius: 8px; margin-bottom: 6px; }
+  .wrong-meaning:last-child, .correct-meaning:last-child { margin-bottom: 0; }
+  .wrong-meaning { background: rgba(248,113,113,0.08); border-left: 3px solid var(--wrong-border); color: var(--text); }
+  .correct-meaning { background: rgba(110,231,183,0.08); border-left: 3px solid var(--correct-border); color: var(--text); }
+  .wrong-meaning strong { color: var(--wrong-text); }
+  .correct-meaning strong { color: var(--correct-text); }
+  .wm-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-right: 4px; display: block; margin-bottom: 2px; }
+  .result-screen { display: none; flex-direction: column; align-items: center; justify-content: center; flex: 1; text-align: center; padding: 32px 16px; animation: fadeIn 0.4s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-
   .result-emoji { font-size: 56px; margin-bottom: 20px; line-height: 1; }
-
-  .result-title {
-    font-family: 'DM Serif Display', serif;
-    font-size: 28px;
-    margin-bottom: 10px;
-    color: var(--text);
-  }
-
-  .result-score {
-    font-size: 48px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 4px;
-    line-height: 1.1;
-  }
-
-  .result-sub {
-    font-size: 14px;
-    color: var(--muted);
-    margin-bottom: 32px;
-  }
-
-  .result-bar-wrap {
-    width: 100%;
-    max-width: 280px;
-    margin-bottom: 32px;
-  }
-
-  .result-bar-track {
-    height: 8px;
-    background: var(--surface2);
-    border-radius: 99px;
-    overflow: hidden;
-    margin-top: 8px;
-  }
-
-  .result-bar-fill {
-    height: 100%;
-    border-radius: 99px;
-    background: linear-gradient(90deg, var(--accent2), var(--accent));
-    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
-  }
-
-  .result-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .restart-btn {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 500;
-    font-family: 'Sora', sans-serif;
-    padding: 14px 40px;
-    cursor: pointer;
-    transition: background 0.15s, transform 0.1s;
-  }
-
+  .result-title { font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 10px; color: var(--text); }
+  .result-score { font-size: 48px; font-weight: 700; color: var(--accent); margin-bottom: 4px; line-height: 1.1; }
+  .result-sub { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+  .result-bar-wrap { width: 100%; max-width: 280px; margin-bottom: 32px; }
+  .result-bar-track { height: 8px; background: var(--surface2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .result-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent2), var(--accent)); transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+  .result-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .restart-btn { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 15px; font-weight: 500; font-family: 'Sora', sans-serif; padding: 14px 40px; cursor: pointer; transition: background 0.15s, transform 0.1s; }
   .restart-btn:active { transform: scale(0.97); background: var(--surface2); }
+
+  /* Formula Reference */
+  .formula-screen { display: none; flex-direction: column; gap: 12px; padding-bottom: 20px; animation: fadeIn 0.3s ease; }
+  .formula-screen.show { display: flex; }
+  .formula-section { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .formula-section::before { content: ''; display: block; height: 2px; background: linear-gradient(90deg, var(--accent2), var(--accent)); opacity: 0.5; }
+  .formula-section-header { display: flex; align-items: center; gap: 10px; padding: 13px 16px; cursor: pointer; user-select: none; transition: background 0.15s; }
+  .formula-section-header:hover { background: var(--surface2); }
+  .formula-section-icon { font-size: 16px; }
+  .formula-section-title { font-weight: 600; font-size: 14px; color: var(--text); flex: 1; }
+  .formula-section-arrow { font-size: 11px; color: var(--muted); transition: transform 0.2s; }
+  .formula-section.open .formula-section-arrow { transform: rotate(90deg); }
+  .formula-body { display: none; padding: 0 16px 14px; }
+  .formula-section.open .formula-body { display: block; }
+  .f-group { margin-top: 10px; }
+  .f-group-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent2); margin-bottom: 7px; }
+  .f-row { display: flex; align-items: baseline; gap: 8px; padding: 7px 10px; background: var(--surface2); border-radius: 8px; margin-bottom: 5px; border: 0.5px solid var(--border); flex-wrap: wrap; }
+  .f-name { font-size: 12px; color: var(--muted); min-width: 120px; flex-shrink: 0; }
+  .f-formula { font-size: 13px; font-weight: 600; color: var(--accent); font-family: 'DM Serif Display', serif; flex: 1; }
+  .f-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5; background: rgba(110,231,183,0.06); border-radius: 8px; padding: 8px 10px; border-left: 2px solid var(--accent); }
+  .f-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  .f-table th { background: var(--surface2); color: var(--accent2); font-weight: 600; padding: 7px 10px; text-align: left; border: 0.5px solid var(--border); }
+  .f-table td { padding: 7px 10px; border: 0.5px solid var(--border); color: var(--text); vertical-align: top; }
+  .f-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .f-kw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .f-kw-item { background: var(--surface2); border-radius: 8px; padding: 8px 10px; border: 0.5px solid var(--border); }
+  .f-kw-word { font-size: 12px; color: var(--accent); font-weight: 600; }
+  .f-kw-op { font-size: 11px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="app">
-
   <div class="header">
-    <div class="logo">Vocab<span>.</span></div>
+    <div class="logo">Review<span>.</span></div>
     <div class="score-badge">Score: <b id="scoreDisplay">0</b>/<span id="totalDisplay">0</span></div>
   </div>
 
-  <div class="mode-row">
-    <button class="mode-btn active" onclick="setMode('def2word')">Def → Word</button>
-    <button class="mode-btn" onclick="setMode('word2def')">Word → Def</button>
-    <button class="mode-btn" onclick="setMode('mixed')">Mixed</button>
+  <div class="cat-label">📖 English</div>
+  <div class="subject-tabs">
+    <button class="subject-tab active" data-sub="vocab">📚 Vocabulary</button>
+    <button class="subject-tab" data-sub="analogy">🔗 Word Analogy</button>
+    <button class="subject-tab" data-sub="prepplace">📍 Prep. Place</button>
+    <button class="subject-tab" data-sub="preptime">⏰ Prep. Time</button>
+    <button class="subject-tab" data-sub="sva">✅ Subject-Verb</button>
+    <button class="subject-tab" data-sub="antonyms">🔄 Antonyms</button>
+    <button class="subject-tab" data-sub="verbtense">📝 Verb Tenses</button>
+    <button class="subject-tab" data-sub="grammar">💬 Grammar</button>
   </div>
 
-  <div class="progress-wrap">
+  <div class="cat-label" style="margin-top:9px;">🔢 Math</div>
+  <div class="subject-tabs">
+    <button class="subject-tab" data-sub="math_pemdas">PEMDAS</button>
+    <button class="subject-tab" data-sub="math_fractions">Fractions</button>
+    <button class="subject-tab" data-sub="math_percent">Percent</button>
+    <button class="subject-tab" data-sub="math_ratio">Ratio</button>
+    <button class="subject-tab" data-sub="math_avg">Averages</button>
+    <button class="subject-tab" data-sub="math_age">Age</button>
+    <button class="subject-tab" data-sub="math_speed">Speed</button>
+    <button class="subject-tab" data-sub="math_interest">Interest</button>
+    <button class="subject-tab" data-sub="math_work">Work</button>
+    <button class="subject-tab" data-sub="math_mixture">Mixture</button>
+    <button class="subject-tab" data-sub="math_geo">Geometry</button>
+    <button class="subject-tab" data-sub="math_algebra">Algebra</button>
+    <button class="subject-tab" data-sub="math_seq">Sequences</button>
+    <button class="subject-tab" data-sub="math_divis">➗ Divisibility</button>
+    <button class="subject-tab" data-sub="math_formulas">📋 Formulas</button>
+  </div>
+
+  <div class="cat-label" style="margin-top:9px;">🇵🇭 General Info</div>
+  <div class="subject-tabs">
+    <button class="subject-tab" data-sub="gi_constitution">📜 Constitution</button>
+    <button class="subject-tab" data-sub="gi_government">🏛️ Government</button>
+    <button class="subject-tab" data-sub="gi_laws">⚖️ Laws & RA</button>
+    <button class="subject-tab" data-sub="gi_environment">🌿 Environment</button>
+    <button class="subject-tab" data-sub="gi_intl">🌐 International</button>
+    <button class="subject-tab" data-sub="gi_science">🔬 Science & Tech</button>
+    <button class="subject-tab" data-sub="gi_mixed">🎯 Mixed GI</button>
+  </div>
+
+  <div class="mode-row" id="modeRow">
+    <button class="mode-btn active" id="modeBtn0" onclick="setMode('def2word')">Def → Word</button>
+    <button class="mode-btn" id="modeBtn1" onclick="setMode('word2def')">Word → Def</button>
+    <button class="mode-btn" id="modeBtn2" onclick="setMode('mixed')">Mixed</button>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap">
     <div class="progress-meta">
-      <span id="qCounter">Question 1 of 20</span>
+      <span id="qCounter">Question 1 of 15</span>
       <span id="pctLabel">0%</span>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill" style="width:0%"></div>
-    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
   </div>
 
-  <div class="question-card">
-    <div class="q-type-label" id="qTypeLabel">What word matches this definition?</div>
+  <div class="question-card" id="questionCard">
+    <div class="q-type-label" id="qTypeLabel"></div>
     <div class="question-text" id="questionText">Loading...</div>
   </div>
 
+  <div class="hint-box" id="hintBox"></div>
   <div class="choices" id="choices"></div>
-
   <div class="feedback" id="feedback"></div>
   <button class="next-btn" id="nextBtn" onclick="nextQ()">Next →</button>
 
-  <!-- Result screen -->
   <div class="result-screen" id="resultScreen">
     <div class="result-emoji" id="resultEmoji">🎉</div>
     <div class="result-title" id="resultTitle">Well done!</div>
-    <div class="result-score" id="resultScore">0/20</div>
+    <div class="result-score" id="resultScore">0/15</div>
     <div class="result-sub" id="resultSub">Keep it up!</div>
     <div class="result-bar-wrap">
       <div class="result-label"><span>Accuracy</span><span id="resultPct">0%</span></div>
@@ -415,234 +195,1168 @@
     <button class="restart-btn" onclick="startQuiz()">Play again</button>
   </div>
 
+  <div class="formula-screen" id="formulaScreen"></div>
 </div>
 
 <script>
-const words = [
-  ["accomplice","a person who joins with another in carrying out some plan"],
-  ["adamant","impervious to pleas, persuasion, requests, or reason"],
-  ["aloof","distant, cold, or detached in manner"],
-  ["ambivalent","uncertain or unable to decide about what course to follow"],
-  ["amorphous","having no definite form or distinct shape"],
-  ["annihilate","kill in large numbers"],
-  ["apathy","an absence of emotion or enthusiasm"],
-  ["arduous","characterized by effort to the point of exhaustion"],
-  ["audacious","disposed to venture or take risks"],
-  ["awe","an overwhelming feeling of wonder or admiration"],
-  ["barren","providing no shelter or sustenance"],
-  ["bedlam","a state of extreme confusion and disorder"],
-  ["behemoth","someone or something that is abnormally large and powerful"],
-  ["belligerent","characteristic of an enemy or one eager to fight"],
-  ["bequeath","leave or give, especially by will after one's death"],
-  ["catharsis","purging of emotional tensions"],
-  ["colloquial","characteristic of informal spoken language or conversation"],
-  ["contemporaneous","occurring in the same period of time"],
-  ["deleterious","harmful to living things"],
-  ["detrimental","causing harm or injury"],
-  ["diabolical","showing cunning or ingenuity or wickedness"],
-  ["dissipate","cause to separate and go in different directions"],
-  ["docile","willing to be taught or led or supervised or directed"],
-  ["dubious","fraught with uncertainty or doubt"],
-  ["dwindle","become smaller or lose substance"],
-  ["effervescent","marked by high spirits or excitement"],
-  ["egotistical","having an inflated idea of one's own importance"],
-  ["enigma","something that baffles understanding and cannot be explained"],
-  ["ephemeral","anything short-lived, as an insect that lives only for a day"],
-  ["euphemism","an inoffensive expression substituted for an offensive one"],
-  ["euphoria","a feeling of great elation"],
-  ["exacerbate","make worse"],
-  ["exorbitant","greatly exceeding bounds of reason or moderation"],
-  ["extemporaneous","with little or no preparation or forethought"],
-  ["fallacy","a misconception resulting from incorrect reasoning"],
-  ["feign","give a false appearance of"],
-  ["flabbergasted","as if struck dumb with astonishment and surprise"],
-  ["forlorn","marked by or showing hopelessness"],
-  ["furtive","secret and sly"],
-  ["halcyon","idyllically calm and peaceful; suggesting happy tranquility"],
-  ["hearsay","gossip passed around by word of mouth"],
-  ["hiatus","an interruption in the intensity or amount of something"],
-  ["hoax","something intended to deceive"],
-  ["hysteria","state of violent mental agitation"],
-  ["idyllic","charmingly simple and serene"],
-  ["impromptu","without advance preparation"],
-  ["infamous","known widely and usually unfavorably"],
-  ["jeopardize","pose a threat to; present a danger to"],
-  ["juxtapose","place side by side"],
-  ["kindle","cause to start burning"],
-  ["laconic","brief and to the point"],
-  ["lethargic","deficient in alertness or activity"],
-  ["loquacious","full of trivial conversation; talkative"],
-  ["malaise","a feeling of mild sickness or depression"],
-  ["melancholy","characterized by or causing or expressing sadness"],
-  ["mirage","optical illusion"],
-  ["mnemonic","of or relating to the practice of aiding the memory"],
-  ["monotonous","sounded or spoken in a tone unvarying in pitch"],
-  ["mundane","found in the ordinary course of events"],
-  ["myriad","a large indefinite number"],
-  ["naive","marked by or showing unaffected simplicity; innocent"],
-  ["noble","having high or elevated character"],
-  ["nonchalant","marked by casual unconcern or indifference"],
-  ["notion","a vague idea in which some confidence is placed"],
-  ["oblivious","lacking conscious awareness of"],
-  ["odyssey","a long wandering and eventful journey"],
-  ["omnipotent","having unlimited power"],
-  ["opaque","not transmitting or reflecting light or radiant energy"],
-  ["ornithologist","a scientist who studies birds"],
-  ["patriotism","love of country and willingness to sacrifice for it"],
-  ["philanthropist","someone who makes charitable donations"],
-  ["poignant","keenly distressing to the mind or feelings"],
-  ["pristine","completely free from dirt or contamination; clear"],
-  ["queue","form a line or stand in line"],
-  ["rampant","occurring or increasing in an unrestrained way"],
-  ["rapport","a relationship of mutual understanding between people"],
-  ["rendezvous","a meeting place; tryst"],
-  ["sacrilegious","grossly irreverent toward what is considered holy"],
-  ["satirical","exposing human folly to ridicule"],
-  ["scrupulous","characterized by extreme care and great effort"],
-  ["solace","comfort offered to one who is disappointed or miserable"],
-  ["sporadic","recurring in scattered or unpredictable instances"],
-  ["squander","spend extravagantly"],
-  ["supersede","take the place or move into the position of"],
-  ["surreal","characterized by fantastic and incongruous imagery"],
-  ["tantamount","being essentially equal to something"],
-  ["threshold","the entrance for passing through a room or building"],
-  ["tranquility","a state of peace and quiet"],
-  ["tremulous","quivering as from weakness or fear"],
-  ["tyranny","dominance through threat of punishment and violence"],
-  ["ubiquitous","being present everywhere at once"],
-  ["unanimous","in complete agreement"],
-  ["unfathomable","resembling an abyss in depth; so deep as to be immeasurable"],
-  ["unscathed","not injured"],
-  ["vague","lacking clarity or distinctness"],
-  ["verbatim","using exactly the same words"],
-  ["vivid","evoking lifelike images within the mind"],
-  ["wayward","resistant to guidance or discipline"],
-  ["wither","shrink, as with a loss of moisture"],
-  ["wrath","intense anger"],
-  ["yearning","prolonged unfulfilled desire or need"],
-  ["yonder","distant but within sight"],
-  ["zealous","passionate or enthusiastic"],
-  ["zest","vigorous and enthusiastic enjoyment"],
-  ["zippy","fast or lively"]
+// ── VOCAB DATA ──
+const vocabWords = [
+  ["accomplice","a person who joins with another in carrying out some plan"],["adamant","impervious to pleas, persuasion, requests, or reason"],["aloof","distant, cold, or detached in manner"],["ambivalent","uncertain or unable to decide about what course to follow"],["amorphous","having no definite form or distinct shape"],["annihilate","kill in large numbers"],["apathy","an absence of emotion or enthusiasm"],["arduous","characterized by effort to the point of exhaustion"],["audacious","disposed to venture or take risks"],["awe","an overwhelming feeling of wonder or admiration"],["barren","providing no shelter or sustenance"],["bedlam","a state of extreme confusion and disorder"],["behemoth","someone or something that is abnormally large and powerful"],["belligerent","characteristic of an enemy or one eager to fight"],["bequeath","leave or give, especially by will after one's death"],["catharsis","purging of emotional tensions"],["colloquial","characteristic of informal spoken language or conversation"],["contemporaneous","occurring in the same period of time"],["deleterious","harmful to living things"],["detrimental","causing harm or injury"],["diabolical","showing cunning or ingenuity or wickedness"],["dissipate","cause to separate and go in different directions"],["docile","willing to be taught or led or supervised or directed"],["dubious","fraught with uncertainty or doubt"],["dwindle","become smaller or lose substance"],["effervescent","marked by high spirits or excitement"],["egotistical","having an inflated idea of one's own importance"],["enigma","something that baffles understanding and cannot be explained"],["ephemeral","anything short-lived, as an insect that lives only for a day"],["euphemism","an inoffensive expression substituted for an offensive one"],["euphoria","a feeling of great elation"],["exacerbate","make worse"],["exorbitant","greatly exceeding bounds of reason or moderation"],["extemporaneous","with little or no preparation or forethought"],["fallacy","a misconception resulting from incorrect reasoning"],["feign","give a false appearance of"],["flabbergasted","as if struck dumb with astonishment and surprise"],["forlorn","marked by or showing hopelessness"],["furtive","secret and sly"],["halcyon","idyllically calm and peaceful; suggesting happy tranquility"],["hearsay","gossip passed around by word of mouth"],["hiatus","an interruption in the intensity or amount of something"],["hoax","something intended to deceive"],["hysteria","state of violent mental agitation"],["idyllic","charmingly simple and serene"],["impromptu","without advance preparation"],["infamous","known widely and usually unfavorably"],["jeopardize","pose a threat to; present a danger to"],["juxtapose","place side by side"],["kindle","cause to start burning"],["laconic","brief and to the point"],["lethargic","deficient in alertness or activity"],["loquacious","full of trivial conversation; talkative"],["malaise","a feeling of mild sickness or depression"],["melancholy","characterized by or causing or expressing sadness"],["mirage","optical illusion"],["mnemonic","of or relating to the practice of aiding the memory"],["monotonous","sounded or spoken in a tone unvarying in pitch"],["mundane","found in the ordinary course of events"],["myriad","a large indefinite number"],["naive","marked by or showing unaffected simplicity; innocent"],["noble","having high or elevated character"],["nonchalant","marked by casual unconcern or indifference"],["notion","a vague idea in which some confidence is placed"],["oblivious","lacking conscious awareness of"],["odyssey","a long wandering and eventful journey"],["omnipotent","having unlimited power"],["opaque","not transmitting or reflecting light or radiant energy"],["ornithologist","a scientist who studies birds"],["patriotism","love of country and willingness to sacrifice for it"],["philanthropist","someone who makes charitable donations"],["poignant","keenly distressing to the mind or feelings"],["pristine","completely free from dirt or contamination; clear"],["queue","form a line or stand in line"],["rampant","occurring or increasing in an unrestrained way"],["rapport","a relationship of mutual understanding between people"],["rendezvous","a meeting place; tryst"],["sacrilegious","grossly irreverent toward what is considered holy"],["satirical","exposing human folly to ridicule"],["scrupulous","characterized by extreme care and great effort"],["solace","comfort offered to one who is disappointed or miserable"],["sporadic","recurring in scattered or unpredictable instances"],["squander","spend extravagantly"],["supersede","take the place or move into the position of"],["surreal","characterized by fantastic and incongruous imagery"],["tantamount","being essentially equal to something"],["threshold","the entrance for passing through a room or building"],["tranquility","a state of peace and quiet"],["tremulous","quivering as from weakness or fear"],["tyranny","dominance through threat of punishment and violence"],["ubiquitous","being present everywhere at once"],["unanimous","in complete agreement"],["unfathomable","resembling an abyss in depth; so deep as to be immeasurable"],["unscathed","not injured"],["vague","lacking clarity or distinctness"],["verbatim","using exactly the same words"],["vivid","evoking lifelike images within the mind"],["wayward","resistant to guidance or discipline"],["wither","shrink, as with a loss of moisture"],["wrath","intense anger"],["yearning","prolonged unfulfilled desire or need"],["yonder","distant but within sight"],["zealous","passionate or enthusiastic"],["zest","vigorous and enthusiastic enjoyment"],
+  // ── NEW WORDS FROM NOTEBOOK & QUIZ IMAGES ──
+  ["sagacious","wise; having good judgment and understanding"],
+  ["incongruous","inconsistent; not in harmony or keeping with the surroundings"],
+  ["veracious","truthful; speaking or representing the truth"],
+  ["trite","overused and consequently of little meaning; not fresh or original"],
+  ["obstinate","stubbornly refusing to change one's opinion; headstrong"],
+  ["elocution","the skill of clear and expressive speaking; speaking skill"],
+  ["imperative","essential; of vital importance; absolutely necessary"],
+  ["adjourn","to conclude or suspend a meeting or session; to move to another place"],
+  ["altruistic","selfless; showing concern for the welfare of others"],
+  ["candid","truthful and straightforward; frank and honest"],
+  ["devious","showing a skillful use of underhanded tactics; dishonest"],
+  ["extolled","praised enthusiastically; lauded and celebrated"],
+  ["afflicted","affected by pain, distress, or hardship; tormented"],
+  ["akin","similar or related; having the same qualities"],
+  ["scrutiny","critical observation or examination; close observation"],
+  ["altruism","selflessness; the practice of concern for the welfare of others"],
+  ["haled","dragged or pulled forcibly; pressured or forced"],
+  ["kin","one's relatives; family members"],
+  ["rubbish","nonsense; worthless or unwanted material; trash"],
+  ["gossip","rumor; scandal; backfence talk or backstabbing conversation"],
+  ["stinginess","unwillingness to spend or give; extreme frugality"],
+  ["non-verbatim","summarized; not word for word"],
+  ["verbatim","in exactly the same words; word for word"],
+  ["non-sequitur","an illogical statement; a conclusion that does not follow from the premise"],
+  ["macabre","horrifying and disturbing; having a grim or ghastly character"],
+  ["adamant","refusing to be persuaded; firmly insisting on one's position"],
+  ["compliant","willing to yield; agreeable and cooperative"],
+  ["rigorous","precise and strict; extremely thorough and careful"],
+  ["conservative","cautious; averse to change; traditional in values"],
+  ["methodical","systematic and organized; done according to a plan"],
+  ["scarce","rare; insufficient for the demand; hard to find"],
+  ["abundant","plentiful; more than enough; present in large quantities"],
+  ["lenient","tolerant; not strict; permissive"],
+  ["hesitant","uncertain; unsure; showing reluctance or indecision"],
+  ["avarice","greed for wealth; extreme desire for material gain"],
+  ["pragmatic","dealing with things sensibly and realistically; practical"],
+  ["obsolete","no longer in use; outdated; superseded"],
+  ["conundrum","a difficult problem or question; a confusing or puzzling situation"],
+  ["ephemeral","short-lived; lasting for a very short time"],
+  ["meticulous","showing great attention to detail; extremely careful and precise"],
+  ["ambiguous","uncertain in meaning; open to more than one interpretation"],
+  ["malinaw","clear; easy to understand (Filipino)"],
+  ["mahusay","skillful; excellent (Filipino)"],
+  ["mapagmataas","arrogant; haughty (Filipino)"],
+  ["masikhay","diligent; hardworking (Filipino)"],
+  // ── BATCH 3: FROM SYNONYM/ANTONYM/CSC VOCAB IMAGES ──
+  ["ointment","a smooth oily preparation applied to the skin; salve or lotion"],
+  ["gloom","partial or total darkness; a state of despondency; shadow"],
+  ["moist","slightly wet; damp"],
+  ["abandon","to desert or leave behind; to give up completely"],
+  ["zenith","the highest point; the peak or summit"],
+  ["expound","to explain in detail; to present and develop a theory or idea"],
+  ["awkward","clumsy; lacking grace; causing embarrassment"],
+  ["gift","a natural ability or talent; something given voluntarily"],
+  ["ease","to facilitate; to make less difficult; freedom from difficulty or pain"],
+  ["colossal","extremely large; immense; gigantic"],
+  ["feeble","weak; frail; lacking strength or effectiveness"],
+  ["excess","an amount greater than what is needed; surfeit; surplus"],
+  ["luminous","bright; glowing; emitting light"],
+  ["jolly","happy and cheerful; merry; festive"],
+  ["mischievous","causing mischief; playfully annoying or troublemaking"],
+  ["insolent","showing rude and arrogant lack of respect; impudent"],
+  ["prowess","exceptional skill or expertise; bravery and strength"],
+  ["splendid","magnificent; excellent; impressively grand"],
+  ["ominous","giving the impression that something bad is about to happen; threatening"],
+  ["labyrinth","a complicated network of passages; a maze; a complex system"],
+  ["penchant","a strong habitual liking for something; a fondness or inclination"],
+  ["haphazard","lacking any obvious principle of organization; disorganized; random"],
+  ["plethoric","excessive; overabundant; having too much of something"],
+  ["blurb","a short description written for promotional purposes; a teaser"],
+  ["surfeit","an excessive amount of something; overabundance; surplus"],
+  ["nadir","the lowest point; directly opposite the zenith; the worst point"],
+  ["ineptitude","lack of skill or ability; incompetence; clumsiness"],
+  ["phrase","a small group of words forming an expression; a saying"],
+  ["mend","to repair; to fix something that is broken"],
+  ["proscribe","to forbid; to prohibit; to ban officially"],
+  ["substantial","of considerable importance or size; real and tangible"]
 ];
 
-const TOTAL = 20;
-const LETTERS = ['A','B','C','D'];
-let mode = 'def2word', deck = [], qi = 0, score = 0, answered = false;
+// ── ANALOGY ──
+const analogyQ = [
+  {q:"pretty : beautiful :: big : ___",answer:"huge",distractors:["small","short","thin"],hint:"Synonyms – pretty means beautiful, big means...",rule:"Synonyms"},
+  {q:"ugly : pretty :: fat : ___",answer:"thin",distractors:["large","tall","heavy"],hint:"Antonyms – ugly is opposite of pretty, fat is opposite of...",rule:"Antonyms"},
+  {q:"hot : cold :: day : ___",answer:"night",distractors:["sun","morning","afternoon"],hint:"Antonyms – hot is opposite of cold, day is opposite of...",rule:"Antonyms"},
+  {q:"loud : quiet :: dark : ___",answer:"bright",distractors:["heavy","slow","rough"],hint:"Antonyms – loud is opposite of quiet.",rule:"Antonyms"},
+  {q:"dog : puppy :: plant : ___",answer:"seed",distractors:["leaf","water","soil"],hint:"Object & related – dog produces puppy, plant produces...",rule:"Object & Related Object"},
+  {q:"hen : egg :: tree : ___",answer:"fruit",distractors:["leaf","branch","root"],hint:"Object & related – hen produces egg, tree produces...",rule:"Object & Related Object"},
+  {q:"knife : kitchenware :: dog : ___",answer:"mammal",distractors:["animal","pet","reptile"],hint:"Knife is a type of kitchenware, dog is a type of...",rule:"Object & Classification"},
+  {q:"rose : flower :: eagle : ___",answer:"bird",distractors:["insect","mammal","reptile"],hint:"Rose is a type of flower, eagle is a type of...",rule:"Object & Classification"},
+  {q:"tree : forest :: bird : ___",answer:"flock",distractors:["nest","pack","herd"],hint:"Trees form a forest, birds form a...",rule:"Object & Group"},
+  {q:"bat : cave :: dog : ___",answer:"doghouse",distractors:["kennel","park","yard"],hint:"Bat lives in a cave, dog lives in a...",rule:"Object & Location"},
+  {q:"bird : nest :: bee : ___",answer:"hive",distractors:["burrow","den","cage"],hint:"Bird lives in a nest, bee lives in a...",rule:"Object & Location"},
+  {q:"phone : call :: pencil : ___",answer:"write",distractors:["erase","draw","type"],hint:"Phone is used to call, pencil is used to...",rule:"Object & Function"},
+  {q:"salt : pepper :: spoon : ___",answer:"fork",distractors:["knife","plate","bowl"],hint:"Salt goes with pepper, spoon goes with...",rule:"Things That Go Together"},
+  {q:"tired : exhausted :: angry : ___",answer:"furious",distractors:["sad","upset","bored"],hint:"Exhausted is more intense than tired.",rule:"Degrees of Characteristic"},
+  {q:"fire : burn :: eat : ___",answer:"full",distractors:["hungry","cook","taste"],hint:"Fire causes burning, eating causes being...",rule:"Cause & Effect"},
+  {q:"rain : flood :: study : ___",answer:"pass",distractors:["fail","rest","forget"],hint:"Rain causes flood, studying causes...",rule:"Cause & Effect"},
+  {q:"student : study :: soldier : ___",answer:"fight",distractors:["teach","cook","build"],hint:"A student studies, a soldier...",rule:"Performer & Action"},
+  {q:"carpenter : hammer :: painter : ___",answer:"brush",distractors:["nail","canvas","ladder"],hint:"A carpenter uses a hammer, a painter uses a...",rule:"Tool User → Tool"},
+  {q:"trunk : tree :: classroom : ___",answer:"school",distractors:["building","house","library"],hint:"A trunk is part of a tree, a classroom is part of a...",rule:"Part → Whole"},
+  {q:"ruler : distance :: barometer : ___",answer:"pressure",distractors:["temperature","weight","speed"],hint:"A ruler measures distance, a barometer measures...",rule:"Measurement"},
+  {q:"earth : solar system :: California : ___",answer:"USA",distractors:["Mexico","Canada","Texas"],hint:"Earth is part of the solar system, California is part of...",rule:"Places"},
+  {q:"elephant : enormous :: feather : ___",answer:"light",distractors:["heavy","sharp","hard"],hint:"An elephant is enormous, a feather is...",rule:"Noun → Adjective"},
+  {q:"thermometer : temperature :: scale : ___",answer:"weight",distractors:["height","speed","distance"],hint:"A thermometer measures temperature, a scale measures...",rule:"Measurement"},
+  {q:"Tokyo : Japan :: Paris : ___",answer:"France",distractors:["Germany","Italy","Spain"],hint:"Tokyo is in Japan, Paris is in...",rule:"Places"},
+  {q:"build : house :: cook : ___",answer:"hot food",distractors:["raw food","ingredients","recipe"],hint:"Building results in a house, cooking results in...",rule:"Effort & Result"},
+  // ── NEW CSE ANALOGY QUESTIONS ──
+  {q:"Mend : Repair :: Erase : ___",answer:"Remove",distractors:["Build","Cover","Hide"],hint:"Mend and repair are synonyms. Erase and ___ are synonyms.",rule:"Synonyms"},
+  {q:"Whisper : Speak :: Jog : ___",answer:"Run",distractors:["Sprint","Rest","Walk"],hint:"Whisper is a lighter form of speaking. Jog is a lighter form of...",rule:"Degrees of Characteristic"},
+  {q:"Teacher : Classroom :: Chef : ___",answer:"Kitchen",distractors:["Market","Menu","Oven"],hint:"A teacher works in a classroom. A chef works in a...",rule:"Person : Place of Work"},
+  {q:"Generous : Giving :: Brave : ___",answer:"Courageous",distractors:["Strong","Hero","Loud"],hint:"Generous and giving are synonymous traits. Brave and ___ mean the same.",rule:"Synonyms"},
+  {q:"Thermometer : Temperature :: Ruler : ___",answer:"Length",distractors:["Inches","Numbers","Wood"],hint:"A thermometer measures temperature. A ruler measures...",rule:"Tool : What it Measures"},
+  {q:"Bulky : Substantial :: Forbid : ___",answer:"Proscribe",distractors:["Allow","Permit","Enable"],hint:"Bulky and substantial are synonyms. Forbid and proscribe are synonyms.",rule:"Synonyms"},
+  {q:"Whisper : Shout :: Walk : ___",answer:"Run",distractors:["Jog","Stroll","Crawl"],hint:"Whisper and shout are opposites. Walk and ___ are opposites in intensity.",rule:"Antonyms"},
+  {q:"Luminous : Dim :: Common : ___",answer:"Strange",distractors:["Usual","Normal","Regular"],hint:"Luminous is the opposite of dim. Common is the opposite of...",rule:"Antonyms"},
+  {q:"Jolly : Gloomy :: Splendid : ___",answer:"Ordinary",distractors:["Grand","Excellent","Fine"],hint:"Jolly is the opposite of gloomy. Splendid is the opposite of...",rule:"Antonyms"},
+  {q:"Prowess : Ineptitude :: Withdraw : ___",answer:"Insert",distractors:["Pull","Remove","Take"],hint:"Prowess is the opposite of ineptitude. Withdraw is the opposite of...",rule:"Antonyms"},
+];
 
-function shuffle(arr) {
-  const a = [...arr];
-  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
-  return a;
+// ── PREPOSITIONS PLACE ──
+const prepPlaceQ = [
+  {q:"She isn't ___ the room.",answer:"in",distractors:["on","at","behind"],hint:"Use 'in' for enclosed spaces like rooms.",rule:"IN – rooms/towns/countries"},
+  {q:"He's working ___ New York now.",answer:"in",distractors:["at","on","to"],hint:"Use 'in' for cities and countries.",rule:"IN – cities/countries"},
+  {q:"There's a doll ___ the car.",answer:"in",distractors:["on","at","under"],hint:"Use 'in' for vehicles like cars and taxis.",rule:"IN – cars/taxis"},
+  {q:"My teacher put the books ___ the table.",answer:"on",distractors:["in","at","above"],hint:"Use 'on' for surfaces like tables, floors, walls.",rule:"ON – surfaces"},
+  {q:"The kids are playing ___ the street.",answer:"on",distractors:["in","at","across"],hint:"Use 'on' for streets.",rule:"ON – streets"},
+  {q:"He lives ___ this island.",answer:"on",distractors:["in","at","under"],hint:"Use 'on' for islands.",rule:"ON – islands"},
+  {q:"We're ___ the bus.",answer:"on",distractors:["in","at","into"],hint:"Use 'on' for public transport.",rule:"ON – public transport"},
+  {q:"I saw her yesterday ___ TV.",answer:"on",distractors:["in","at","over"],hint:"Use 'on' for TV and radio.",rule:"ON – TV/radio"},
+  {q:"I am ___ school while my parents are at work.",answer:"at",distractors:["in","on","near"],hint:"Use 'at' for typical/usual places.",rule:"AT – typical locations"},
+  {q:"Jim is watching a movie ___ the cinema.",answer:"at",distractors:["in","on","near"],hint:"Use 'at' for specific locations.",rule:"AT – specific locations"},
+  {q:"There is a big box ___ the car.",answer:"behind",distractors:["in front of","above","under"],hint:"'Behind' means toward the back.",rule:"BEHIND – at the back"},
+  {q:"The rabbit is ___ the tree.",answer:"in front of",distractors:["behind","above","under"],hint:"'In front of' is the opposite of 'behind'.",rule:"IN FRONT OF"},
+  {q:"The board is ___ the picture.",answer:"below",distractors:["above","behind","in front of"],hint:"'Below' means under the surface of something.",rule:"BELOW"},
+  {q:"The plane is flying ___ the tree.",answer:"above",distractors:["below","under","behind"],hint:"'Above' means higher than something.",rule:"ABOVE"},
+  {q:"The duck is swimming ___ the lake.",answer:"across",distractors:["above","into","behind"],hint:"'Across' means from one side to the other.",rule:"ACROSS"},
+  {q:"Throw the trash ___ the dustbin please.",answer:"into",distractors:["onto","across","above"],hint:"'Into' means moving to a position inside.",rule:"INTO – inside"},
+  {q:"Max is standing ___ the right.",answer:"on",distractors:["at","in","to"],hint:"Use 'on' for a certain side (left, right).",rule:"ON – left/right side"},
+  {q:"The picture ___ the wall is fantastic.",answer:"on",distractors:["in","at","above"],hint:"Use 'on' for things attached to a wall.",rule:"ON – wall"},
+  {q:"I can't go ___ the water since it's too cold.",answer:"into",distractors:["in","onto","across"],hint:"Use 'into' for movement toward a position inside.",rule:"INTO – movement inside"},
+  {q:"Please switch your phone ___ airplane mode.",answer:"into",distractors:["onto","to","in"],hint:"Use 'into' when changing state.",rule:"INTO – state change"},
+];
+
+// ── PREPOSITIONS TIME ──
+const prepTimeQ = [
+  {q:"The event happened ___ the 20th century.",answer:"in",distractors:["on","at","during"],hint:"Use 'in' for centuries.",rule:"IN – centuries"},
+  {q:"I'm going to France ___ the winter.",answer:"in",distractors:["on","at","during"],hint:"Use 'in' for seasons.",rule:"IN – seasons"},
+  {q:"He was born ___ 1990.",answer:"in",distractors:["on","at","by"],hint:"Use 'in' for years.",rule:"IN – years"},
+  {q:"We'll take the test ___ June.",answer:"in",distractors:["on","at","by"],hint:"Use 'in' for months.",rule:"IN – months"},
+  {q:"He usually has a snack ___ the afternoon.",answer:"in",distractors:["on","at","during"],hint:"Use 'in' for parts of the day.",rule:"IN – parts of the day"},
+  {q:"My mom always goes shopping ___ Mondays.",answer:"on",distractors:["in","at","by"],hint:"Use 'on' for days of the week.",rule:"ON – days of the week"},
+  {q:"He doesn't go to school ___ Sundays.",answer:"on",distractors:["in","at","during"],hint:"Use 'on' for days of the week.",rule:"ON – days of the week"},
+  {q:"Her birthday is ___ the first of May.",answer:"on",distractors:["in","at","by"],hint:"Use 'on' for specific dates.",rule:"ON – specific dates"},
+  {q:"He's leaving ___ the fifth of October.",answer:"on",distractors:["in","at","by"],hint:"Use 'on' for specific dates.",rule:"ON – specific dates"},
+  {q:"I wish to get a doll ___ my birthday.",answer:"on",distractors:["in","at","by"],hint:"Use 'on' for particular/special days.",rule:"ON – special days"},
+  {q:"Jim gave his girlfriend a rose ___ Valentine's Day.",answer:"on",distractors:["in","at","by"],hint:"Use 'on' for holidays.",rule:"ON – holidays"},
+  {q:"My grandpa goes to bed ___ 9 pm.",answer:"at",distractors:["in","on","by"],hint:"Use 'at' for clock times.",rule:"AT – clock time"},
+  {q:"My wife starts working ___ 8am.",answer:"at",distractors:["in","on","by"],hint:"Use 'at' for clock times.",rule:"AT – clock time"},
+  {q:"Don't stay up late ___ night.",answer:"at",distractors:["in","on","during"],hint:"Use 'at' for night, noon, lunchtime.",rule:"AT – night/noon"},
+  {q:"See you ___ lunchtime.",answer:"at",distractors:["in","on","by"],hint:"Use 'at' for lunchtime, sunset, noon.",rule:"AT – lunchtime"},
+  {q:"They are going to get married ___ December.",answer:"in",distractors:["on","at","by"],hint:"Use 'in' for months.",rule:"IN – months"},
+  {q:"This house was built ___ 2000.",answer:"in",distractors:["on","at","by"],hint:"Use 'in' for years.",rule:"IN – years"},
+  {q:"He likes going to the beach ___ the summer.",answer:"in",distractors:["on","at","during"],hint:"Use 'in' for seasons.",rule:"IN – seasons"},
+  {q:"She was the only writer born ___ the 19th century.",answer:"in",distractors:["on","at","by"],hint:"Use 'in' for centuries.",rule:"IN – centuries"},
+  {q:"I get up at 6 am ___ the morning.",answer:"in",distractors:["on","at","by"],hint:"Use 'in' for morning/afternoon/evening.",rule:"IN – morning/afternoon/evening"},
+];
+
+// ── SVA ──
+const svaQ = [
+  // ── RULE 1: AND = Plural ──
+  {q:"She and her friends ___ at the fair.",answer:"are",distractors:["is","was","were"],hint:"Two or more subjects joined by 'and' always take a PLURAL verb.",rule:"Rule 1: AND = Plural Verb"},
+  {q:"The manager and his secretary ___ already left.",answer:"have",distractors:["has","is","was"],hint:"Two subjects joined by 'and' → plural verb ('have', not 'has').",rule:"Rule 1: AND = Plural Verb"},
+  {q:"Rico and his brother ___ planning a vacation.",answer:"are",distractors:["is","was","were"],hint:"Two subjects connected by 'and' require a plural verb.",rule:"Rule 1: AND = Plural Verb"},
+
+  // ── RULE 2: OR/NOR + singular = singular ──
+  {q:"The book or the pen ___ in the drawer.",answer:"is",distractors:["are","were","have"],hint:"Two singular nouns joined by 'or' → singular verb.",rule:"Rule 2: OR/NOR + Singular = Singular Verb"},
+  {q:"Either the principal or the teacher ___ responsible.",answer:"is",distractors:["are","were","have"],hint:"'Either…or' with two singular subjects → singular verb nearest to verb.",rule:"Rule 2: Either/Or + Singular = Singular Verb"},
+  {q:"Neither the dog nor the cat ___ allowed inside.",answer:"is",distractors:["are","were","have"],hint:"'Neither…nor' with two singular subjects → singular verb.",rule:"Rule 2: Neither/Nor + Singular = Singular Verb"},
+
+  // ── RULE 3: OR/NOR – nearer subject decides ──
+  {q:"Neither the dogs nor the cat ___ going outside.",answer:"is",distractors:["are","were","have"],hint:"'Neither…nor': verb agrees with the NEARER subject. 'cat' (singular) is closer → 'is'.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
+  {q:"Neither the cat nor the dogs ___ going outside.",answer:"are",distractors:["is","was","has"],hint:"'Neither…nor': 'dogs' (plural) is closer to the verb → 'are'.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
+  {q:"Either the students or the teacher ___ to blame.",answer:"is",distractors:["are","were","have"],hint:"'Either…or': 'teacher' (singular) is the nearer subject → singular verb.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
+  {q:"Either the teacher or the students ___ to blame.",answer:"are",distractors:["is","was","has"],hint:"'Either…or': 'students' (plural) is the nearer subject → plural verb.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
+  {q:"The boy or his friends ___ every day.",answer:"run",distractors:["runs","running","to run"],hint:"'Friends' (plural) is nearer to the verb → plural verb.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
+  {q:"His friends or the boy ___ every day.",answer:"runs",distractors:["run","running","to run"],hint:"'The boy' (singular) is nearer to the verb → singular verb.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
+
+  // ── RULE 4: EITHER / NEITHER alone (without or/nor) = Singular ──
+  {q:"Either ___ correct.",answer:"is",distractors:["are","were","have"],hint:"'Either' used ALONE (without or/nor) is always singular → singular verb.",rule:"Rule 4: Either/Neither alone = Singular"},
+  {q:"Neither of the two stores ___ open.",answer:"is",distractors:["are","were","have"],hint:"'Neither of the…' is singular. It refers to 'not one, not the other' → singular verb.",rule:"Rule 4: Either/Neither alone = Singular"},
+  {q:"Either store ___ fine with me.",answer:"is",distractors:["are","were","have"],hint:"'Either store' used without 'or/nor' → singular verb.",rule:"Rule 4: Either/Neither alone = Singular"},
+  {q:"Neither of the answers ___ correct.",answer:"is",distractors:["are","were","have"],hint:"'Neither of' + noun → singular verb. Think of it as 'not one of them'.",rule:"Rule 4: Either/Neither alone = Singular"},
+
+  // ── RULE 5: Phrase between subject and verb ──
+  {q:"One of the boxes ___ open.",answer:"is",distractors:["are","were","have"],hint:"Don't be misled by the phrase 'of the boxes'. The subject is 'one' (singular).",rule:"Rule 5: Subject controls verb, not the phrase"},
+  {q:"The team captain, as well as his players, ___ anxious.",answer:"is",distractors:["are","were","have"],hint:"'As well as his players' is a parenthetical phrase. The subject is 'team captain' (singular).",rule:"Rule 5: Subject controls verb, not the phrase"},
+  {q:"The woman with all the dogs ___ down my street.",answer:"walks",distractors:["walk","walking","walked"],hint:"The subject is 'the woman' (singular), not 'the dogs'.",rule:"Rule 5: Subject controls verb, not the phrase"},
+  {q:"The bouquet of roses ___ beautiful.",answer:"is",distractors:["are","were","have"],hint:"The subject is 'bouquet' (singular), not 'roses'.",rule:"Rule 5: Subject controls verb, not the phrase"},
+
+  // ── RULE 6: Each, Everyone, Nobody, etc. = Singular ──
+  {q:"Each of these hot dogs ___ juicy.",answer:"is",distractors:["are","were","have"],hint:"'Each' is always singular → singular verb.",rule:"Rule 6: Each/Everyone/Nobody = Singular"},
+  {q:"Everybody ___ Mr. Jones.",answer:"knows",distractors:["know","knowing","have known"],hint:"'Everybody' is always singular → singular verb.",rule:"Rule 6: Each/Everyone/Nobody = Singular"},
+  {q:"Nobody ___ how to solve the problem.",answer:"knows",distractors:["know","have known","are knowing"],hint:"'Nobody' is always singular → singular verb.",rule:"Rule 6: Each/Everyone/Nobody = Singular"},
+  {q:"Someone ___ left their bag on the chair.",answer:"has",distractors:["have","are","were"],hint:"'Someone' is an indefinite pronoun → always singular.",rule:"Rule 6: Each/Everyone/Nobody = Singular"},
+
+  // ── RULE 7: Civics, Mathematics, News, etc. = Singular ──
+  {q:"The news ___ on at six.",answer:"is",distractors:["are","were","have"],hint:"'News', 'mathematics', 'civics', 'dollars (as amount)' → singular verb.",rule:"Rule 7: News/Mathematics = Singular"},
+  {q:"Mathematics ___ my favorite subject.",answer:"is",distractors:["are","were","have"],hint:"'Mathematics' ends in -s but is singular in meaning → singular verb.",rule:"Rule 7: News/Mathematics = Singular"},
+  {q:"Five dollars ___ a lot of money.",answer:"is",distractors:["are","were","have"],hint:"When referring to an amount of money, use singular verb.",rule:"Rule 7: Amount of money = Singular"},
+
+  // ── RULE 8: Scissors, Trousers = Plural ──
+  {q:"These scissors ___ dull.",answer:"are",distractors:["is","was","has"],hint:"Scissors, tweezers, trousers, shears always take plural verbs (two-part objects).",rule:"Rule 8: Scissors/Trousers = Plural"},
+  {q:"Those trousers ___ made of fine wool.",answer:"are",distractors:["is","was","has"],hint:"'Trousers' always require a plural verb.",rule:"Rule 8: Scissors/Trousers = Plural"},
+
+  // ── RULE 9: There is / There are ──
+  {q:"There ___ many questions on the board.",answer:"are",distractors:["is","was","were"],hint:"In 'there is/are', the verb agrees with what follows. 'Questions' is plural → 'are'.",rule:"Rule 9: There is/are = Agree with what follows"},
+  {q:"There ___ a question on the board.",answer:"is",distractors:["are","were","have"],hint:"'A question' is singular → 'there is'.",rule:"Rule 9: There is/are = Agree with what follows"},
+
+  // ── RULE 10: Collective Nouns = Singular ──
+  {q:"The team ___ during practice.",answer:"runs",distractors:["run","running","have run"],hint:"Collective nouns (team, committee, family, class, crew) take singular verbs.",rule:"Rule 10: Collective Nouns = Singular"},
+  {q:"The committee ___ how to proceed.",answer:"decides",distractors:["decide","decided","are deciding"],hint:"'Committee' is a collective noun → singular verb.",rule:"Rule 10: Collective Nouns = Singular"},
+  {q:"The family ___ a long history.",answer:"has",distractors:["have","are","were"],hint:"'Family' is a collective noun → singular verb.",rule:"Rule 10: Collective Nouns = Singular"},
+
+  // ── RULE 11: With/Together With/Including ──
+  {q:"The President, accompanied by his wife, ___ traveling to India.",answer:"is",distractors:["are","were","have"],hint:"'Accompanied by his wife' is a phrase, not a second subject. 'The President' is still singular.",rule:"Rule 11: With/Including doesn't change subject"},
+  {q:"All of the books, including yours, ___ in that box.",answer:"are",distractors:["is","was","has"],hint:"The subject is 'all of the books' (plural). 'Including yours' doesn't change it.",rule:"Rule 11: With/Including doesn't change subject"},
+
+  // ── RULE 12: Doesn't / Don't ──
+  {q:"He ___ like spicy food.",answer:"doesn't",distractors:["don't","aren't","isn't"],hint:"'Doesn't' = does not → for singular subjects (he, she, it).",rule:"Rule 12: Doesn't = Singular | Don't = Plural"},
+  {q:"They ___ agree with the decision.",answer:"don't",distractors:["doesn't","isn't","aren't"],hint:"'Don't' = do not → for plural subjects and I/you.",rule:"Rule 12: Doesn't = Singular | Don't = Plural"},
+
+  // ── CSE-STYLE SENTENCE COMPLETION ──
+  {q:"The people who listen to that music ___ few.",answer:"are",distractors:["is","was","has"],hint:"The subject is 'the people' (plural). The relative clause doesn't change the subject.",rule:"Subject, not clause, controls verb"},
+  {q:"A number of students ___ absent today.",answer:"are",distractors:["is","was","has"],hint:"'A number of' + plural noun → plural verb. ('The number of' would be singular.)",rule:"A number of = Plural | The number of = Singular"},
+  {q:"The number of applicants ___ increasing.",answer:"is",distractors:["are","were","have"],hint:"'The number of' (with 'the') → singular verb. Unlike 'a number of' which is plural.",rule:"The number of = Singular"},
+];
+
+
+// ── MATH QUESTIONS ──
+const mathQ = {
+  math_pemdas:[
+    {q:"Solve: 15 − 2³ + 4 × 3 = ?",answer:"19",distractors:["7","27","23"],hint:"2³=8. 4×3=12. Then 15−8+12=19.",rule:"PEMDAS"},
+    {q:"Solve: (12 + 8) ÷ 4 × 2 − 3 = ?",answer:"7",distractors:["5","9","1"],hint:"(12+8)=20, 20÷4=5, 5×2=10, 10−3=7.",rule:"PEMDAS"},
+    {q:"Solve: 12 + 3 × (8 − 2)² ÷ 4 = ?",answer:"39",distractors:["27","48","33"],hint:"(8−2)=6, 6²=36, 3×36=108, 108÷4=27, 12+27=39.",rule:"PEMDAS"},
+    {q:"Solve: 5 + (3² − 4) × 2 = ?",answer:"15",distractors:["13","17","9"],hint:"3²=9, 9−4=5, 5×2=10, 5+10=15.",rule:"PEMDAS"},
+    {q:"Solve: 2 × (6 + 4)² ÷ 5 = ?",answer:"40",distractors:["32","25","50"],hint:"(6+4)=10, 10²=100, 2×100=200, 200÷5=40.",rule:"PEMDAS"},
+    {q:"Solve: 50 − 2 × (3 + 4)² ÷ 7 = ?",answer:"36",distractors:["42","28","48"],hint:"(3+4)=7, 7²=49, 2×49=98, 98÷7=14, 50−14=36.",rule:"PEMDAS"},
+    {q:"What operation do you perform FIRST? 4 + 3 × 2",answer:"Multiplication (3 × 2)",distractors:["Addition (4 + 3)","Division","Subtraction"],hint:"In PEMDAS, Multiplication comes before Addition.",rule:"PEMDAS order"},
+    {q:"Solve: 8 + 3 × (4² − 6) ÷ 2 = ?",answer:"23",distractors:["19","21","15"],hint:"4²=16, 16−6=10, 3×10=30, 30÷2=15, 8+15=23.",rule:"PEMDAS"},
+  ],
+  math_fractions:[
+    {q:"2/3 + 1/4 = ?",answer:"11/12",distractors:["3/7","5/7","13/12"],hint:"LCM=12. (8+3)/12=11/12.",rule:"Add Fractions – LCM"},
+    {q:"5/6 × 3/10 = ?",answer:"1/4",distractors:["15/60","8/16","2/5"],hint:"(5×3)/(6×10)=15/60=1/4.",rule:"Multiply Fractions"},
+    {q:"7/8 ÷ 2/3 = ?",answer:"21/16",distractors:["14/24","7/12","16/21"],hint:"7/8 × 3/2 = 21/16.",rule:"Divide Fractions – flip and multiply"},
+    {q:"3/4 + 2/5 = ?",answer:"23/20",distractors:["5/9","1 3/20","6/20"],hint:"LCM=20. (15+8)/20=23/20.",rule:"Add Fractions"},
+    {q:"Which is larger: 3/4 or 5/7?",answer:"3/4",distractors:["5/7","They are equal","Cannot determine"],hint:"3/4=0.75, 5/7≈0.714. So 3/4 is larger.",rule:"Comparing Fractions"},
+    {q:"4/5 − 1/3 = ?",answer:"7/15",distractors:["3/2","3/15","5/8"],hint:"LCM=15. 12/15 − 5/15 = 7/15.",rule:"Subtract Fractions"},
+    {q:"What is 2/3 of 60?",answer:"40",distractors:["30","45","20"],hint:"2/3 × 60 = 120/3 = 40.",rule:"Fraction of a number"},
+    {q:"Simplify: 18/24",answer:"3/4",distractors:["9/12","2/3","6/8"],hint:"GCF of 18 and 24 is 6. 18÷6=3, 24÷6=4.",rule:"Simplify Fractions"},
+  ],
+  math_percent:[
+    {q:"What is 30% of 150?",answer:"45",distractors:["30","50","40"],hint:"0.30 × 150 = 45.",rule:"% of a number"},
+    {q:"₱500 decreased by 20% = ?",answer:"₱400",distractors:["₱480","₱420","₱380"],hint:"500 × (1 − 0.20) = 500 × 0.80 = 400.",rule:"Percent decrease"},
+    {q:"If 85 is increased to 102, what is the % increase?",answer:"20%",distractors:["17%","15%","25%"],hint:"(102−85)/85 × 100 = 17/85 × 100 = 20%.",rule:"% Change = (New−Old)/Old × 100"},
+    {q:"What is 35% of 240?",answer:"84",distractors:["72","90","80"],hint:"0.35 × 240 = 84.",rule:"% of a number"},
+    {q:"₱400 increased by 15% = ?",answer:"₱460",distractors:["₱440","₱415","₱480"],hint:"400 × 1.15 = 460.",rule:"Percent increase"},
+    {q:"25 is what percent of 200?",answer:"12.5%",distractors:["25%","8%","20%"],hint:"25/200 × 100 = 12.5%.",rule:"Finding the rate"},
+    {q:"A price dropped from ₱800 to ₱600. % decrease?",answer:"25%",distractors:["20%","33%","15%"],hint:"(800−600)/800 × 100 = 200/800 × 100 = 25%.",rule:"Percent decrease"},
+    {q:"Convert 0.045 to percent.",answer:"4.5%",distractors:["45%","0.45%","0.045%"],hint:"Multiply by 100: 0.045 × 100 = 4.5%.",rule:"Decimal to percent"},
+  ],
+  math_ratio:[
+    {q:"In a 3:5 ratio, if total is 240, find the SMALLER part.",answer:"90",distractors:["80","150","96"],hint:"Total parts=8. Each part=30. Smaller=3×30=90.",rule:"Ratio → Parts"},
+    {q:"If 4:x = 12:15, find x.",answer:"5",distractors:["4","6","3"],hint:"Cross multiply: 4×15=12×x → 60=12x → x=5.",rule:"Proportion – cross multiply"},
+    {q:"Flour:sugar ratio is 5:2. If 10 cups flour, how much sugar?",answer:"4 cups",distractors:["2 cups","5 cups","8 cups"],hint:"5 parts=10 cups, 1 part=2 cups. Sugar=2×2=4 cups.",rule:"Ratio – find unknown"},
+    {q:"In a 4:3 ratio totaling 210, find the LARGER part.",answer:"120",distractors:["90","140","84"],hint:"Total parts=7. Each=30. Larger=4×30=120.",rule:"Ratio → Parts"},
+    {q:"Boys to girls ratio is 3:4. If there are 28 girls, how many boys?",answer:"21",distractors:["24","18","14"],hint:"If 4 parts=28, 1 part=7. Boys=3×7=21.",rule:"Ratio – find unknown"},
+    {q:"Map scale is 1:50000. Two cities are 3 cm apart on the map. How far in km?",answer:"1.5 km",distractors:["150 km","15 km","0.15 km"],hint:"3 × 50000 = 150000 cm = 1.5 km.",rule:"Scale ratio"},
+  ],
+  math_avg:[
+    {q:"Find the average of 8, 12, 15, 20, 25.",answer:"16",distractors:["15","18","14"],hint:"Sum=80. Count=5. 80÷5=16.",rule:"Average = Sum ÷ Count"},
+    {q:"Average of 5 numbers is 18. Four numbers are 15, 20, 16, 22. Find the 5th.",answer:"17",distractors:["15","19","21"],hint:"Total=18×5=90. Sum of known=73. 5th=90−73=17.",rule:"Missing value from average"},
+    {q:"Scores: 85, 92, 78, 88. What 5th score gives average of 86?",answer:"87",distractors:["85","90","83"],hint:"Target sum=86×5=430. Current sum=343. 5th=430−343=87.",rule:"Missing value from average"},
+    {q:"Find average of 18, 24, 30, 36, 42.",answer:"30",distractors:["28","32","26"],hint:"Sum=150. Count=5. 150÷5=30.",rule:"Average = Sum ÷ Count"},
+    {q:"Maria scored 92, 85, 88, 91. What is her average?",answer:"89",distractors:["90","88","87"],hint:"Sum=356. Count=4. 356÷4=89.",rule:"Average = Sum ÷ Count"},
+  ],
+  math_age:[
+    {q:"Father is 3× his son's age. In 10 years, he'll be 2× his son's age. Find the son's current age.",answer:"10",distractors:["15","20","30"],hint:"Let son=x, father=3x. 3x+10=2(x+10) → x=10.",rule:"Age Problems"},
+    {q:"Sum of two sisters' ages is 44. Older is 8 years older. Find the younger sister's age.",answer:"18",distractors:["22","26","16"],hint:"x+(x+8)=44 → 2x=36 → x=18.",rule:"Age Problems – sum equation"},
+    {q:"5 years ago, Ana was twice Ben's age. Ana is now 25. How old is Ben now?",answer:"15",distractors:["10","12","20"],hint:"Ana 5 years ago=20. Ben 5 years ago=10. Ben now=15.",rule:"Age Problems – past age"},
+    {q:"Maria is 4× her daughter's age. In 20 years, she'll be 2× her daughter's age. Find Maria's current age.",answer:"40",distractors:["32","48","36"],hint:"4x+20=2(x+20) → 2x=20 → x=10. Maria=40.",rule:"Age Problems"},
+    {q:"A is 12 years older than B. In 5 years, A will be twice B's age. How old is B now?",answer:"7",distractors:["12","5","10"],hint:"x+12+5=2(x+5) → x+17=2x+10 → x=7.",rule:"Age Problems"},
+  ],
+  math_speed:[
+    {q:"How far in 4 hours at 65 km/h?",answer:"260 km",distractors:["240 km","280 km","300 km"],hint:"D = S × T = 65 × 4 = 260 km.",rule:"D = S × T"},
+    {q:"A train travels 450 km at 90 km/h. How long is the journey?",answer:"5 hours",distractors:["4 hours","6 hours","4.5 hours"],hint:"T = D ÷ S = 450 ÷ 90 = 5 hours.",rule:"T = D ÷ S"},
+    {q:"Travel 180 km in 2.5 hours. What speed is required?",answer:"72 km/h",distractors:["60 km/h","80 km/h","90 km/h"],hint:"S = D ÷ T = 180 ÷ 2.5 = 72 km/h.",rule:"S = D ÷ T"},
+    {q:"A bus travels 315 km in 4.5 hours. Find its speed.",answer:"70 km/h",distractors:["75 km/h","65 km/h","80 km/h"],hint:"S = D ÷ T = 315 ÷ 4.5 = 70 km/h.",rule:"S = D ÷ T"},
+    {q:"Convert 72 km/h to m/s.",answer:"20 m/s",distractors:["25 m/s","18 m/s","72 m/s"],hint:"Divide by 3.6: 72 ÷ 3.6 = 20 m/s.",rule:"km/h → m/s: ÷ 3.6"},
+    {q:"Convert 15 m/s to km/h.",answer:"54 km/h",distractors:["45 km/h","60 km/h","50 km/h"],hint:"Multiply by 3.6: 15 × 3.6 = 54 km/h.",rule:"m/s → km/h: × 3.6"},
+  ],
+  math_interest:[
+    {q:"₱8,000 at 4% for 2 years. Find the INTEREST.",answer:"₱640",distractors:["₱320","₱800","₱480"],hint:"I = P×R×T = 8000×0.04×2 = 640.",rule:"I = P × R × T"},
+    {q:"₱8,000 at 4% for 2 years. Find the TOTAL AMOUNT.",answer:"₱8,640",distractors:["₱8,320","₱8,800","₱9,000"],hint:"Total = P + I = 8000 + 640 = 8640.",rule:"Total = P + I"},
+    {q:"Principal at 5% for 4 years earns ₱1,200 interest. Find principal.",answer:"₱6,000",distractors:["₱5,000","₱7,200","₱4,800"],hint:"P = I/(R×T) = 1200/(0.05×4) = 1200/0.2 = 6000.",rule:"P = I ÷ (R×T)"},
+    {q:"₱12,000 becomes ₱15,000 in 5 years. Find the interest rate.",answer:"5%",distractors:["4%","6%","3%"],hint:"I=3000. R = I/(P×T) = 3000/(12000×5) = 5%.",rule:"R = I ÷ (P×T)"},
+    {q:"₱6,000 at 7% for 3 years. Find total amount.",answer:"₱7,260",distractors:["₱7,000","₱7,560","₱6,840"],hint:"I=6000×0.07×3=1260. Total=6000+1260=7260.",rule:"Total = P + I"},
+    {q:"₱10,000 at 6% for 18 months. Find interest.",answer:"₱900",distractors:["₱600","₱1,200","₱1,800"],hint:"T=1.5 years. I=10000×0.06×1.5=900.",rule:"I = P×R×T (T in years)"},
+  ],
+  math_work:[
+    {q:"Pipe A fills tank in 12 hrs, Pipe B in 18 hrs. Working together?",answer:"7.2 hours",distractors:["6 hours","8 hours","9 hours"],hint:"1/12+1/18=5/36. Time=36/5=7.2 hrs.",rule:"Work: 1/x + 1/y = combined rate"},
+    {q:"Worker A finishes in 6 days, B in 8 days. Working together?",answer:"≈3.43 days",distractors:["4 days","3 days","7 days"],hint:"1/6+1/8=7/24. Time=24/7≈3.43.",rule:"Work: 1/x + 1/y"},
+    {q:"Printer A: 50 pages in 10 min. Printer B: 50 pages in 15 min. Together, how long for 50 pages?",answer:"6 minutes",distractors:["5 minutes","8 minutes","12 minutes"],hint:"Rate A=5/min, Rate B=10/3/min. Combined=25/3/min. Time=50÷(25/3)=6.",rule:"Work: rates add up"},
+  ],
+  math_mixture:[
+    {q:"Mix 8 kg of tea at ₱120/kg with 12 kg at ₱180/kg. Find average price.",answer:"₱156/kg",distractors:["₱150/kg","₱160/kg","₱148/kg"],hint:"Total=(8×120)+(12×180)=3120. Total=20 kg. Avg=3120÷20=156.",rule:"Avg Price = Total Value ÷ Total Amount"},
+    {q:"How much water must be added to 20L of 40% alcohol to make it 25%?",answer:"12 liters",distractors:["8 liters","10 liters","16 liters"],hint:"Alcohol=8L. 8=0.25(20+x) → x=12.",rule:"Mixture – concentration"},
+    {q:"Nuts at ₱300/kg and ₱500/kg in ratio 3:2. Find mixture price per kg.",answer:"₱380/kg",distractors:["₱400/kg","₱360/kg","₱420/kg"],hint:"3×300+2×500=900+1000=1900÷5=380.",rule:"Mixture – weighted average"},
+    {q:"Mix 4L of 20% salt solution with 6L of 30% salt. Find final concentration.",answer:"26%",distractors:["25%","28%","24%"],hint:"Salt=0.8+1.8=2.6L. Total=10L. 2.6/10=26%.",rule:"Mixture – concentration"},
+    {q:"₱150/kg rice mixed with 10kg of ₱200/kg rice to get ₱180/kg. How much ₱150 rice?",answer:"≈6.67 kg",distractors:["5 kg","8 kg","10 kg"],hint:"150x+2000=180(x+10) → 200=30x → x≈6.67.",rule:"Mixture – find unknown"},
+  ],
+  math_geo:[
+    {q:"Area of a rectangle 15m × 8m.",answer:"120 m²",distractors:["100 m²","46 m²","90 m²"],hint:"A = L × W = 15 × 8 = 120.",rule:"Rectangle: A = L × W"},
+    {q:"Circular garden radius 7m. Find area. (π≈3.14)",answer:"153.86 m²",distractors:["43.96 m²","44 m²","154 m²"],hint:"A = πr² = 3.14 × 49 = 153.86.",rule:"Circle: A = πr²"},
+    {q:"Circular garden radius 7m. Find circumference. (π≈3.14)",answer:"43.96 m",distractors:["154 m","21.98 m","87.92 m"],hint:"C = 2πr = 2 × 3.14 × 7 = 43.96.",rule:"Circle: C = 2πr"},
+    {q:"Cylinder: radius 3m, height 10m. Find volume. (π≈3.14)",answer:"282.6 m³",distractors:["271.4 m³","300 m³","94.2 m³"],hint:"V = πr²h = 3.14 × 9 × 10 = 282.6 m³.",rule:"Cylinder: V = πr²h"},
+    {q:"Triangle with base 16 cm and height 12 cm. Find area.",answer:"96 cm²",distractors:["192 cm²","48 cm²","108 cm²"],hint:"A = ½ × b × h = ½ × 16 × 12 = 96.",rule:"Triangle: A = ½bh"},
+    {q:"Find the volume of a cube with side 4 m.",answer:"64 m³",distractors:["16 m³","48 m³","96 m³"],hint:"V = s³ = 4³ = 64 m³.",rule:"Cube: V = s³"},
+    {q:"Perimeter of a rectangle: L=12m, W=7m.",answer:"38 m",distractors:["84 m","19 m","26 m"],hint:"P = 2(L+W) = 2(12+7) = 38.",rule:"Rectangle: P = 2(L+W)"},
+    {q:"Area of a trapezoid: bases 10m and 6m, height 4m.",answer:"32 m²",distractors:["24 m²","40 m²","48 m²"],hint:"A = ½ × (b₁+b₂) × h = ½ × 16 × 4 = 32.",rule:"Trapezoid: A = ½(b₁+b₂)h"},
+  ],
+  math_algebra:[
+    {q:"Solve: 3x + 5 = 20",answer:"x = 5",distractors:["x = 4","x = 6","x = 8"],hint:"3x = 15, x = 5.",rule:"Isolate the variable"},
+    {q:"Expand: (x + 4)(x − 2)",answer:"x² + 2x − 8",distractors:["x² − 2x − 8","x² + 6x − 8","x² + 2x + 8"],hint:"FOIL: x²−2x+4x−8 = x²+2x−8.",rule:"FOIL method"},
+    {q:"Factor: x² − 9",answer:"(x + 3)(x − 3)",distractors:["(x−3)²","(x+9)(x−1)","(x+3)²"],hint:"Difference of squares: a²−b²=(a+b)(a−b).",rule:"Difference of squares"},
+    {q:"Solve for x: 5x − 8 = 27",answer:"x = 7",distractors:["x = 5","x = 6","x = 8"],hint:"5x = 35, x = 7.",rule:"Isolate the variable"},
+    {q:"Expand: (x + 3)²",answer:"x² + 6x + 9",distractors:["x² + 9","x² + 3x + 9","x² − 6x + 9"],hint:"(a+b)² = a² + 2ab + b².",rule:"(a+b)² = a²+2ab+b²"},
+    {q:"Solve: 2(x − 4) = 10",answer:"x = 9",distractors:["x = 7","x = 5","x = 3"],hint:"2x−8=10, 2x=18, x=9.",rule:"Distributive property"},
+    {q:"Factor: x² + 5x + 6",answer:"(x + 2)(x + 3)",distractors:["(x + 1)(x + 6)","(x − 2)(x − 3)","(x + 6)(x − 1)"],hint:"Find two numbers that multiply to 6 and add to 5: 2 and 3.",rule:"Factor trinomials"},
+  ],
+  math_seq:[
+    {q:"Find the 10th term of: 3, 7, 11, 15... (arithmetic, d=4)",answer:"39",distractors:["35","43","37"],hint:"aₙ=a₁+(n−1)d. a₁₀=3+9×4=39.",rule:"Arithmetic: aₙ = a₁+(n−1)d"},
+    {q:"Geometric series 2, 6, 18, 54..., find the 6th term.",answer:"486",distractors:["162","1458","324"],hint:"r=3. a₆=2×3⁵=2×243=486.",rule:"Geometric: aₙ = a₁×r^(n−1)"},
+    {q:"Sum of first 8 terms of: 5, 10, 15, 20... (arithmetic)",answer:"180",distractors:["160","200","140"],hint:"d=5. a₈=5+7×5=40. S=8/2×(5+40)=4×45=180.",rule:"Arithmetic Sum: S=n/2×(a₁+aₙ)"},
+    {q:"Find the 12th term of: 7, 12, 17, 22... (arithmetic)",answer:"62",distractors:["57","67","72"],hint:"d=5. a₁₂=7+11×5=62.",rule:"Arithmetic: aₙ = a₁+(n−1)d"},
+    {q:"Sum of consecutive numbers from 51 to 100.",answer:"3775",distractors:["3550","2550","3700"],hint:"n=50. S=50/2×(51+100)=25×151=3775.",rule:"Arithmetic Sum: S=n/2×(A+B)"},
+    {q:"Sum of three consecutive integers is 63. What is the LARGEST?",answer:"22",distractors:["21","20","23"],hint:"Shortcut: 63÷3=21 (middle). Largest=21+1=22.",rule:"Consecutive integers shortcut"},
+    {q:"What is the common difference in: 4, 9, 14, 19?",answer:"5",distractors:["4","6","9"],hint:"9−4=5. Each term increases by 5.",rule:"Arithmetic – common difference d"},
+    {q:"What type of sequence is 3, 6, 12, 24?",answer:"Geometric (r = 2)",distractors:["Arithmetic (d=3)","Fibonacci","Neither"],hint:"Each term is multiplied by 2.",rule:"Geometric vs Arithmetic"},
+  ],
+};
+
+// ── ANTONYMS QUIZ ──
+const antonymsQ = [
+  {q:"What is the ANTONYM of 'luminous'?",answer:"Dim",distractors:["Bright","Glowing","Radiant"],hint:"Luminous means bright/glowing. Its opposite is dim.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'common'?",answer:"Strange",distractors:["Usual","Normal","Typical"],hint:"Common means ordinary/usual. Its opposite is strange/unusual.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'withdraw'?",answer:"Insert",distractors:["Remove","Pull","Take"],hint:"Withdraw means to pull back or remove. Its opposite is to insert.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'expect'?",answer:"Despair",distractors:["Hope","Anticipate","Await"],hint:"To expect is to hope/anticipate. Its opposite is to despair.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'jolly'?",answer:"Gloomy",distractors:["Happy","Cheerful","Merry"],hint:"Jolly means cheerful. Its opposite is gloomy.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'mischievous'?",answer:"Good",distractors:["Naughty","Bad","Playful"],hint:"Mischievous means causing trouble. Its opposite is being good/well-behaved.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'insolent'?",answer:"Polite",distractors:["Rude","Arrogant","Impudent"],hint:"Insolent means rude and disrespectful. Its opposite is polite.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'prowess'?",answer:"Ineptitude",distractors:["Skill","Expertise","Ability"],hint:"Prowess means great skill. Its opposite is ineptitude (lack of skill).",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'splendid'?",answer:"Ordinary",distractors:["Magnificent","Grand","Excellent"],hint:"Splendid means magnificent. Its opposite is ordinary/mundane.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'mundane'?",answer:"Imaginative",distractors:["Boring","Ordinary","Dull"],hint:"Mundane means ordinary/dull. Its opposite is imaginative.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'abundant'?",answer:"Scarce",distractors:["Plentiful","Ample","Plenty"],hint:"Abundant means plentiful. Its opposite is scarce (in short supply).",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'zenith'?",answer:"Nadir",distractors:["Summit","Peak","Top"],hint:"Zenith is the highest point. Its opposite is nadir (the lowest point).",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'obstinate'?",answer:"Compliant",distractors:["Stubborn","Headstrong","Rigid"],hint:"Obstinate means stubborn. Its opposite is compliant (willing to yield).",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'candid'?",answer:"Devious",distractors:["Honest","Frank","Open"],hint:"Candid means honest/open. Its opposite is devious (dishonest).",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'lenient'?",answer:"Strict",distractors:["Tolerant","Easy","Soft"],hint:"Lenient means permissive/tolerant. Its opposite is strict/stern.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'scarce'?",answer:"Abundant",distractors:["Rare","Few","Limited"],hint:"Scarce means in short supply. Its opposite is abundant.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'feeble'?",answer:"Hardy",distractors:["Weak","Frail","Delicate"],hint:"Feeble means weak. Its opposite is hardy (strong, robust).",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'colossal'?",answer:"Minute",distractors:["Immense","Huge","Gigantic"],hint:"Colossal means extremely large. Its opposite is minute (extremely small).",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'moist'?",answer:"Dry",distractors:["Damp","Wet","Humid"],hint:"Moist means slightly wet/damp. Its opposite is dry.",rule:"Antonyms"},
+  {q:"What is the ANTONYM of 'awkward'?",answer:"Elegant",distractors:["Clumsy","Graceless","Ungainly"],hint:"Awkward means clumsy/ungraceful. Its opposite is elegant.",rule:"Antonyms"},
+];
+
+// ── VERB TENSES QUIZ ──
+const verbTenseQ = [
+  {q:"'She ___ (eat) dinner right now.' — Which tense?",answer:"is eating (Present Continuous)",distractors:["eats (Simple Present)","ate (Simple Past)","will eat (Simple Future)"],hint:"'Right now' signals Present Continuous: Am/Is/Are + Verb+ing.",rule:"Present Continuous: Am/Is/Are + Verb+ing"},
+  {q:"'They ___ (study) for the exam tomorrow.' — Use Future tense.",answer:"will study",distractors:["studied","are studying","have studied"],hint:"Future Simple: Will/Shall + Base Verb (V1).",rule:"Future Simple: Will + V1"},
+  {q:"'He ___ (finish) his report before the meeting started.' — Past Perfect?",answer:"had finished",distractors:["has finished","finished","was finishing"],hint:"Past Perfect: Had + Past Participle (V3). Action completed before another past action.",rule:"Past Perfect: Had + V3"},
+  {q:"Which auxiliary verb goes with 'She, He, It' in Simple Present?",answer:"Does / Is",distractors:["Do / Are","Did / Were","Will / Shall"],hint:"Simple Present: Does and Is are used with She, He, It (third person singular).",rule:"Simple Present: Does/Is = She, He, It"},
+  {q:"'I ___ (live) here for five years.' — Present Perfect?",answer:"have lived",distractors:["lived","am living","was living"],hint:"Present Perfect: Have/Has + Past Participle (V3). 'For five years' is a clue.",rule:"Present Perfect: Have/Has + V3"},
+  {q:"'They ___ (play) basketball when it rained.' — Past Continuous?",answer:"were playing",distractors:["played","had played","have played"],hint:"Past Continuous: Was/Were + Verb+ing. Action ongoing when interrupted.",rule:"Past Continuous: Was/Were + Verb+ing"},
+  {q:"'By next year, she ___ (complete) the course.' — Future Perfect?",answer:"will have completed",distractors:["will complete","has completed","will be completing"],hint:"Future Perfect: Will have + Past Participle (V3).",rule:"Future Perfect: Will have + V3"},
+  {q:"'He ___ (drive) to work every day.' — Simple Present?",answer:"drives",distractors:["drive","is driving","drove"],hint:"Simple Present for routines: He/She/It → add -s or -es to the verb.",rule:"Simple Present: Verb+s/es for He/She/It"},
+  {q:"'We ___ (already finish) eating when he arrived.' — Past Perfect?",answer:"had already finished",distractors:["already finished","have already finished","were finishing"],hint:"Past Perfect shows action completed BEFORE another past event: Had + V3.",rule:"Past Perfect: Had + V3"},
+  {q:"'She ___ (be) working on that project for weeks now.' — Present Perfect Continuous?",answer:"has been working",distractors:["is working","was working","has worked"],hint:"Present Perfect Continuous = Have/Has + been + Verb+ing.",rule:"Present Perfect Continuous: Has/Have been + Verb+ing"},
+  {q:"Which form of 'be' is used with 'I' in Simple Present?",answer:"Am",distractors:["Is","Are","Was"],hint:"Simple Present: I → Am. She/He/It → Is. You/We/They → Are.",rule:"Simple Present: Am (I), Is (He/She/It), Are (You/We/They)"},
+  {q:"'The students ___ (take) the exam when the power went out.' — Past Continuous?",answer:"were taking",distractors:["took","had taken","have taken"],hint:"Past Continuous = Was/Were + Verb+ing for ongoing past action.",rule:"Past Continuous: Was/Were + Verb+ing"},
+  {q:"'By the time he arrives, I ___ (leave).' — Future Perfect?",answer:"will have left",distractors:["will leave","have left","am leaving"],hint:"Future Perfect: Will have + V3. Completed before a future event.",rule:"Future Perfect: Will have + V3"},
+  {q:"'She ___ (sleep) when the phone rang.' — Past Continuous?",answer:"was sleeping",distractors:["slept","had slept","has slept"],hint:"Past Continuous = Was (I/She/He/It) + Verb+ing.",rule:"Past Continuous: Was + Verb+ing"},
+  {q:"What is the Past Participle (V3) of 'drink'?",answer:"drunk",distractors:["drank","drinking","drinked"],hint:"Drink → Drank (V2/Past) → Drunk (V3/Past Participle).",rule:"Irregular Verb: drink-drank-drunk"},
+];
+
+// ── GRAMMAR & MODALS QUIZ ──
+const grammarQ = [
+  {q:"'Russel, ___ you please help clear the table?' — Which modal fits a polite request?",answer:"Would",distractors:["Have wanted","Should","May"],hint:"Would = Ability/Polite request. 'Would you please…' is a courteous request form.",rule:"Modal: Would = Polite request / Ability"},
+  {q:"Which modal expresses OBLIGATION?",answer:"Must",distractors:["May","Can","Would"],hint:"Must = Obligation/Necessity. May = Permission. Can = Ability. Would = Polite request.",rule:"Modal: Must = Obligation"},
+  {q:"Which modal expresses PERMISSION?",answer:"May",distractors:["Must","Should","Will"],hint:"May = Permission. Must = Obligation. Should = Duty. Will = Promise/Future.",rule:"Modal: May = Permission"},
+  {q:"'___ I borrow your pen?' — This asks for permission.",answer:"May",distractors:["Must","Would","Should"],hint:"'May I…' is the standard way to ask for permission politely.",rule:"Modal: May = Permission"},
+  {q:"'Everybody ___ excited to watch the concert.' — Which is correct?",answer:"was",distractors:["were","are","have been"],hint:"Everybody is an indefinite pronoun → singular verb. Use 'was' not 'were'.",rule:"Indefinite pronouns (somebody, everybody, nobody) = Singular verb"},
+  {q:"'Only a few ___ domestic pets in the neighborhood.' — Which is correct?",answer:"keep",distractors:["keeps","is keeping","has kept"],hint:"'A few, a number, all, both, many, several' = Plural verb.",rule:"Plural indefinite pronouns (a few, many, both, several) = Plural verb"},
+  {q:"Which pronoun group takes a SINGULAR verb?",answer:"Somebody, Nobody, Everybody, Anyone",distractors:["A few, Many, Several","Both, All","A number, Several"],hint:"Indefinite pronouns ending in -body, -one, -thing are always singular.",rule:"Indefinite pronouns = Singular verb"},
+  {q:"Which pronoun group takes a PLURAL verb?",answer:"A few, Many, Several, Both",distractors:["Nobody, Somebody","Everyone, Anyone","Something, Anything"],hint:"'A few, many, several, both, a number, all' act as plural subjects.",rule:"Plural indefinite pronouns = Plural verb"},
+  {q:"'She ___ been working there for ten years.' — Present Perfect?",answer:"has",distractors:["have","had","is"],hint:"Present Perfect: She (singular) → Has + Past Participle (V3).",rule:"Present Perfect: Has (She/He/It) + V3"},
+  {q:"'Did, do, does' — which is used for PAST TENSE questions?",answer:"Did",distractors:["Do","Does","Have"],hint:"Did = Past Tense. Do = Present (I/You/We/They). Does = Present (He/She/It).",rule:"Did = Past | Do = Present plural | Does = Present singular"},
+  {q:"'Should' expresses:",answer:"Obligation / Duty",distractors:["Ability","Permission","Future plan"],hint:"Should = Duty or moral obligation. Must = Stronger obligation. May = Permission.",rule:"Modal: Should = Duty/Obligation"},
+  {q:"'Will' primarily expresses:",answer:"Future action / Promise",distractors:["Permission","Obligation","Past habit"],hint:"Will = Future action, promise, or intention. Shall is also used for future (formal).",rule:"Modal: Will = Future action / Promise"},
+  {q:"'Can' expresses:",answer:"Ability",distractors:["Obligation","Permission only","Future"],hint:"Can = Ability (I can swim). Could = Past ability or polite request.",rule:"Modal: Can = Ability"},
+];
+
+// ── DIVISIBILITY RULES QUIZ ──
+const divisQ = [
+  {q:"Divisibility rule for 2: A number is divisible by 2 if...",answer:"The last digit is even (0,2,4,6,8)",distractors:["The sum of digits is divisible by 2","The last digit is 0","The last two digits are divisible by 4"],hint:"Rule 2: If the last digit is even (0,2,4,6,8), the number is divisible by 2.",rule:"Divisibility by 2: Last digit is even"},
+  {q:"Is 366 divisible by 2?",answer:"Yes — last digit 6 is even",distractors:["No — sum of digits is odd","No — it ends in 6","Yes — all digits are even"],hint:"366 ends in 6, which is even. So yes, it's divisible by 2.",rule:"Divisibility by 2"},
+  {q:"Divisibility rule for 3: A number is divisible by 3 if...",answer:"The sum of its digits is divisible by 3",distractors:["The last digit is divisible by 3","The last 2 digits form a number divisible by 3","It ends in 0, 3, or 6"],hint:"Rule 3: Add all digits. If the sum is divisible by 3, the number is too. E.g. 1,251 → 1+2+5+1=9 ÷ 3 = 3.",rule:"Divisibility by 3: Sum of digits ÷ 3"},
+  {q:"Is 32,181 divisible by 3?",answer:"Yes — 3+2+1+8+1=15, and 15÷3=5",distractors:["No — it doesn't end in 3","Yes — it ends in 1","No — sum of digits is 14"],hint:"3+2+1+8+1=15. 15÷3=5 (no remainder). So yes!",rule:"Divisibility by 3"},
+  {q:"Divisibility rule for 4: A number is divisible by 4 if...",answer:"The last 2 digits form a number divisible by 4",distractors:["The last digit is 4 or 8","The sum of digits is divisible by 4","The number ends in 0"],hint:"Rule 4: Check only the last 2 digits. E.g. 312 → last 2 digits are 12, and 12÷4=3.",rule:"Divisibility by 4: Last 2 digits ÷ 4"},
+  {q:"Divisibility rule for 5: A number is divisible by 5 if...",answer:"The last digit is 0 or 5",distractors:["The last digit is 5 only","The sum of digits is divisible by 5","The last two digits are divisible by 5"],hint:"Rule 5: If the last digit is 0 or 5, the number is divisible by 5.",rule:"Divisibility by 5: Last digit is 0 or 5"},
+  {q:"Divisibility rule for 6: A number is divisible by 6 if...",answer:"It is divisible by both 2 AND 3",distractors:["The last digit is 6","The sum of digits is 6","It ends in 2 or 3"],hint:"Rule 6: Must be divisible by BOTH 2 (even) and 3 (sum of digits ÷ 3).",rule:"Divisibility by 6: Divisible by 2 AND 3"},
+  {q:"Is 72 divisible by 6?",answer:"Yes — it's even and 7+2=9 (divisible by 3)",distractors:["No — 7 is odd","Yes — it ends in 2","No — 7+2=9 is not divisible by 2"],hint:"72 is even ✓. Sum: 7+2=9, and 9÷3=3 ✓. So yes, divisible by 6.",rule:"Divisibility by 6"},
+  {q:"Divisibility rule for 8: A number is divisible by 8 if...",answer:"The last 3 digits are divisible by 8",distractors:["The last 2 digits are divisible by 8","The last digit is 8","The sum of digits is divisible by 8"],hint:"Rule 8: Check the last 3 digits. E.g. 415,128 → last 3 digits = 128, and 128÷8=16.",rule:"Divisibility by 8: Last 3 digits ÷ 8"},
+  {q:"Divisibility rule for 9: A number is divisible by 9 if...",answer:"The sum of its digits is divisible by 9",distractors:["The last digit is 9","The last 2 digits are divisible by 9","It ends in 0 or 9"],hint:"Rule 9: Add all digits. If divisible by 9, the number is too. E.g. 324 → 3+2+4=9.",rule:"Divisibility by 9: Sum of digits ÷ 9"},
+  {q:"Divisibility rule for 10: A number is divisible by 10 if...",answer:"The last digit is 0",distractors:["It ends in 5 or 0","The sum of digits is 10","The last 2 digits are 00"],hint:"Rule 10: Simply check if the last digit is 0.",rule:"Divisibility by 10: Last digit is 0"},
+  {q:"Divisibility rule for 11: A number is divisible by 11 if...",answer:"Subtract the last digit from the rest; if the result is a multiple of 11",distractors:["The sum of digits is 11","It ends in 1","The last 2 digits are divisible by 11"],hint:"Rule 11: E.g. 297 → 29-7=22. 22÷11=2. So 297 is divisible by 11.",rule:"Divisibility by 11"},
+  {q:"Divisibility rule for 12: A number is divisible by 12 if...",answer:"It is divisible by both 3 AND 4",distractors:["It ends in 2","It is divisible by 2 and 6","The sum of digits is 12"],hint:"Rule 12: Must be divisible by BOTH 3 (digit sum) and 4 (last 2 digits).",rule:"Divisibility by 12: Divisible by 3 AND 4"},
+  {q:"Is 1,782 divisible by 9?",answer:"Yes — 1+7+8+2=18, and 18÷9=2",distractors:["No — 18 is not divisible by 9","Yes — it ends in 2","No — sum is 17"],hint:"1+7+8+2=18. 18÷9=2 (no remainder). So yes!",rule:"Divisibility by 9"},
+  {q:"Divisibility rule for 7: How do you check?",answer:"Double the last digit, subtract from the rest — if result is divisible by 7",distractors:["Sum of digits divisible by 7","Last digit is 7","Last 2 digits divisible by 7"],hint:"Rule 7: E.g. 637 → double last digit: 7×2=14. 63-14=49. 49÷7=7. Divisible!",rule:"Divisibility by 7"},
+];
+
+// ── GENERAL INFORMATION QUESTIONS ──
+
+const gi_constitution = [
+  {q:"What is the minimum number of votes required in Congress to amend or revise the Philippine Constitution?",answer:"Three-fourths of all its members",distractors:["Two-thirds of all its members","Simple majority","Three-fifths of all its members"],hint:"Article XVII: Constitutional amendments need ¾ vote of ALL members of Congress.",rule:"Constitutional Amendments"},
+  {q:"The legislative power is vested in the Congress which shall consist of a Senate and a ___.",answer:"House of Representatives",distractors:["House of Senators","House of Delegates","National Assembly"],hint:"Article VI, Section 1: The Congress consists of the Senate and the House of Representatives.",rule:"Article VI – Legislative"},
+  {q:"According to Article II Section 1, 'Sovereignty resides in the ___.'",answer:"People",distractors:["President","Congress","Supreme Court"],hint:"The Philippines is a democratic and republican State. Sovereignty resides in the PEOPLE.",rule:"Article II – State Principles"},
+  {q:"If the President fails to act on a bill within ___ days, it automatically becomes a law.",answer:"30 days",distractors:["15 days","60 days","10 days"],hint:"The President has 30 days to sign or veto a bill; silence means it becomes law.",rule:"Veto Power"},
+  {q:"The writ of habeas corpus may be suspended in times of rebellion or ___.",answer:"Invasion",distractors:["Natural disaster","Economic crisis","War declaration"],hint:"Article III, Section 15: Habeas corpus may be suspended during rebellion OR invasion.",rule:"Article III – Bill of Rights"},
+  {q:"Which constitutional provision ensures no person is deprived of life, liberty, or property without due process?",answer:"Due Process Clause",distractors:["Equal Protection Clause","Bill of Attainder","Ex Post Facto Law"],hint:"Article III, Section 1 — the Due Process Clause protects life, liberty, and property.",rule:"Bill of Rights – Due Process"},
+  {q:"What does the Bill of Rights state about self-incrimination?",answer:"No person shall be compelled to be a witness against himself",distractors:["A person may be forced to testify if the court orders","Only criminals are protected","This applies only in criminal cases"],hint:"Right against self-incrimination — one of the core rights in the Bill of Rights.",rule:"Bill of Rights"},
+  {q:"Which article mandates free public education at the elementary and high school levels?",answer:"Article XIV, Section 2",distractors:["Article XIII, Section 1","Article XII, Section 4","Article XV, Section 3"],hint:"Article XIV (Education, Science, Technology) Section 2 mandates free public education.",rule:"Article XIV – Education"},
+  {q:"What are the three ways to propose amendments to the Philippine Constitution?",answer:"Congress (¾ vote), Constitutional Convention, People's Initiative",distractors:["President, Supreme Court, Congress","Senate only, House only, Joint Session","Referendum, Plebiscite, Executive Order"],hint:"Article XVII: (1) Congress ¾ vote, (2) Constitutional Convention, (3) People's Initiative (amendments only).",rule:"Constitutional Amendments – Article XVII"},
+  {q:"The Congress, by a vote of ___ of both Houses in joint session, shall have the sole power to declare a state of war.",answer:"Two-thirds",distractors:["Three-fourths","Simple majority","Four-fifths"],hint:"Only Congress can declare war — by two-thirds vote of both Houses in joint session.",rule:"War Powers"},
+  {q:"Which constitutional principle ensures no branch of government becomes too powerful?",answer:"Checks and balances",distractors:["Separation of Church and State","Judicial supremacy","Federalism"],hint:"The system of checks and balances prevents any single branch from dominating the others.",rule:"Separation of Powers"},
+  {q:"'No ex post facto law or bill of attainder shall ___ be enacted.' — What fills the blank correctly?",answer:"NOT (the statement is already correct as written)",distractors:["ever","always","not never"],hint:"The Constitution states: 'No ex post facto law or bill of attainder shall be enacted.' — there is no double negative.",rule:"Bill of Rights – Ex Post Facto"},
+  {q:"What does 'Suffrage' mean in the Philippine Constitution?",answer:"The right and obligation of qualified citizens 18+ years old to vote",distractors:["The right to run for public office","The right to freedom of speech","The power to impeach officials"],hint:"Suffrage = right to vote, for all citizens at least 18 years old, qualified by law.",rule:"Suffrage"},
+  {q:"What is the constitutional basis for the three inherent powers of the State?",answer:"Police Power, Power of Eminent Domain, Power of Taxation",distractors:["Judicial, Executive, Legislative","Sovereignty, Autonomy, Federalism","Power to Impeach, Tax, and Legislate"],hint:"The three inherent powers: Police Power (public welfare), Eminent Domain (take property for public use), and Taxation (raise revenues).",rule:"Inherent Powers of the State"},
+  {q:"Which branch of government is responsible for interpreting the Constitution?",answer:"Judicial",distractors:["Legislative","Executive","Constitutional Commission"],hint:"The Judicial branch (headed by the Supreme Court) interprets laws and the Constitution.",rule:"Branches of Government"},
+];
+
+const gi_government = [
+  {q:"What are the three main branches of the Government of the Philippines?",answer:"Legislative, Executive, Judicial",distractors:["Senate, House, President","Congress, Cabinet, Courts","National, Local, Barangay"],hint:"The three co-equal branches: Legislative (Congress), Executive (President), Judicial (Courts).",rule:"Branches of Government"},
+  {q:"The Supreme Court shall be composed of a Chief Justice and how many Associate Justices?",answer:"14 Associate Justices",distractors:["12","15","10"],hint:"The Supreme Court has 1 Chief Justice + 14 Associate Justices = 15 members total.",rule:"Judicial Branch"},
+  {q:"The Senate shall be composed of how many senators?",answer:"24 Senators",distractors:["12","20","30"],hint:"The Senate has 24 senators elected at large by qualified voters of the Philippines.",rule:"Legislative Branch – Senate"},
+  {q:"How long is the term of office of Philippine Senators?",answer:"6 years",distractors:["3 years","4 years","5 years"],hint:"Senators serve 6-year terms. They may serve a maximum of two consecutive terms.",rule:"Senate Term"},
+  {q:"The term of office of the President and Vice-President is ___ years.",answer:"6 years",distractors:["4 years","3 years","5 years"],hint:"The President and VP both serve 6-year terms and may NOT be re-elected.",rule:"Executive Term"},
+  {q:"Members of the House of Representatives are elected for a term of ___.",answer:"3 years",distractors:["6 years","4 years","5 years"],hint:"House Representatives serve 3-year terms, and may serve a maximum of three consecutive terms.",rule:"House of Representatives Term"},
+  {q:"The Senate has a President while the House of Representatives has a ___.",answer:"House Speaker (Speaker of the House)",distractors:["Vice-President","Senate President Pro Tempore","Majority Floor Leader"],hint:"The Senate is led by the Senate President; the House of Representatives by the Speaker of the House.",rule:"Congressional Leadership"},
+  {q:"Who has the exclusive power to initiate all cases of impeachment?",answer:"House of Representatives",distractors:["Senate","Supreme Court","Ombudsman"],hint:"The House of Representatives initiates impeachment; the Senate conducts the trial and has the power to convict.",rule:"Impeachment"},
+  {q:"Who has the power to CONVICT officials in impeachment proceedings?",answer:"Senate",distractors:["House of Representatives","Supreme Court","Ombudsman"],hint:"The Senate acts as the impeachment court — it has the power to convict or acquit.",rule:"Impeachment – Trial"},
+  {q:"Which is NOT a constitutional commission under the 1987 Philippine Constitution?",answer:"Commission on Population",distractors:["Commission on Elections (COMELEC)","Commission on Audit (COA)","Civil Service Commission (CSC)"],hint:"The three constitutional commissions are: COMELEC, COA, and CSC. Commission on Population is NOT one of them.",rule:"Constitutional Commissions"},
+  {q:"What is the primary function of the Ombudsman (Tanodbayan) in the Philippines?",answer:"To investigate and prosecute complaints against public officials",distractors:["To audit government funds","To declare martial law","To interpret the Constitution"],hint:"The Ombudsman (Tanodbayan) investigates graft and corruption complaints against public officials.",rule:"Office of the Ombudsman"},
+  {q:"What court handles cases involving public officials accused of graft and corruption?",answer:"Sandiganbayan",distractors:["Regional Trial Court","Court of Appeals","Supreme Court"],hint:"The Sandiganbayan is the anti-graft court that handles cases against public officials.",rule:"Sandiganbayan"},
+  {q:"How long should a Partylist member be affiliated before being eligible to run as its representative?",answer:"90 days",distractors:["60 days","30 days","180 days"],hint:"A partylist member must be registered/affiliated for at least 90 days before the election to be eligible.",rule:"Partylist Representatives"},
+  {q:"A foreigner may acquire Filipino citizenship through ___.",answer:"Naturalization",distractors:["Marriage only","Adoption","Permanent residency"],hint:"Naturalization is the legal process by which a foreigner acquires citizenship in a country.",rule:"Citizenship"},
+  {q:"What is 'Veto Power'?",answer:"The President's power to disapprove a bill passed by Congress",distractors:["Congress overriding the President","The Supreme Court nullifying a law","The Senate rejecting a presidential nominee"],hint:"Veto power = President's right to reject a bill. A pocket veto occurs when the President neither signs nor vetoes within 30 days.",rule:"Executive Powers"},
+];
+
+const gi_laws = [
+  {q:"What is Republic Act 6713?",answer:"Code of Conduct and Ethical Standards for Public Officials and Employees",distractors:["Anti-Graft and Corrupt Practices Act","Freedom of Information Act","Civil Service Law"],hint:"RA 6713 upholds public office as a public trust and prescribes norms of conduct for public servants.",rule:"RA 6713"},
+  {q:"Under RA 6713, relatives within what civil degree of consanguinity or affinity are covered?",answer:"Third Degree",distractors:["First Degree","Second Degree","Fourth Degree"],hint:"RA 6713 covers relatives within the THIRD civil degree of consanguinity or affinity, including bilas, inso, and balae.",rule:"RA 6713 – Relatives"},
+  {q:"What is required of public officials under RA 6713 for transparency?",answer:"Filing the Statement of Assets, Liabilities, and Net Worth (SALN) annually",distractors:["Submitting a budget report quarterly","Publishing income tax returns","Filing a Certificate of Candidacy"],hint:"The SALN must be filed annually under RA 6713 to ensure transparency of public officials.",rule:"RA 6713 – SALN"},
+  {q:"Which of the following is NOT required to file the SALN?",answer:"Private Enterprise Owners",distractors:["Judges","Government employees","Local government officials"],hint:"SALN is required only of PUBLIC officials and employees — private individuals are NOT required to file.",rule:"SALN Requirement"},
+  {q:"What penalty may be imposed on a public official guilty of graft and corruption under RA 3019?",answer:"Dismissal from public office and perpetual disqualification to hold public office",distractors:["Fine of ₱10,000 only","Suspension for 6 months","Community service"],hint:"RA 3019 (Anti-Graft and Corrupt Practices Act) imposes dismissal + perpetual disqualification for conviction.",rule:"RA 3019 – Anti-Graft Act"},
+  {q:"Which law mandates the establishment of protected areas in the Philippines?",answer:"RA 7586 (NIPAS Act)",distractors:["RA 9003","RA 8371","RA 6713"],hint:"RA 7586 is the National Integrated Protected Areas System (NIPAS) Act — protects biodiversity areas.",rule:"RA 7586 – NIPAS Act"},
+  {q:"What does RA 9003 primarily aim to address?",answer:"Solid waste reduction and recycling",distractors:["Air pollution control","Water resource management","Cybercrime prevention"],hint:"RA 9003 is the Ecological Solid Waste Management Act — focuses on proper waste disposal and recycling.",rule:"RA 9003 – Solid Waste"},
+  {q:"Which law governs the rights of Indigenous Peoples in the Philippines?",answer:"RA 8371 (IPRA Law)",distractors:["RA 7586","RA 9003","RA 6713"],hint:"RA 8371 is the Indigenous Peoples Rights Act (IPRA) — protects the rights of Indigenous Cultural Communities.",rule:"RA 8371 – IPRA"},
+  {q:"What does 'ancestral domain' refer to under the IPRA Law?",answer:"Areas traditionally owned or occupied by Indigenous Peoples",distractors:["Government-owned forests","Ancestral burial sites only","Land granted by the Spanish government"],hint:"Under IPRA, ancestral domain covers lands traditionally owned, occupied, or used by Indigenous Peoples.",rule:"IPRA – Ancestral Domain"},
+  {q:"Which act aims to prevent and punish cybercrime in the Philippines?",answer:"Cybercrime Prevention Act",distractors:["Data Privacy Act","E-Commerce Act","Anti-Wiretapping Law"],hint:"The Cybercrime Prevention Act addresses online harmful behavior, cyberbullying, hacking, and other digital crimes.",rule:"Cybercrime Prevention Act"},
+  {q:"What is the Responsible Parenthood and Reproductive Health Law primarily about?",answer:"Promoting responsible family planning and proper use of reproductive methods",distractors:["Banning all forms of contraception","Mandating population reduction","Legalizing abortion"],hint:"The RH Law promotes responsible family planning and proper use of reproductive health methods.",rule:"RH Law"},
+  {q:"What is 'Divestment' as defined in Philippine law?",answer:"The voluntary transfer of title or disposal of interest in property, completely depriving oneself of rights to it in favor of non-relatives",distractors:["Forced sale of government assets","Transfer of property between spouses","Investment in government bonds"],hint:"Divestment = voluntarily and completely giving up one's rights to property in favor of non-spouse, non-relative persons.",rule:"Divestment – RA 6713"},
+  {q:"Which of the following is a prohibited act under Section 7 of RA 6713?",answer:"Using or divulging confidential or classified information",distractors:["Filing the SALN late","Accepting gifts worth exactly ₱500","Attending government events"],hint:"Section 7 of RA 6713 prohibits using confidential or classified information for personal benefit.",rule:"RA 6713 – Prohibited Acts"},
+  {q:"What is 'Plebiscite' in Philippine law?",answer:"The electoral process by which a constitutional initiative is approved or rejected by the people",distractors:["A petition to amend local ordinances","The process of electing senators","A survey conducted by the government"],hint:"Plebiscite = people directly vote to approve or reject proposed constitutional changes.",rule:"Plebiscite"},
+  {q:"What is 'Referendum' in Philippine law?",answer:"The power of the electorate to approve or reject legislation through an election",distractors:["The President's power to veto bills","Congress voting on a treaty","Supreme Court reviewing a law"],hint:"Referendum = the people directly vote to approve or reject a law passed by the legislature.",rule:"Referendum"},
+];
+
+const gi_environment = [
+  {q:"What is considered a major driver of biodiversity loss in the Philippines?",answer:"Urban expansion and illegal wildlife trade",distractors:["Volcanic eruptions","Ocean acidification","Natural climate variation"],hint:"The Philippines is a biodiversity hotspot. Major threats include habitat loss from urban expansion and illegal wildlife trade.",rule:"Biodiversity"},
+  {q:"What does climate mitigation refer to?",answer:"Addressing the root causes of climate change by reducing emissions",distractors:["Adapting to the effects of climate change","Building flood-resistant infrastructure","Cleaning up oil spills"],hint:"Mitigation = reducing the CAUSES (cutting emissions). Adaptation = adjusting to the EFFECTS.",rule:"Climate Change"},
+  {q:"What is the primary requirement of the Environmental Impact Statement (EIS) System?",answer:"To evaluate the potential environmental impact of proposed projects",distractors:["To approve all construction projects","To monitor air quality daily","To audit environmental agencies"],hint:"The EIS System requires all major projects to assess their potential environmental impacts before being approved.",rule:"EIS System"},
+  {q:"What does RA 9003 (Ecological Solid Waste Management Act) primarily aim to address?",answer:"Solid waste reduction and recycling",distractors:["Industrial pollution","Air quality standards","Water contamination"],hint:"RA 9003 promotes reduce, reuse, and recycle to manage solid waste properly.",rule:"RA 9003"},
+  {q:"What is the term for the exploitation of natural resources without regard for environmental impact?",answer:"Environmental degradation",distractors:["Sustainable development","Biodiversity conservation","Green economy"],hint:"Environmental degradation = damage to the environment through overexploitation or pollution.",rule:"Environmental Terms"},
+  {q:"Which of the following is a renewable source of energy?",answer:"All of the above (Geothermal, Solar, Wind)",distractors:["Coal","Natural gas","Nuclear energy"],hint:"Geothermal, solar, and wind energy are all renewable — they naturally replenish and don't deplete.",rule:"Renewable Energy"},
+  {q:"What is the Greenhouse Effect?",answer:"A process where thermal radiation from Earth's surface is absorbed by greenhouse gases and re-radiated in all directions",distractors:["The cooling of Earth's surface by clouds","The depletion of the ozone layer","The reflection of sunlight by polar ice caps"],hint:"Greenhouse gases (CO2, methane) trap heat from Earth's surface, warming the planet.",rule:"Greenhouse Effect"},
+  {q:"What is the relationship between ozone depletion and global warming?",answer:"Ozone depletion contributes to global warming",distractors:["They are completely unrelated","Global warming causes ozone depletion only","Ozone depletion reduces global warming"],hint:"Ozone depletion and global warming are related — some ozone-depleting substances are also greenhouse gases.",rule:"Ozone & Global Warming"},
+  {q:"What is Project NOAH?",answer:"A DOST project for accurate, integrated, and responsive disaster prevention and mitigation",distractors:["A NASA satellite program for the Philippines","A flood irrigation system by DA","A PAGASA weather station network"],hint:"Project NOAH (Nationwide Operational Assessment of Hazards) is a DOST initiative for disaster risk reduction.",rule:"Project NOAH – DOST"},
+  {q:"What does PAGASA stand for?",answer:"Philippine Atmospheric Geophysical and Astronomical Services Administration",distractors:["Philippine Agency for General Atmospheric Services and Analysis","Philippine Aeronautics and Geophysical Authority for Scientific Assessments","Philippine Association of Government Atmospheric Services Administration"],hint:"PAGASA is the official agency for weather forecasting, flood control, and astronomical observations.",rule:"PAGASA"},
+  {q:"What does PHIVOLCS do?",answer:"Monitors volcanic eruptions, earthquakes, tsunamis, and related geotectonic phenomena",distractors:["Manages water resources","Monitors air quality","Oversees nuclear energy safety"],hint:"PHIVOLCS = Philippine Institute of Volcanology and Seismology — a branch of DOST.",rule:"PHIVOLCS"},
+  {q:"What is biodegradable waste?",answer:"Waste that breaks down into natural components and can be recycled into the life cycle naturally",distractors:["Waste that cannot be recycled","Plastic and synthetic materials","Toxic industrial byproducts"],hint:"Biodegradable = can be broken down by microorganisms (e.g. food scraps, paper).",rule:"Biodegradable Waste"},
+  {q:"Which of the following is NOT an example of non-biodegradable waste?",answer:"Papers",distractors:["Plastics","Styrofoam","Glass bottles"],hint:"Paper IS biodegradable. Non-biodegradable items include plastics, glass, metals, and styrofoam.",rule:"Non-Biodegradable Waste"},
+  {q:"What does the term 'human security' encompass?",answer:"Economic, environmental, and personal security",distractors:["Military defense only","Cybersecurity and data protection","National sovereignty and territorial integrity"],hint:"Human security is a broad concept covering food, health, economic, environmental, personal, community, and political security.",rule:"Human Security"},
+  {q:"What is the primary focus of the Basel Convention?",answer:"Controlling the transboundary movement of hazardous wastes",distractors:["Protecting endangered species","Reducing greenhouse gas emissions","Regulating nuclear weapons"],hint:"The Basel Convention controls the export and import of hazardous wastes between countries.",rule:"Basel Convention"},
+];
+
+const gi_intl = [
+  {q:"What is the meaning of UNCLOS?",answer:"United Nations Convention on the Law of the Sea",distractors:["United Nations Commission for Legal and Ocean Studies","Universal Navigation and Coastal Law of States","United Nations Council on Law of the Seas"],hint:"UNCLOS = United Nations Convention on the Law of the Sea — governs maritime boundaries and rights.",rule:"UNCLOS"},
+  {q:"On July 12, 2016, the Hague Tribunal ruled in favor of the Philippines regarding the West Philippine Sea. Under what treaty was this filed?",answer:"UNCLOS (United Nations Convention on the Law of the Sea)",distractors:["Geneva Convention","Universal Declaration of Human Rights","Treaty of Paris"],hint:"The Philippines filed its case under UNCLOS, and the tribunal invalidated China's claims over the West Philippine Sea.",rule:"West Philippine Sea Ruling"},
+  {q:"What does APEC stand for?",answer:"Asia Pacific Economic Cooperation",distractors:["Asian Pacific Economic Conference","Asia-Pacific Economic Council","Asian Partnership for Economic Cooperation"],hint:"APEC promotes free trade and economic cooperation among Asia-Pacific region countries.",rule:"APEC"},
+  {q:"What is the main goal of the Association of Southeast Asian Nations (ASEAN)?",answer:"To accelerate economic growth, stability, social progress and cultural development in Southeast Asia",distractors:["To create a military alliance in Asia","To establish a common currency for Southeast Asia","To monitor human rights violations in Asia"],hint:"ASEAN aims for economic growth, peace, and stability among its Southeast Asian member nations.",rule:"ASEAN"},
+  {q:"Which of the following countries is NOT a member of ASEAN?",answer:"Hong Kong",distractors:["Vietnam","Myanmar","Brunei"],hint:"Hong Kong is a Special Administrative Region of China — it is NOT an ASEAN member. ASEAN has 10 members.",rule:"ASEAN Members"},
+  {q:"What is the International Bill of Human Rights composed of?",answer:"The UDHR, ICCPR, and ICESCR",distractors:["The Geneva Convention and the UN Charter","The UDHR and the Convention on the Rights of the Child","The ICC Statute, UDHR, and NATO Charter"],hint:"International Bill of Human Rights = Universal Declaration of Human Rights + two covenants (civil/political and economic/social/cultural rights).",rule:"International Bill of Human Rights"},
+  {q:"Which international treaty focuses on the rights of children?",answer:"Convention on the Rights of the Child (CRC)",distractors:["Universal Declaration of Human Rights","International Covenant on Civil and Political Rights","Geneva Convention"],hint:"The CRC (Convention on the Rights of the Child) is the most widely ratified human rights treaty focused on children.",rule:"Children's Rights – CRC"},
+  {q:"Which human rights principle states that rights are interconnected and cannot be fully enjoyed without others?",answer:"Indivisibility (Interdependence)",distractors:["Universality","Inalienability","Non-discrimination"],hint:"The principle of indivisibility/interdependence: all human rights are connected — you can't truly have one without the others.",rule:"Human Rights Principles"},
+  {q:"What is the main function of the United Nations Security Council?",answer:"To maintain international peace and security",distractors:["To prosecute war criminals","To manage global trade","To regulate international travel"],hint:"The UN Security Council's primary mandate is maintaining international peace and security.",rule:"UN Security Council"},
+  {q:"What does 'positive peace' refer to?",answer:"The presence of justice, equity, and conditions for human flourishing",distractors:["Military superiority over opposing forces","The absence of war only","A truce between warring nations"],hint:"Positive peace = not just absence of war (negative peace), but presence of justice, equality, and social harmony.",rule:"Positive vs Negative Peace"},
+  {q:"What is the main goal of disarmament in peace processes?",answer:"To reduce the number of weapons and promote stability",distractors:["To eliminate all military forces","To give weapons to civilians","To establish nuclear supremacy"],hint:"Disarmament aims to reduce weapons stockpiles to promote peace and prevent armed conflict.",rule:"Disarmament"},
+  {q:"What is the World Health Organization (WHO)?",answer:"A specialized agency of the United Nations concerned with international public health",distractors:["A global pharmaceutical company","A branch of the Red Cross","A regional health body of ASEAN"],hint:"WHO is a UN specialized agency headquartered in Geneva, responsible for international public health.",rule:"WHO"},
+  {q:"Which principle guides FPIC (Free, Prior and Informed Consent) from Indigenous People?",answer:"Right to territorial integrity and self-determination",distractors:["Right to bear arms","Right to free education","Right to universal suffrage"],hint:"FPIC is required before any project affecting Indigenous Peoples' lands — it upholds their right to self-determination.",rule:"FPIC – Indigenous Rights"},
+  {q:"What does 'structural violence' refer to?",answer:"Inequality and social injustice embedded in systems and institutions",distractors:["Physical violence by military forces","Cyberattacks on critical infrastructure","Direct physical harm by individuals"],hint:"Structural violence = harm caused by unjust social structures (poverty, discrimination, inequality) rather than direct physical violence.",rule:"Structural Violence"},
+  {q:"What does the principle of restorative justice emphasize?",answer:"Repairing harm caused by wrongdoing",distractors:["Punishing offenders harshly","Deterring crime through fear","Isolating criminals from society"],hint:"Restorative justice focuses on healing — repairing harm to victims, communities, and even offenders.",rule:"Restorative Justice"},
+];
+
+const gi_science = [
+  {q:"What does USB stand for?",answer:"Universal Serial Bus",distractors:["Universal System Bridge","Unified Storage Bus","Universal Software Base"],hint:"USB connects computers and electronic devices like keyboards, phones, and storage drives.",rule:"Technology – USB"},
+  {q:"What does PHIVOLCS stand for?",answer:"Philippine Institute of Volcanology and Seismology",distractors:["Philippine Institute of Volcanic and Land Conditions Studies","Philippine Institute for Volcanoes, Land, and Climate Science","Philippine Institute of Volcanology, Land, and Catastrophe Studies"],hint:"PHIVOLCS is a branch of DOST monitoring volcanic eruptions, earthquakes, and tsunamis.",rule:"PHIVOLCS"},
+  {q:"Which of the following is a renewable source of energy?",answer:"All of the above (Geothermal, Solar, Wind energy)",distractors:["Coal and oil","Nuclear energy","Natural gas"],hint:"Geothermal, solar, and wind are all renewable. They naturally replenish unlike fossil fuels.",rule:"Renewable Energy"},
+  {q:"What is the Greenhouse Effect?",answer:"Thermal radiation from Earth absorbed by greenhouse gases and re-radiated in all directions, warming the planet",distractors:["The cooling effect of greenhouse plants on the atmosphere","The reflection of sunlight back into space","The depletion of the ozone layer by chemicals"],hint:"CO2 and other greenhouse gases trap heat from Earth's surface — this is the greenhouse effect.",rule:"Greenhouse Effect"},
+  {q:"What does PAGASA stand for?",answer:"Philippine Atmospheric Geophysical and Astronomical Services Administration",distractors:["Philippine Association for Geoscience and Atmospheric Studies","Philippine Agency for General Atmospheric Services and Analysis","Philippine Aeronautics, Geophysics, and Astronomical Services Agency"],hint:"PAGASA is responsible for weather forecasting, flood control, and astronomical observations in the Philippines.",rule:"PAGASA"},
+  {q:"What is Project NOAH of DOST?",answer:"A project for more accurate, integrated, and responsive disaster prevention and mitigation",distractors:["A space exploration initiative","A nationwide ocean monitoring system","A rural electrification program"],hint:"Project NOAH = Nationwide Operational Assessment of Hazards — improves disaster risk reduction capabilities.",rule:"Project NOAH"},
+  {q:"Only Philippine province with an English name is ___.",answer:"Mountain Province",distractors:["Cebu Province","Laguna Province","Batanes Province"],hint:"Mountain Province in the Cordillera Administrative Region is the only Philippine province with an English name.",rule:"Philippine Geography"},
+  {q:"What form of government does the Philippines adopt?",answer:"Both Republican and Democratic",distractors:["Federal and Parliamentary","Unitary and Monarchical","Presidential and Socialist"],hint:"The Philippines is a democratic and republican state — sovereignty rests with the people.",rule:"Form of Government"},
+];
+
+const gi_mixed = [
+  {q:"What principle is violated when public officials engage in nepotism?",answer:"Social equality",distractors:["Judicial independence","National sovereignty","Due process"],hint:"Nepotism (favoring relatives) violates the principle of equal opportunity and social equality in public service.",rule:"Ethics in Public Service"},
+  {q:"What is 'labor' regarded as by the Philippine State?",answer:"A primary social and economic force",distractors:["A secondary resource","A commodity to be traded","A private sector concern"],hint:"Article II: The State recognizes labor as a primary social and economic force and commits to protect workers' rights.",rule:"Article II – Labor"},
+  {q:"Which of the following does NOT belong to the Universal Declaration of Human Rights?",answer:"Freedom from being banned in social media",distractors:["Right to life","Freedom from torture","Right to education"],hint:"The UDHR was adopted in 1948 — social media didn't exist then. None of its 30 articles cover social media bans.",rule:"UDHR"},
+  {q:"What government agency does the status of free voluntary government workers belong to?",answer:"Barangay",distractors:["Civil Service Commission","Department of Labor","Office of the President"],hint:"Barangay officials and volunteers are considered part of the local government at the barangay level.",rule:"Government Agencies"},
+  {q:"Which is NOT a ground for impeachment of the President, VP, Ombudsman, and Senator?",answer:"Being scolded by parents as a child",distractors:["Culpable violation of the Constitution","Treason and bribery","Graft and corruption"],hint:"Grounds for impeachment include: culpable violation of Constitution, treason, bribery, graft, betrayal of public trust. Personal/family matters are NOT grounds.",rule:"Impeachment Grounds"},
+  {q:"What norms of conduct are required for government employees under RA 6713?",answer:"Simple Living (among others: commitment to public interest, professionalism, justness, sincerity)",distractors:["Luxury and prestige","Political neutrality only","Financial success"],hint:"RA 6713 norms of conduct include: commitment to public interest, professionalism, justness, sincerity, competence, nationalism, and SIMPLE LIVING.",rule:"RA 6713 – Norms of Conduct"},
+  {q:"What is 'Reprieve' in executive power?",answer:"Postponement of a death penalty",distractors:["Complete pardon of a convicted criminal","Reduction of a sentence","Cancellation of all charges"],hint:"Reprieve = postpone (delay) the execution of a sentence, especially death penalty. Commutation = reduce the sentence.",rule:"Executive Clemency"},
+  {q:"What is 'Commutation' in executive power?",answer:"To reduce a sentence",distractors:["To completely pardon a criminal","To postpone execution","To add more charges"],hint:"Commutation = reducing the severity of a sentence (e.g., from death to life imprisonment).",rule:"Executive Clemency"},
+  {q:"What does the official motto of the 30th Southeast Asian Games state?",answer:"We Play As One",distractors:["United in Sport","Together We Win","One ASEAN One Dream"],hint:"The 30th SEA Games, hosted by the Philippines in 2019, had the motto 'We Play As One.'",rule:"Philippine Sports History"},
+  {q:"What is 'Police Power' of the State?",answer:"The power to promote public welfare by restraining the use of liberty and property of all people",distractors:["The power of police officers to make arrests","The power of the State to take private property for public use","The power to impose taxes and revenues"],hint:"Police Power = State's inherent power to enact laws for public health, safety, morals, and general welfare.",rule:"Police Power"},
+  {q:"What is 'Power of Eminent Domain'?",answer:"The power of the State to take properties for public use upon payment of just compensation",distractors:["The power to declare martial law","The power to impose taxes","The power to pass laws"],hint:"Eminent Domain = government takes private property for public use BUT must pay JUST COMPENSATION.",rule:"Eminent Domain"},
+  {q:"What is 'Power of Taxation'?",answer:"The power to impose charges on persons and properties to raise revenues for public services",distractors:["The power to take property for public use","The power to restrict liberty for public safety","The power to declare war"],hint:"Taxation = government levying charges (taxes) to fund public projects and services.",rule:"Power of Taxation"},
+  {q:"What does R.A. 6713 uphold as its guiding principle?",answer:"Public office is a public trust",distractors:["Government is always right","Efficiency above all else","Power belongs to those elected"],hint:"RA 6713 upholds the constitutional principle that 'public office is a public trust' — officials must be accountable to the people.",rule:"RA 6713 – Core Principle"},
+  {q:"Who may issue a warrant of arrest or search warrant?",answer:"Judge",distractors:["Police General","Ombudsman","Senator"],hint:"Only a JUDGE may issue warrants of arrest or search warrants — this protects citizens' constitutional rights.",rule:"Warrant of Arrest"},
+  {q:"Which entity has the exclusive power to initiate cases of impeachment?",answer:"House of Representatives",distractors:["Senate","Supreme Court","President"],hint:"The House initiates impeachment proceedings; the Senate acts as the impeachment court for trial.",rule:"Impeachment Power"},
+];
+
+// ── FORMULA REFERENCE DATA ──
+const formulaData = [
+  {icon:"🔢",title:"PEMDAS – Order of Operations",content:`
+    <div class="f-note"><strong>Please Excuse My Dear Aunt Sally</strong><br>Parentheses → Exponents → Multiplication &amp; Division (L to R) → Addition &amp; Subtraction (L to R)</div>
+    <div class="f-group"><div class="f-group-label">Example</div>
+    <div class="f-row"><span class="f-name">6 + 2×(5²−1)÷2</span><span class="f-formula">= 6 + 2×24÷2 = 6+24 = 30</span></div></div>`},
+  {icon:"½",title:"Fractions",content:`
+    <div class="f-group"><div class="f-group-label">Operations</div>
+    <div class="f-row"><span class="f-name">Addition/Subtraction</span><span class="f-formula">a/b ± c/d = (ad ± bc) / bd</span></div>
+    <div class="f-row"><span class="f-name">Multiplication</span><span class="f-formula">a/b × c/d = ac / bd</span></div>
+    <div class="f-row"><span class="f-name">Division</span><span class="f-formula">a/b ÷ c/d = a/b × d/c = ad / bc</span></div></div>`},
+  {icon:"%",title:"Decimals & Percentages",content:`
+    <div class="f-group"><div class="f-group-label">Conversions</div>
+    <div class="f-row"><span class="f-name">% to Decimal</span><span class="f-formula">÷ 100</span></div>
+    <div class="f-row"><span class="f-name">Decimal to %</span><span class="f-formula">× 100</span></div></div>
+    <div class="f-group"><div class="f-group-label">Formulas</div>
+    <div class="f-row"><span class="f-name">% of a number</span><span class="f-formula">(Rate ÷ 100) × Base</span></div>
+    <div class="f-row"><span class="f-name">Increase</span><span class="f-formula">Base × (1 + rate)</span></div>
+    <div class="f-row"><span class="f-name">Decrease</span><span class="f-formula">Base × (1 − rate)</span></div>
+    <div class="f-row"><span class="f-name">% Change</span><span class="f-formula">(New − Old) / Old × 100</span></div>
+    <div class="f-row"><span class="f-name">% Increase</span><span class="f-formula">(New − Old) / Old × 100</span></div>
+    <div class="f-row"><span class="f-name">% Decrease</span><span class="f-formula">(Old − New) / Old × 100</span></div>
+    <div class="f-row"><span class="f-name">Find New Value</span><span class="f-formula">Old + (% increase)(Old) = New</span></div>
+    <div class="f-row"><span class="f-name">Find Old Value</span><span class="f-formula">New ÷ (1 + rate)</span></div></div>`},
+  {icon:"⚖️",title:"Ratios & Proportions",content:`
+    <div class="f-group">
+    <div class="f-row"><span class="f-name">Ratio a:b</span><span class="f-formula">= a / b</span></div>
+    <div class="f-row"><span class="f-name">Proportion</span><span class="f-formula">a/b = c/d → cross multiply: ad = bc</span></div>
+    <div class="f-row"><span class="f-name">Total parts</span><span class="f-formula">= sum of ratio terms</span></div>
+    <div class="f-row"><span class="f-name">Each part</span><span class="f-formula">= Total ÷ sum of ratio</span></div></div>`},
+  {icon:"📊",title:"Averages",content:`
+    <div class="f-group">
+    <div class="f-row"><span class="f-name">Average</span><span class="f-formula">Sum of all terms ÷ Number of terms</span></div>
+    <div class="f-row"><span class="f-name">Missing value</span><span class="f-formula">(Target avg × n) − Sum of known</span></div></div>`},
+  {icon:"👶",title:"Age Problems",content:`
+    <div class="f-group"><div class="f-group-label">Setup</div>
+    <div class="f-row"><span class="f-name">Present age</span><span class="f-formula">= x</span></div>
+    <div class="f-row"><span class="f-name">Past age (n yrs ago)</span><span class="f-formula">= x − n</span></div>
+    <div class="f-row"><span class="f-name">Future age (in n yrs)</span><span class="f-formula">= x + n</span></div></div>
+    <div class="f-note">Set up an equation based on the relationship given, then solve for x.</div>`},
+  {icon:"🚗",title:"Speed, Distance, Time",content:`
+    <div class="f-group"><div class="f-group-label">Triangle Formulas</div>
+    <div class="f-row"><span class="f-name">Distance</span><span class="f-formula">D = S × T</span></div>
+    <div class="f-row"><span class="f-name">Speed</span><span class="f-formula">S = D ÷ T</span></div>
+    <div class="f-row"><span class="f-name">Time</span><span class="f-formula">T = D ÷ S</span></div></div>
+    <div class="f-group"><div class="f-group-label">Unit Conversions</div>
+    <div class="f-row"><span class="f-name">km/h → m/s</span><span class="f-formula">÷ 3.6</span></div>
+    <div class="f-row"><span class="f-name">m/s → km/h</span><span class="f-formula">× 3.6</span></div></div>`},
+  {icon:"💰",title:"Simple Interest",content:`
+    <div class="f-group">
+    <div class="f-row"><span class="f-name">Interest</span><span class="f-formula">I = P × R × T</span></div>
+    <div class="f-row"><span class="f-name">Principal</span><span class="f-formula">P = I ÷ (R × T)</span></div>
+    <div class="f-row"><span class="f-name">Rate</span><span class="f-formula">R = I ÷ (P × T)</span></div>
+    <div class="f-row"><span class="f-name">Time</span><span class="f-formula">T = I ÷ (P × R)</span></div>
+    <div class="f-row"><span class="f-name">Total Amount</span><span class="f-formula">A = P + I</span></div></div>
+    <div class="f-note">R is in decimal form. T must be in years.</div>`},
+  {icon:"🔧",title:"Work Problems",content:`
+    <div class="f-group">
+    <div class="f-row"><span class="f-name">Rate of work</span><span class="f-formula">= 1 ÷ Time to finish alone</span></div>
+    <div class="f-row"><span class="f-name">Combined rate</span><span class="f-formula">= 1/x + 1/y</span></div>
+    <div class="f-row"><span class="f-name">Time together</span><span class="f-formula">= 1 ÷ (combined rate)</span></div></div>`},
+  {icon:"🧪",title:"Mixture Problems",content:`
+    <div class="f-group"><div class="f-group-label">Price Mixtures</div>
+    <div class="f-row"><span class="f-name">Total Value</span><span class="f-formula">(Q₁ × P₁) + (Q₂ × P₂)</span></div>
+    <div class="f-row"><span class="f-name">Avg Price</span><span class="f-formula">Total Value ÷ Total Amount</span></div></div>
+    <div class="f-group"><div class="f-group-label">Concentration</div>
+    <div class="f-row"><span class="f-name">Final conc.</span><span class="f-formula">(V₁×C₁ + V₂×C₂) ÷ (V₁+V₂)</span></div></div>`},
+  {icon:"📐",title:"Geometry – Area, Perimeter, Volume",content:`
+    <div class="f-group"><div class="f-group-label">Area</div>
+    <table class="f-table"><tr><th>Shape</th><th>Formula</th></tr>
+    <tr><td>Rectangle</td><td>L × W</td></tr>
+    <tr><td>Square</td><td>s²</td></tr>
+    <tr><td>Triangle</td><td>½ × base × height</td></tr>
+    <tr><td>Parallelogram</td><td>base × height</td></tr>
+    <tr><td>Trapezoid</td><td>½ × (b₁ + b₂) × h</td></tr>
+    <tr><td>Circle</td><td>πr²</td></tr></table></div>
+    <div class="f-group"><div class="f-group-label">Perimeter / Circumference</div>
+    <div class="f-row"><span class="f-name">Rectangle</span><span class="f-formula">2(L + W)</span></div>
+    <div class="f-row"><span class="f-name">Square</span><span class="f-formula">4s</span></div>
+    <div class="f-row"><span class="f-name">Circle</span><span class="f-formula">2πr</span></div></div>
+    <div class="f-group"><div class="f-group-label">Volume (Cubic Units – m³, cm³)</div>
+    <table class="f-table"><tr><th>Shape</th><th>Formula</th></tr>
+    <tr><td>Cube</td><td>s³</td></tr>
+    <tr><td>Rectangular Prism</td><td>L × W × H</td></tr>
+    <tr><td>Cylinder</td><td>πr²h</td></tr>
+    <tr><td>Cone</td><td>⅓πr²h</td></tr>
+    <tr><td>Sphere</td><td>(4/3)πr³</td></tr></table>
+    <div class="f-note">Volume is always in <strong>cubic units</strong> (m³, cm³, etc.)<br>
+    1 m³ = 1,000,000 cm³ = 1,000 liters<br>
+    1 cm³ = 1 mL<br>
+    Cubic meter (m³) = the space occupied by a cube with 1m sides</div></div>`},
+  {icon:"🔤",title:"Algebra",content:`
+    <div class="f-group"><div class="f-group-label">Key Rules</div>
+    <div class="f-row"><span class="f-name">Distributive</span><span class="f-formula">a(b + c) = ab + ac</span></div>
+    <div class="f-row"><span class="f-name">FOIL</span><span class="f-formula">(a+b)(c+d) = ac+ad+bc+bd</span></div></div>
+    <div class="f-group"><div class="f-group-label">Special Formulas</div>
+    <div class="f-row"><span class="f-name">(a + b)²</span><span class="f-formula">= a² + 2ab + b²</span></div>
+    <div class="f-row"><span class="f-name">(a − b)²</span><span class="f-formula">= a² − 2ab + b²</span></div>
+    <div class="f-row"><span class="f-name">a² − b²</span><span class="f-formula">= (a + b)(a − b)</span></div></div>`},
+  {icon:"🔢",title:"Number Sequences",content:`
+    <div class="f-group"><div class="f-group-label">Arithmetic Sequence (same difference d)</div>
+    <div class="f-row"><span class="f-name">nth term</span><span class="f-formula">aₙ = a₁ + (n−1)d</span></div>
+    <div class="f-row"><span class="f-name">Sum</span><span class="f-formula">S = n/2 × (a₁ + aₙ)</span></div>
+    <div class="f-row"><span class="f-name">Sum (e.g. 51 to 100)</span><span class="f-formula">n=50, S=50/2×(51+100)=3775</span></div>
+    <div class="f-row"><span class="f-name">Consecutive ints</span><span class="f-formula">Middle = Sum ÷ 3 (for 3 numbers)</span></div></div>
+    <div class="f-group"><div class="f-group-label">Geometric Sequence (same ratio r)</div>
+    <div class="f-row"><span class="f-name">nth term</span><span class="f-formula">aₙ = a₁ × r^(n−1)</span></div>
+    <div class="f-row"><span class="f-name">Sum</span><span class="f-formula">S = a₁ × (1−rⁿ) / (1−r)</span></div></div>`},
+  {icon:"🔑",title:"Word Problem Keywords",content:`
+    <div class="f-kw-grid">
+    <div class="f-kw-item"><div class="f-kw-word">"of"</div><div class="f-kw-op">× multiply</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">"per"</div><div class="f-kw-op">÷ divide</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">"is"</div><div class="f-kw-op">= equals</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">"increased by"</div><div class="f-kw-op">+ add</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">"decreased by"</div><div class="f-kw-op">− subtract</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">"more than"</div><div class="f-kw-op">+ add</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">"less than"</div><div class="f-kw-op">− subtract</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">"how many left"</div><div class="f-kw-op">− subtract</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">"shared equally"</div><div class="f-kw-op">÷ divide</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">"ratio"</div><div class="f-kw-op">÷ or fraction</div></div>
+    </div>`},
+  {icon:"📝",title:"Verb Tenses Reference",content:`
+    <div class="f-group"><div class="f-group-label">Simple Tenses</div>
+    <div class="f-row"><span class="f-name">Simple Present</span><span class="f-formula">Verb+s/es (She/He/It) | Base verb (I/You/We/They)</span></div>
+    <div class="f-row"><span class="f-name">Simple Past</span><span class="f-formula">Verb+d/ed | Did + base verb</span></div>
+    <div class="f-row"><span class="f-name">Simple Future</span><span class="f-formula">Will/Shall + V1 (base verb)</span></div></div>
+    <div class="f-group"><div class="f-group-label">Continuous Tenses (ongoing action)</div>
+    <div class="f-row"><span class="f-name">Present Continuous</span><span class="f-formula">Am/Is/Are + Verb+ing</span></div>
+    <div class="f-row"><span class="f-name">Past Continuous</span><span class="f-formula">Was/Were + Verb+ing</span></div>
+    <div class="f-row"><span class="f-name">Future Continuous</span><span class="f-formula">Will be + Verb+ing</span></div></div>
+    <div class="f-group"><div class="f-group-label">Perfect Tenses (completed action)</div>
+    <div class="f-row"><span class="f-name">Present Perfect</span><span class="f-formula">Have/Has + V3 (past participle)</span></div>
+    <div class="f-row"><span class="f-name">Past Perfect</span><span class="f-formula">Had + V3</span></div>
+    <div class="f-row"><span class="f-name">Future Perfect</span><span class="f-formula">Will have + V3</span></div></div>
+    <div class="f-group"><div class="f-group-label">Auxiliary Verbs by Subject</div>
+    <table class="f-table"><tr><th>Subject</th><th>Present</th><th>Past</th></tr>
+    <tr><td>I</td><td>Am / Do</td><td>Was / Did</td></tr>
+    <tr><td>She, He, It</td><td>Is / Does</td><td>Was / Did</td></tr>
+    <tr><td>You, We, They</td><td>Are / Do</td><td>Were / Did</td></tr></table></div>
+    <div class="f-group"><div class="f-group-label">Common Irregular Verbs (V1 → V2 → V3)</div>
+    <table class="f-table"><tr><th>Base (V1)</th><th>Past (V2)</th><th>Past Participle (V3)</th></tr>
+    <tr><td>sleep</td><td>slept</td><td>slept</td></tr>
+    <tr><td>drink</td><td>drank</td><td>drunk</td></tr>
+    <tr><td>fly</td><td>flew</td><td>flown</td></tr>
+    <tr><td>rise</td><td>rose</td><td>risen</td></tr>
+    <tr><td>go</td><td>went</td><td>gone</td></tr>
+    <tr><td>write</td><td>wrote</td><td>written</td></tr></table></div>`},
+  {icon:"💬",title:"Grammar – Modals & Pronouns",content:`
+    <div class="f-group"><div class="f-group-label">Modal Verbs</div>
+    <table class="f-table"><tr><th>Modal</th><th>Use</th><th>Example</th></tr>
+    <tr><td>Would</td><td>Polite request / Ability</td><td>Would you help me?</td></tr>
+    <tr><td>Should</td><td>Obligation / Duty</td><td>You should study.</td></tr>
+    <tr><td>May</td><td>Permission</td><td>May I go out?</td></tr>
+    <tr><td>Will</td><td>Future / Promise / Intent</td><td>I will call you.</td></tr>
+    <tr><td>Could</td><td>Ability (past) / Polite</td><td>Could you help?</td></tr>
+    <tr><td>Must</td><td>Obligation / Necessity</td><td>You must wear a mask.</td></tr>
+    <tr><td>Can</td><td>Ability</td><td>She can swim.</td></tr>
+    <tr><td>Shall</td><td>Future (formal) / Duty</td><td>We shall return.</td></tr></table></div>
+    <div class="f-group"><div class="f-group-label">Indefinite Pronouns</div>
+    <div class="f-note"><strong>SINGULAR verb:</strong> somebody, anybody, nobody, someone, anyone, no one, something, anything, nothing, everybody, everyone, each one<br><br>
+    <strong>PLURAL verb:</strong> a few, a number, all, both, many, several<br><br>
+    Examples: <em>Everybody WAS excited.</em> | <em>A few KEEP pets.</em></div></div>
+    <div class="f-group"><div class="f-group-label">Subject-Verb Agreement — Special Cases</div>
+    <table class="f-table"><tr><th>Rule</th><th>Example</th><th>Verb</th></tr>
+    <tr><td>AND → Plural</td><td>She and her friend...</td><td>ARE</td></tr>
+    <tr><td>OR/NOR + 2 singular → Singular</td><td>The cat or the dog...</td><td>IS</td></tr>
+    <tr><td>OR/NOR → Nearer subject decides</td><td>Neither the dogs nor the cat...</td><td>IS (cat is nearer)</td></tr>
+    <tr><td>Neither the cat nor the dogs...</td><td>Nearer subject = dogs (plural)</td><td>ARE</td></tr>
+    <tr><td>Either/Neither ALONE (no or/nor)</td><td>Neither of the two stores...</td><td>IS (always singular)</td></tr>
+    <tr><td>Either store... (without or/nor)</td><td>Either store is fine.</td><td>IS (singular)</td></tr>
+    <tr><td>Collective nouns (team, family, class)</td><td>The team...</td><td>IS/singular</td></tr>
+    <tr><td>With/Together with/Including</td><td>The president, with his wife,...</td><td>IS (not changed by phrase)</td></tr>
+    <tr><td>A number of + plural noun</td><td>A number of students...</td><td>ARE (plural)</td></tr>
+    <tr><td>The number of + plural noun</td><td>The number of students...</td><td>IS (singular)</td></tr>
+    <tr><td>News, mathematics, physics</td><td>Mathematics...</td><td>IS (singular)</td></tr>
+    <tr><td>Scissors, trousers, tweezers</td><td>These scissors...</td><td>ARE (plural)</td></tr></table>
+    <div class="f-note">💡 <strong>Either/Neither Special Cases:</strong><br>
+    • WITH or/nor → verb agrees with the NEARER subject<br>
+    • WITHOUT or/nor → always SINGULAR (e.g. "Either is fine", "Neither of them is correct")</div></div>
+    <div class="f-group"><div class="f-group-label">Divisibility Rules Quick Reference</div>
+    <table class="f-table"><tr><th>÷ by</th><th>Rule</th></tr>
+    <tr><td>2</td><td>Last digit is even (0,2,4,6,8)</td></tr>
+    <tr><td>3</td><td>Sum of digits divisible by 3</td></tr>
+    <tr><td>4</td><td>Last 2 digits divisible by 4</td></tr>
+    <tr><td>5</td><td>Last digit is 0 or 5</td></tr>
+    <tr><td>6</td><td>Divisible by BOTH 2 and 3</td></tr>
+    <tr><td>7</td><td>Double last digit, subtract from rest; result ÷ 7</td></tr>
+    <tr><td>8</td><td>Last 3 digits divisible by 8</td></tr>
+    <tr><td>9</td><td>Sum of digits divisible by 9</td></tr>
+    <tr><td>10</td><td>Last digit is 0</td></tr>
+    <tr><td>11</td><td>Subtract last digit from rest; result ÷ 11</td></tr>
+    <tr><td>12</td><td>Divisible by BOTH 3 and 4</td></tr></table></div>`},
+  {icon:"➕",title:"Operations of Integers",content:`
+    <div class="f-group"><div class="f-group-label">Addition Rules</div>
+    <table class="f-table"><tr><th>Signs</th><th>Result</th><th>Example</th></tr>
+    <tr><td>(+) + (+)</td><td>Positive (+)</td><td>864 + 434 = 1298</td></tr>
+    <tr><td>(−) + (−)</td><td>Negative (−)</td><td>(−864) + (−434) = −1298</td></tr>
+    <tr><td>(−) + (+) or (+) + (−)</td><td>Sign of the larger absolute value; then subtract</td><td>864 + (−434) = 430 &nbsp;|&nbsp; −864 + 434 = −430</td></tr></table>
+    <div class="f-note">💡 When signs are different: <strong>subtract</strong> the smaller from the larger, then copy the sign of the number with the <strong>larger absolute value</strong>.</div></div>
+    <div class="f-group"><div class="f-group-label">Subtraction Rules — Key Trick: Change to Addition</div>
+    <table class="f-table"><tr><th>Case</th><th>Rule</th><th>Example</th></tr>
+    <tr><td>(+) − (+)</td><td>Ordinary subtraction. If subtrahend is larger, result is negative.</td><td>500 − 250 = 250 &nbsp;|&nbsp; 250 − 500 = −250</td></tr>
+    <tr><td>(+) − (−)</td><td>Subtraction → Addition; negative subtrahend becomes positive</td><td>864 − (−434) = 864 + 434 = 1298</td></tr>
+    <tr><td>(−) − (+)</td><td>Subtraction → Addition; positive subtrahend becomes negative; two negatives → add, keep negative</td><td>−864 − (434) = −864 + (−434) = −1298</td></tr>
+    <tr><td>(−) − (−)</td><td>Subtraction → Addition; negative subtrahend becomes positive</td><td>(−864) − (−434) = −864 + 434 = −430</td></tr></table>
+    <div class="f-note">💡 <strong>Shortcut for Subtraction:</strong> Keep the first number → Change the operation (− becomes +) → Change the sign of the second number. Then apply addition rules. (KCC: Keep, Change, Change)</div></div>
+    <div class="f-group"><div class="f-group-label">Multiplication Rules</div>
+    <table class="f-table"><tr><th>Signs</th><th>Result</th><th>Example</th></tr>
+    <tr><td>(+) × (+)</td><td>Positive (+)</td><td>50 × 50 = 2500</td></tr>
+    <tr><td>(−) × (−)</td><td>Positive (+)</td><td>(−50)(−50) = 2500</td></tr>
+    <tr><td>(+) × (−) or (−) × (+)</td><td>Negative (−)</td><td>50 × (−50) = −2500 &nbsp;|&nbsp; (−50)(50) = −2500</td></tr></table>
+    <div class="f-note">💡 <strong>Same signs → Positive. Different signs → Negative.</strong></div></div>
+    <div class="f-group"><div class="f-group-label">Division Rules</div>
+    <table class="f-table"><tr><th>Signs</th><th>Result</th><th>Example</th></tr>
+    <tr><td>(+) ÷ (+)</td><td>Positive (+)</td><td>2500 ÷ 50 = 50</td></tr>
+    <tr><td>(−) ÷ (−)</td><td>Positive (+)</td><td>(−2500) ÷ (−50) = 50</td></tr>
+    <tr><td>(+) ÷ (−)</td><td>Negative (−)</td><td>2500 ÷ (−50) = −50</td></tr>
+    <tr><td>(−) ÷ (+)</td><td>Negative (−)</td><td>(−2500) ÷ (50) = −50</td></tr></table>
+    <div class="f-note">💡 <strong>Same signs → Positive. Different signs → Negative.</strong> (Same rule as multiplication!)</div></div>
+    <div class="f-group"><div class="f-group-label">Quick Sign Rules Summary</div>
+    <div class="f-kw-grid">
+    <div class="f-kw-item"><div class="f-kw-word">+ × + = +</div><div class="f-kw-op">Same signs → Positive</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">− × − = +</div><div class="f-kw-op">Same signs → Positive</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">+ × − = −</div><div class="f-kw-op">Different signs → Negative</div></div>
+    <div class="f-kw-item"><div class="f-kw-word">− × + = −</div><div class="f-kw-op">Different signs → Negative</div></div>
+    </div></div>`},
+];
+
+// ── STATE ──
+let subject='vocab', mode='def2word';
+const TOTAL=15;
+let deck=[], qi=0, score=0, answered=false;
+const LETTERS=['A','B','C','D'];
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+// ── TABS ──
+document.querySelectorAll('.subject-tab').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.subject-tab').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    setSubject(this.dataset.sub);
+  });
+});
+
+function setSubject(s){
+  subject=s;
+  document.getElementById('modeRow').style.display=s==='vocab'?'':'none';
+  if(s==='math_formulas'){showFormulaScreen('math');}
+  else if(s==='verbtense'){showFormulaScreen('verbtense');}
+  else{hideFormulaScreen();startQuiz();}
 }
 
-function setMode(m) {
-  mode = m;
-  document.querySelectorAll('.mode-btn').forEach((b,i)=>{
-    b.classList.toggle('active',['def2word','word2def','mixed'][i]===m);
-  });
+function setMode(m){
+  mode=m;
+  ['def2word','word2def','mixed'].forEach((v,i)=>{document.getElementById('modeBtn'+i).classList.toggle('active',v===m);});
   startQuiz();
 }
 
-function startQuiz() {
-  deck = shuffle(words).slice(0, TOTAL);
-  qi = 0; score = 0; answered = false;
-  document.getElementById('resultScreen').style.display = 'none';
-  document.querySelector('.question-card').style.display = '';
-  document.getElementById('choices').style.display = '';
-  document.getElementById('feedback').className = 'feedback';
-  document.getElementById('feedback').textContent = '';
-  document.getElementById('nextBtn').style.display = 'none';
+// ── FORMULA / REVIEWER SCREEN ──
+const verbTenseReviewData = [
+  {
+    icon:"📗", title:"Simple Present",
+    content:`<div class="f-group"><div class="f-group-label">Formula</div>
+    <div class="f-row"><span class="f-name">He / She / It</span><span class="f-formula">Verb + s/es &nbsp;&nbsp;→ She <em>reads</em> every day.</span></div>
+    <div class="f-row"><span class="f-name">I / You / We / They</span><span class="f-formula">Base Verb &nbsp;&nbsp;→ They <em>read</em> every day.</span></div>
+    <div class="f-row"><span class="f-name">Auxiliary</span><span class="f-formula">Do (I/You/We/They) &nbsp;|&nbsp; Does (He/She/It)</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">do not / does not + base verb</span></div></div>
+    <div class="f-note">Used for: habits, routines, facts, and general truths.<br>
+    🔑 Signal words: always, usually, often, sometimes, never, every day/week</div>
+    <div class="f-group"><div class="f-group-label">Examples</div>
+    <div class="f-row"><span class="f-name">Routine</span><span class="f-formula">She <em>goes</em> to school every day.</span></div>
+    <div class="f-row"><span class="f-name">Fact</span><span class="f-formula">The sun <em>rises</em> in the east.</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">He <em>does not like</em> coffee.</span></div></div>`
+  },
+  {
+    icon:"📘", title:"Simple Past",
+    content:`<div class="f-group"><div class="f-group-label">Formula</div>
+    <div class="f-row"><span class="f-name">All subjects</span><span class="f-formula">Verb + d/ed &nbsp;&nbsp;(regular) &nbsp;→ She <em>walked</em> home.</span></div>
+    <div class="f-row"><span class="f-name">Irregular</span><span class="f-formula">V2 form &nbsp;&nbsp;→ He <em>went</em> to the store.</span></div>
+    <div class="f-row"><span class="f-name">Auxiliary</span><span class="f-formula">Did (all subjects)</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">did not + base verb (V1)</span></div></div>
+    <div class="f-note">Used for: completed actions at a specific time in the past.<br>
+    🔑 Signal words: yesterday, last (week/year/night), ago, in 2020, once, then</div>
+    <div class="f-group"><div class="f-group-label">Examples</div>
+    <div class="f-row"><span class="f-name">Regular</span><span class="f-formula">They <em>studied</em> all night.</span></div>
+    <div class="f-row"><span class="f-name">Irregular</span><span class="f-formula">She <em>ate</em> lunch at noon.</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">He <em>did not finish</em> the task.</span></div></div>`
+  },
+  {
+    icon:"📙", title:"Simple Future",
+    content:`<div class="f-group"><div class="f-group-label">Formula</div>
+    <div class="f-row"><span class="f-name">All subjects</span><span class="f-formula">Will + V1 (base verb)</span></div>
+    <div class="f-row"><span class="f-name">Formal (1st person)</span><span class="f-formula">Shall + V1 &nbsp;&nbsp;→ I <em>shall return</em>.</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">will not (won't) + V1</span></div></div>
+    <div class="f-note">Used for: future plans, promises, predictions, spontaneous decisions.<br>
+    🔑 Signal words: tomorrow, next (week/month/year), soon, later, in the future</div>
+    <div class="f-group"><div class="f-group-label">Examples</div>
+    <div class="f-row"><span class="f-name">Promise</span><span class="f-formula">I <em>will call</em> you tonight.</span></div>
+    <div class="f-row"><span class="f-name">Prediction</span><span class="f-formula">It <em>will rain</em> tomorrow.</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">She <em>won't attend</em> the meeting.</span></div></div>`
+  },
+  {
+    icon:"🟢", title:"Present Continuous",
+    content:`<div class="f-group"><div class="f-group-label">Formula</div>
+    <div class="f-row"><span class="f-name">I</span><span class="f-formula">Am + Verb+ing</span></div>
+    <div class="f-row"><span class="f-name">He / She / It</span><span class="f-formula">Is + Verb+ing</span></div>
+    <div class="f-row"><span class="f-name">You / We / They</span><span class="f-formula">Are + Verb+ing</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">Am/Is/Are + not + Verb+ing</span></div></div>
+    <div class="f-note">Used for: actions happening RIGHT NOW, or temporary ongoing actions.<br>
+    🔑 Signal words: now, right now, at the moment, currently, at this time, today</div>
+    <div class="f-group"><div class="f-group-label">Examples</div>
+    <div class="f-row"><span class="f-name">Right now</span><span class="f-formula">She <em>is eating</em> dinner right now.</span></div>
+    <div class="f-row"><span class="f-name">Temporary</span><span class="f-formula">I <em>am staying</em> at a hotel this week.</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">They <em>are not watching</em> TV.</span></div></div>`
+  },
+  {
+    icon:"🔵", title:"Past Continuous",
+    content:`<div class="f-group"><div class="f-group-label">Formula</div>
+    <div class="f-row"><span class="f-name">I / He / She / It</span><span class="f-formula">Was + Verb+ing</span></div>
+    <div class="f-row"><span class="f-name">You / We / They</span><span class="f-formula">Were + Verb+ing</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">Was/Were + not + Verb+ing</span></div></div>
+    <div class="f-note">Used for: actions that were in progress at a specific time in the past; often interrupted by another action.<br>
+    🔑 Signal words: while, when, at that time, at 5 o'clock yesterday</div>
+    <div class="f-group"><div class="f-group-label">Examples</div>
+    <div class="f-row"><span class="f-name">Interrupted</span><span class="f-formula">She <em>was sleeping</em> when the phone rang.</span></div>
+    <div class="f-row"><span class="f-name">Simultaneous</span><span class="f-formula">He <em>was cooking</em> while she <em>was cleaning</em>.</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">They <em>were not playing</em> outside.</span></div></div>`
+  },
+  {
+    icon:"🟡", title:"Future Continuous",
+    content:`<div class="f-group"><div class="f-group-label">Formula</div>
+    <div class="f-row"><span class="f-name">All subjects</span><span class="f-formula">Will be + Verb+ing</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">Will not be + Verb+ing</span></div></div>
+    <div class="f-note">Used for: actions that will be in progress at a specific future time.<br>
+    🔑 Signal words: at this time tomorrow, at 8 pm next Friday, still … in the future</div>
+    <div class="f-group"><div class="f-group-label">Examples</div>
+    <div class="f-row"><span class="f-name">Future in progress</span><span class="f-formula">At 9 am tomorrow, I <em>will be working</em>.</span></div>
+    <div class="f-row"><span class="f-name">Ongoing future</span><span class="f-formula">She <em>will be traveling</em> all week.</span></div></div>`
+  },
+  {
+    icon:"🟠", title:"Present Perfect",
+    content:`<div class="f-group"><div class="f-group-label">Formula</div>
+    <div class="f-row"><span class="f-name">I / You / We / They</span><span class="f-formula">Have + V3 (past participle)</span></div>
+    <div class="f-row"><span class="f-name">He / She / It</span><span class="f-formula">Has + V3 (past participle)</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">Have/Has + not + V3</span></div></div>
+    <div class="f-note">Used for: past actions with present relevance; experiences; actions that started in the past and continue now.<br>
+    🔑 Signal words: already, yet, just, ever, never, for, since, recently, so far</div>
+    <div class="f-group"><div class="f-group-label">Examples</div>
+    <div class="f-row"><span class="f-name">Experience</span><span class="f-formula">I <em>have visited</em> Japan twice.</span></div>
+    <div class="f-row"><span class="f-name">Duration</span><span class="f-formula">She <em>has lived</em> here for 5 years.</span></div>
+    <div class="f-row"><span class="f-name">Recent</span><span class="f-formula">He <em>has just finished</em> the report.</span></div></div>`
+  },
+  {
+    icon:"🔴", title:"Past Perfect",
+    content:`<div class="f-group"><div class="f-group-label">Formula</div>
+    <div class="f-row"><span class="f-name">All subjects</span><span class="f-formula">Had + V3 (past participle)</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">Had not (hadn't) + V3</span></div></div>
+    <div class="f-note">Used for: an action completed BEFORE another past action. The earlier action uses Past Perfect.<br>
+    🔑 Signal words: before, after, already, by the time, when, until, as soon as</div>
+    <div class="f-group"><div class="f-group-label">Examples</div>
+    <div class="f-row"><span class="f-name">Before past</span><span class="f-formula">She <em>had eaten</em> before he arrived.</span></div>
+    <div class="f-row"><span class="f-name">Sequence</span><span class="f-formula">By the time we got there, the show <em>had started</em>.</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">He <em>had not finished</em> when I called.</span></div></div>`
+  },
+  {
+    icon:"🟣", title:"Future Perfect",
+    content:`<div class="f-group"><div class="f-group-label">Formula</div>
+    <div class="f-row"><span class="f-name">All subjects</span><span class="f-formula">Will have + V3 (past participle)</span></div>
+    <div class="f-row"><span class="f-name">Negative</span><span class="f-formula">Will not have + V3</span></div></div>
+    <div class="f-note">Used for: an action that will be COMPLETED before a specific future time or event.<br>
+    🔑 Signal words: by the time, by (next year/Friday/8 pm), before, when</div>
+    <div class="f-group"><div class="f-group-label">Examples</div>
+    <div class="f-row"><span class="f-name">Completed by future time</span><span class="f-formula">By Friday, she <em>will have submitted</em> the report.</span></div>
+    <div class="f-row"><span class="f-name">Before future event</span><span class="f-formula">By the time he arrives, I <em>will have left</em>.</span></div></div>`
+  },
+  {
+    icon:"📋", title:"All Tenses — Quick Summary Table",
+    content:`<table class="f-table">
+    <tr><th>Tense</th><th>Formula</th><th>Signal Words</th></tr>
+    <tr><td>Simple Present</td><td>V / V+s/es</td><td>always, usually, every day</td></tr>
+    <tr><td>Simple Past</td><td>V+ed / V2</td><td>yesterday, ago, last…</td></tr>
+    <tr><td>Simple Future</td><td>will + V1</td><td>tomorrow, next…, soon</td></tr>
+    <tr><td>Present Continuous</td><td>am/is/are + V+ing</td><td>now, right now, at this moment</td></tr>
+    <tr><td>Past Continuous</td><td>was/were + V+ing</td><td>while, when (past)</td></tr>
+    <tr><td>Future Continuous</td><td>will be + V+ing</td><td>at this time tomorrow</td></tr>
+    <tr><td>Present Perfect</td><td>have/has + V3</td><td>already, yet, ever, since, for</td></tr>
+    <tr><td>Past Perfect</td><td>had + V3</td><td>before, after, by the time</td></tr>
+    <tr><td>Future Perfect</td><td>will have + V3</td><td>by (future time), before</td></tr></table>
+    <div class="f-group" style="margin-top:14px;"><div class="f-group-label">Auxiliary Verbs at a Glance</div>
+    <table class="f-table">
+    <tr><th>Subject</th><th>Present</th><th>Past</th><th>Future</th></tr>
+    <tr><td>I</td><td>am / do</td><td>was / did</td><td>will</td></tr>
+    <tr><td>He / She / It</td><td>is / does</td><td>was / did</td><td>will</td></tr>
+    <tr><td>You / We / They</td><td>are / do</td><td>were / did</td><td>will</td></tr></table></div>
+    <div class="f-group" style="margin-top:14px;"><div class="f-group-label">Common Irregular Verbs (V1 → V2 → V3)</div>
+    <table class="f-table">
+    <tr><th>V1 (Base)</th><th>V2 (Past)</th><th>V3 (Past Participle)</th></tr>
+    <tr><td>be</td><td>was/were</td><td>been</td></tr>
+    <tr><td>go</td><td>went</td><td>gone</td></tr>
+    <tr><td>eat</td><td>ate</td><td>eaten</td></tr>
+    <tr><td>write</td><td>wrote</td><td>written</td></tr>
+    <tr><td>drink</td><td>drank</td><td>drunk</td></tr>
+    <tr><td>fly</td><td>flew</td><td>flown</td></tr>
+    <tr><td>rise</td><td>rose</td><td>risen</td></tr>
+    <tr><td>sleep</td><td>slept</td><td>slept</td></tr>
+    <tr><td>take</td><td>took</td><td>taken</td></tr>
+    <tr><td>give</td><td>gave</td><td>given</td></tr>
+    <tr><td>run</td><td>ran</td><td>run</td></tr>
+    <tr><td>speak</td><td>spoke</td><td>spoken</td></tr>
+    <tr><td>drive</td><td>drove</td><td>driven</td></tr>
+    <tr><td>know</td><td>knew</td><td>known</td></tr>
+    <tr><td>see</td><td>saw</td><td>seen</td></tr>
+    <tr><td>come</td><td>came</td><td>come</td></tr>
+    <tr><td>think</td><td>thought</td><td>thought</td></tr>
+    <tr><td>bring</td><td>brought</td><td>brought</td></tr>
+    <tr><td>buy</td><td>bought</td><td>bought</td></tr>
+    <tr><td>teach</td><td>taught</td><td>taught</td></tr></table></div>`
+  },
+];
+
+function showFormulaScreen(type){
+  document.getElementById('progressWrap').style.display='none';
+  document.getElementById('questionCard').style.display='none';
+  document.getElementById('choices').style.display='none';
+  document.getElementById('hintBox').className='hint-box';
+  document.getElementById('feedback').style.display='none';
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('resultScreen').style.display='none';
+  document.getElementById('scoreDisplay').textContent='—';
+  document.getElementById('totalDisplay').textContent='—';
+  const fs=document.getElementById('formulaScreen');
+  fs.className='formula-screen show';
+  const data = type==='verbtense' ? verbTenseReviewData : formulaData;
+  const showQuizBtn = type==='verbtense';
+  fs.innerHTML=data.map((sec,i)=>`
+    <div class="formula-section${i===0?' open':''}" id="fsec${i}">
+      <div class="formula-section-header" onclick="toggleSection(${i})">
+        <span class="formula-section-icon">${sec.icon}</span>
+        <span class="formula-section-title">${sec.title}</span>
+        <span class="formula-section-arrow">▶</span>
+      </div>
+      <div class="formula-body">${sec.content}</div>
+    </div>`).join('')
+  + (showQuizBtn ? `<button class="next-btn" style="display:block;margin-top:4px;" onclick="startVerbTenseQuiz()">📝 Practice Quiz →</button>` : '');
+}
+
+function toggleSection(i){document.getElementById('fsec'+i).classList.toggle('open');}
+
+function hideFormulaScreen(){
+  document.getElementById('formulaScreen').className='formula-screen';
+  document.getElementById('progressWrap').style.display='';
+  document.getElementById('questionCard').style.display='';
+  document.getElementById('choices').style.display='';
+  document.getElementById('feedback').style.display='';
+}
+
+function startVerbTenseQuiz(){
+  hideFormulaScreen();
+  startQuiz(); // subject is already 'verbtense'
+}
+
+// ── QUIZ ──
+function startQuiz(){
+  qi=0;score=0;answered=false;
+  document.getElementById('resultScreen').style.display='none';
+  document.getElementById('questionCard').style.display='';
+  document.getElementById('choices').style.display='';
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').style.display='';
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('hintBox').className='hint-box';
+  if(subject==='vocab') deck=shuffle(vocabWords).slice(0,TOTAL);
+  else if(subject==='analogy') deck=shuffle(analogyQ).slice(0,TOTAL);
+  else if(subject==='prepplace') deck=shuffle(prepPlaceQ).slice(0,TOTAL);
+  else if(subject==='preptime') deck=shuffle(prepTimeQ).slice(0,TOTAL);
+  else if(subject==='sva') deck=shuffle(svaQ).slice(0,TOTAL);
+  else if(subject==='antonyms') deck=shuffle(antonymsQ).slice(0,TOTAL);
+  else if(subject==='verbtense') deck=shuffle(verbTenseQ).slice(0,TOTAL);
+  else if(subject==='grammar') deck=shuffle(grammarQ).slice(0,TOTAL);
+  else if(subject==='math_divis') deck=shuffle(divisQ).slice(0,TOTAL);
+  else if(subject==='gi_constitution') deck=shuffle(gi_constitution).slice(0,TOTAL);
+  else if(subject==='gi_government') deck=shuffle(gi_government).slice(0,TOTAL);
+  else if(subject==='gi_laws') deck=shuffle(gi_laws).slice(0,TOTAL);
+  else if(subject==='gi_environment') deck=shuffle(gi_environment).slice(0,TOTAL);
+  else if(subject==='gi_intl') deck=shuffle(gi_intl).slice(0,TOTAL);
+  else if(subject==='gi_science') deck=shuffle(gi_science).slice(0,TOTAL);
+  else if(subject==='gi_mixed') deck=shuffle(gi_mixed).slice(0,TOTAL);
+  else if(mathQ[subject]) deck=shuffle(mathQ[subject]).slice(0,Math.min(TOTAL,mathQ[subject].length));
   renderQ();
 }
 
-function renderQ() {
-  if(qi >= TOTAL) { showResult(); return; }
-  const pct = Math.round(qi/TOTAL*100);
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('pctLabel').textContent = pct + '%';
-  document.getElementById('qCounter').textContent = `Question ${qi+1} of ${TOTAL}`;
-  document.getElementById('scoreDisplay').textContent = score;
-  document.getElementById('totalDisplay').textContent = qi;
+function renderQ(){
+  const total=deck.length;
+  if(qi>=total){showResult();return;}
+  const pct=Math.round(qi/total*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('pctLabel').textContent=pct+'%';
+  document.getElementById('qCounter').textContent=`Question ${qi+1} of ${total}`;
+  document.getElementById('scoreDisplay').textContent=score;
+  document.getElementById('totalDisplay').textContent=qi;
+  document.getElementById('hintBox').className='hint-box';
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('nextBtn').style.display='none';
+  answered=false;
+  if(subject==='vocab') renderVocabQ();
+  else renderGenericQ();
+}
 
-  const [word, def] = deck[qi];
-  const useMode = mode==='mixed' ? (Math.random()<0.5?'def2word':'word2def') : mode;
-  const isD2W = useMode==='def2word';
-  const question = isD2W ? def : word;
-  const correctAnswer = isD2W ? word : def;
-  const distractors = shuffle(words.filter(w=>w[0]!==word)).slice(0,3).map(w=>isD2W?w[0]:w[1]);
-  const choices = shuffle([correctAnswer, ...distractors]);
+function renderVocabQ(){
+  const [word,def]=deck[qi];
+  const useMode=mode==='mixed'?(Math.random()<0.5?'def2word':'word2def'):mode;
+  const isD2W=useMode==='def2word';
+  const correct=isD2W?word:def;
+  const distractors=shuffle(vocabWords.filter(w=>w[0]!==word)).slice(0,3).map(w=>isD2W?w[0]:w[1]);
+  document.getElementById('qTypeLabel').textContent=isD2W?'What word matches this definition?':'What is the definition of:';
+  document.getElementById('questionText').textContent=isD2W?def:word;
+  renderChoices(shuffle([correct,...distractors]),correct);
+}
 
-  document.getElementById('qTypeLabel').textContent = isD2W ? 'What word matches this definition?' : 'What is the definition of:';
-  document.getElementById('questionText').textContent = question;
+const qLabels={vocab:'',analogy:'🔗 Complete the word analogy:',prepplace:'📍 Choose the correct preposition of place:',preptime:'⏰ Choose the correct preposition of time:',sva:'✅ Choose the correct verb form:',antonyms:'🔄 Choose the ANTONYM:',verbtense:'📝 Verb Tenses – choose the correct answer:',grammar:'💬 Grammar – choose the correct answer:',math_divis:'➗ Divisibility Rules:',gi_constitution:'📜 Philippine Constitution:',gi_government:'🏛️ Philippine Government:',gi_laws:'⚖️ Laws & Republic Acts:',gi_environment:'🌿 Environment & Science:',gi_intl:'🌐 International Affairs:',gi_science:'🔬 Science & Technology:',gi_mixed:'🎯 General Information:',math_pemdas:'🔢 Solve (PEMDAS):',math_fractions:'½ Fractions:',math_percent:'% Percentages:',math_ratio:'⚖️ Ratios & Proportions:',math_avg:'📊 Averages:',math_age:'👶 Age Problems:',math_speed:'🚗 Speed, Distance, Time:',math_interest:'💰 Simple Interest:',math_work:'🔧 Work Problems:',math_mixture:'🧪 Mixture Problems:',math_geo:'📐 Geometry:',math_algebra:'🔤 Algebra:',math_seq:'🔢 Number Sequences:'};
 
-  const choicesEl = document.getElementById('choices');
-  choicesEl.innerHTML = '';
-  choices.forEach((c, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'choice-btn';
-    btn.innerHTML = `<span class="choice-letter">${LETTERS[i]}</span><span>${c}</span>`;
-    btn.onclick = () => pick(btn, c, correctAnswer);
-    choicesEl.appendChild(btn);
+function renderGenericQ(){
+  const item=deck[qi];
+  document.getElementById('qTypeLabel').textContent=qLabels[subject]||'Choose the correct answer:';
+  document.getElementById('questionText').innerHTML=item.q.replace('___','<span class="analogy-blank">___</span>');
+  renderChoices(shuffle([item.answer,...item.distractors]),item.answer,item);
+}
+
+function renderChoices(choices,correct,item){
+  const el=document.getElementById('choices');
+  el.innerHTML='';
+  choices.forEach((c,i)=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';
+    btn.innerHTML=`<span class="choice-letter">${LETTERS[i]}</span><span>${c}</span>`;
+    btn.onclick=()=>pick(btn,c,correct,item);
+    el.appendChild(btn);
   });
-
-  document.getElementById('feedback').className = 'feedback';
-  document.getElementById('feedback').textContent = '';
-  document.getElementById('nextBtn').style.display = 'none';
-  answered = false;
 }
 
-function pick(btn, chosen, correct) {
-  if(answered) return;
-  answered = true;
-  const isCorrect = chosen === correct;
-  if(isCorrect) score++;
-
-  btn.classList.add(isCorrect ? 'correct' : 'wrong');
-  document.querySelectorAll('.choice-btn').forEach(b => {
-    b.disabled = true;
-    if(b.querySelector('span:last-child').textContent === correct) b.classList.add('correct');
+function pick(btn,chosen,correct,item){
+  if(answered)return;
+  answered=true;
+  const ok=chosen===correct;
+  if(ok)score++;
+  btn.classList.add(ok?'correct':'wrong');
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.disabled=true;
+    if(b.querySelector('span:last-child').textContent===correct)b.classList.add('correct');
   });
+  const fb=document.getElementById('feedback');
+  fb.textContent=ok?'✓ Correct!':`✗ Answer: "${correct}"`;
+  fb.className='feedback show '+(ok?'ok':'no');
 
-  const fb = document.getElementById('feedback');
-  fb.textContent = isCorrect ? '✓ Correct!' : `✗ The answer is: "${correct}"`;
-  fb.className = 'feedback show ' + (isCorrect ? 'ok' : 'no');
+  // For vocab wrong answers: show brief meaning of the word you picked
+  const hb=document.getElementById('hintBox');
+  if(!ok && subject==='vocab'){
+    const chosenWord=vocabWords.find(w=>w[0]===chosen||w[1]===chosen);
+    let html='';
+    if(chosenWord){
+      html+=`<div class="wrong-meaning"><span class="wm-label">You chose:</span> <strong>${chosenWord[0]}</strong> — ${chosenWord[1]}</div>`;
+    }
+    if(html){hb.innerHTML=html;hb.className='hint-box show meaning-box';}
+  } else if(item&&(item.hint||item.rule)){
+    hb.innerHTML=`<strong>${item.rule||''}</strong>${item.hint?' — '+item.hint:''}`;
+    hb.className='hint-box show';
+  }
 
-  const nextBtn = document.getElementById('nextBtn');
-  nextBtn.textContent = qi+1 < TOTAL ? 'Next →' : 'See Results →';
-  nextBtn.style.display = 'block';
-
-  document.getElementById('scoreDisplay').textContent = score;
-  document.getElementById('totalDisplay').textContent = qi+1;
+  const nb=document.getElementById('nextBtn');
+  nb.textContent=qi+1<deck.length?'Next →':'See Results →';
+  nb.style.display='block';
+  document.getElementById('scoreDisplay').textContent=score;
+  document.getElementById('totalDisplay').textContent=qi+1;
 }
 
-function nextQ() { qi++; renderQ(); }
+function nextQ(){qi++;renderQ();}
 
-function showResult() {
-  document.getElementById('progressFill').style.width = '100%';
-  document.getElementById('pctLabel').textContent = '100%';
-  document.querySelector('.question-card').style.display = 'none';
-  document.getElementById('choices').style.display = 'none';
-  document.getElementById('feedback').style.display = 'none';
-  document.getElementById('nextBtn').style.display = 'none';
-
-  const pct = Math.round(score/TOTAL*100);
-  const rs = document.getElementById('resultScreen');
-  rs.style.display = 'flex';
-
-  document.getElementById('resultEmoji').textContent = pct>=90?'🏆':pct>=70?'🎉':pct>=50?'👍':'📚';
-  document.getElementById('resultTitle').textContent = pct>=90?'Outstanding!':pct>=70?'Great job!':pct>=50?'Good effort!':'Keep studying!';
-  document.getElementById('resultScore').textContent = `${score}/${TOTAL}`;
-  document.getElementById('resultSub').textContent = `You answered ${pct}% correctly`;
-  document.getElementById('resultPct').textContent = pct + '%';
-
-  setTimeout(() => {
-    document.getElementById('resultBarFill').style.width = pct + '%';
-  }, 100);
-
-  document.getElementById('feedback').style.display = '';
+function showResult(){
+  document.getElementById('progressFill').style.width='100%';
+  document.getElementById('pctLabel').textContent='100%';
+  document.getElementById('questionCard').style.display='none';
+  document.getElementById('choices').style.display='none';
+  document.getElementById('feedback').style.display='none';
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('hintBox').className='hint-box';
+  const total=deck.length;
+  const pct=Math.round(score/total*100);
+  const rs=document.getElementById('resultScreen');
+  rs.style.display='flex';
+  document.getElementById('resultEmoji').textContent=pct>=90?'🏆':pct>=70?'🎉':pct>=50?'👍':'📚';
+  document.getElementById('resultTitle').textContent=pct>=90?'Outstanding!':pct>=70?'Great job!':pct>=50?'Good effort!':'Keep studying!';
+  document.getElementById('resultScore').textContent=`${score}/${total}`;
+  document.getElementById('resultSub').textContent=`You answered ${pct}% correctly`;
+  document.getElementById('resultPct').textContent=pct+'%';
+  setTimeout(()=>{document.getElementById('resultBarFill').style.width=pct+'%';},100);
+  document.getElementById('feedback').style.display='';
 }
 
+// Init
+document.getElementById('modeRow').style.display='';
 startQuiz();
 </script>
 </body>
