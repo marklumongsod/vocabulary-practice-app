@@ -117,9 +117,20 @@
     <div class="score-badge">Score: <b id="scoreDisplay">0</b>/<span id="totalDisplay">0</span></div>
   </div>
 
-  <div class="cat-label">📖 English</div>
+  <div class="cat-label">🇵🇭 General Information</div>
   <div class="subject-tabs">
-    <button class="subject-tab active" data-sub="vocab">📚 Vocabulary</button>
+    <button class="subject-tab active" data-sub="gi_constitution">📜 Constitution</button>
+    <button class="subject-tab" data-sub="gi_government">🏛️ Government</button>
+    <button class="subject-tab" data-sub="gi_laws">⚖️ Laws & RA</button>
+    <button class="subject-tab" data-sub="gi_environment">🌿 Environment</button>
+    <button class="subject-tab" data-sub="gi_intl">🌐 International</button>
+    <button class="subject-tab" data-sub="gi_science">🔬 Science & Tech</button>
+    <button class="subject-tab" data-sub="gi_mixed">🎯 Mixed GI</button>
+  </div>
+
+  <div class="cat-label" style="margin-top:9px;">📖 Verbal Ability</div>
+  <div class="subject-tabs">
+    <button class="subject-tab" data-sub="vocab">📚 Vocabulary</button>
     <button class="subject-tab" data-sub="analogy">🔗 Word Analogy</button>
     <button class="subject-tab" data-sub="prepplace">📍 Prep. Place</button>
     <button class="subject-tab" data-sub="preptime">⏰ Prep. Time</button>
@@ -129,7 +140,7 @@
     <button class="subject-tab" data-sub="grammar">💬 Grammar</button>
   </div>
 
-  <div class="cat-label" style="margin-top:9px;">🔢 Math</div>
+  <div class="cat-label" style="margin-top:9px;">🔢 Numerical Ability</div>
   <div class="subject-tabs">
     <button class="subject-tab" data-sub="math_pemdas">PEMDAS</button>
     <button class="subject-tab" data-sub="math_fractions">Fractions</button>
@@ -148,15 +159,14 @@
     <button class="subject-tab" data-sub="math_formulas">📋 Formulas</button>
   </div>
 
-  <div class="cat-label" style="margin-top:9px;">🇵🇭 General Info</div>
+  <div class="cat-label" style="margin-top:9px;">🧠 Analytical Ability</div>
   <div class="subject-tabs">
-    <button class="subject-tab" data-sub="gi_constitution">📜 Constitution</button>
-    <button class="subject-tab" data-sub="gi_government">🏛️ Government</button>
-    <button class="subject-tab" data-sub="gi_laws">⚖️ Laws & RA</button>
-    <button class="subject-tab" data-sub="gi_environment">🌿 Environment</button>
-    <button class="subject-tab" data-sub="gi_intl">🌐 International</button>
-    <button class="subject-tab" data-sub="gi_science">🔬 Science & Tech</button>
-    <button class="subject-tab" data-sub="gi_mixed">🎯 Mixed GI</button>
+    <button class="subject-tab" data-sub="an_series">🔢 Series & Patterns</button>
+    <button class="subject-tab" data-sub="an_syllogism">🧩 Syllogism</button>
+    <button class="subject-tab" data-sub="an_bloodrel">👪 Blood Relations</button>
+    <button class="subject-tab" data-sub="an_direction">🧭 Direction Sense</button>
+    <button class="subject-tab" data-sub="an_dataInterp">📊 Data Interpretation</button>
+    <button class="subject-tab" data-sub="an_pattern">🔷 Pattern Recognition</button>
   </div>
 
   <div class="mode-row" id="modeRow">
@@ -754,6 +764,80 @@ const gi_mixed = [
   {q:"Which entity has the exclusive power to initiate cases of impeachment?",answer:"House of Representatives",distractors:["Senate","Supreme Court","President"],hint:"The House initiates impeachment proceedings; the Senate acts as the impeachment court for trial.",rule:"Impeachment Power"},
 ];
 
+// ── ANALYTICAL ABILITY QUESTIONS ──
+
+const an_series = [
+  {q:"Find the next number: 2, 4, 8, 16, ___",answer:"32",distractors:["24","30","36"],hint:"Each number is multiplied by 2 (geometric pattern).",rule:"Number Series – ×2 pattern"},
+  {q:"Find the next number: 1, 4, 9, 16, 25, ___",answer:"36",distractors:["30","32","49"],hint:"These are perfect squares: 1²,2²,3²,4²,5²,6²=36.",rule:"Number Series – Perfect Squares"},
+  {q:"Find the next number: 3, 6, 11, 18, 27, ___",answer:"38",distractors:["36","40","35"],hint:"Differences: +3,+5,+7,+9,+11. 27+11=38.",rule:"Number Series – increasing odd differences"},
+  {q:"Find the missing number: 5, 10, 20, 40, ___, 160",answer:"80",distractors:["60","70","100"],hint:"Each term doubles the previous: 40×2=80.",rule:"Number Series – ×2 pattern"},
+  {q:"Find the next letter: A, C, E, G, ___",answer:"I",distractors:["H","J","K"],hint:"Skip one letter each time: A,(B)C,(D)E,(F)G,(H)I.",rule:"Letter Series – skip 1"},
+  {q:"Find the next term: Z, Y, X, W, ___",answer:"V",distractors:["U","T","S"],hint:"The alphabet goes backward one letter at a time.",rule:"Letter Series – reverse order"},
+  {q:"Find the next number: 100, 90, 81, 73, ___",answer:"66",distractors:["64","70","68"],hint:"Differences decrease by 1 each time: −10,−9,−8,−7. 73−7=66.",rule:"Number Series – decreasing differences"},
+  {q:"Find the next number: 1, 1, 2, 3, 5, 8, ___",answer:"13",distractors:["11","12","15"],hint:"Fibonacci Sequence: each number is the sum of the two before it. 5+8=13.",rule:"Fibonacci Sequence"},
+  {q:"Find the next number: 2, 5, 10, 17, 26, ___",answer:"37",distractors:["35","36","40"],hint:"Differences: +3,+5,+7,+9,+11. 26+11=37.",rule:"Number Series – increasing odd differences"},
+  {q:"Find the next number: 81, 27, 9, 3, ___",answer:"1",distractors:["0","-3","2"],hint:"Each term is divided by 3: 3÷3=1.",rule:"Number Series – ÷3 pattern"},
+  {q:"Find the missing letter: B, D, F, H, ___, L",answer:"J",distractors:["I","K","M"],hint:"Every other letter of the alphabet: B,D,F,H,J,L.",rule:"Letter Series – skip 1"},
+  {q:"Find the next number: 4, 9, 19, 39, ___",answer:"79",distractors:["69","74","89"],hint:"Each term: previous × 2 + 1. 39×2+1=79.",rule:"Number Series – ×2+1 pattern"},
+  {q:"Find the next number: 3, 9, 27, 81, ___",answer:"243",distractors:["162","216","324"],hint:"Each term is multiplied by 3 (powers of 3).",rule:"Number Series – ×3 pattern"},
+  {q:"Find the next pair: AZ, BY, CX, DW, ___",answer:"EV",distractors:["EU","FV","EW"],hint:"First letter moves forward (A,B,C,D,E); second letter moves backward (Z,Y,X,W,V).",rule:"Letter Series – opposite directions"},
+  {q:"Find the missing number: 6, 11, 21, 36, 56, ___",answer:"81",distractors:["76","86","91"],hint:"Differences: +5,+10,+15,+20,+25. 56+25=81.",rule:"Number Series – increasing by 5"},
+];
+
+const an_syllogism = [
+  {q:"All cats are animals. All animals need food. Therefore:",answer:"All cats need food",distractors:["All animals are cats","Some cats are not animals","No cats need food"],hint:"If A→B and B→C, then A→C (transitive/valid syllogism).",rule:"Syllogism – Transitive Logic"},
+  {q:"No fish can fly. All salmons are fish. Therefore:",answer:"No salmon can fly",distractors:["All salmons can fly","Some salmons can fly","All fish are salmons"],hint:"If no A is B, and all C are A, then no C is B.",rule:"Syllogism – Universal Negative"},
+  {q:"All teachers are educated. Maria is a teacher. Therefore:",answer:"Maria is educated",distractors:["Maria is not educated","All educated people are teachers","Maria might be educated"],hint:"If all A are B, and X is A, then X is B (definite conclusion).",rule:"Syllogism – Categorical"},
+  {q:"Some doctors are surgeons. All surgeons are skilled. What can we conclude?",answer:"Some doctors are skilled",distractors:["All doctors are skilled","No doctors are skilled","All skilled people are doctors"],hint:"If some A are B, and all B are C, then some A are C.",rule:"Syllogism – Particular Affirmative"},
+  {q:"If it rains, the ground gets wet. The ground is wet. Can we conclude it rained?",answer:"No, this is an invalid conclusion (affirming the consequent)",distractors:["Yes, it definitely rained","Yes, because wet ground only comes from rain","No, the ground can never get wet"],hint:"This is a logical fallacy — the ground could be wet from other causes (sprinklers, etc.), not just rain.",rule:"Logical Fallacy – Affirming the Consequent"},
+  {q:"All squares are rectangles. This shape is not a rectangle. Therefore:",answer:"This shape is not a square",distractors:["This shape is a square","This shape might be a square","Cannot be determined"],hint:"If all A are B, and X is not B, then X is not A (contrapositive).",rule:"Syllogism – Contrapositive"},
+  {q:"Some birds cannot fly. Penguins are birds. Can we conclude penguins cannot fly?",answer:"No — this is invalid; 'some birds' doesn't mean all birds, including penguins",distractors:["Yes, definitely","Yes, because penguins are birds","No bird can fly"],hint:"A 'some' statement about birds doesn't specifically identify penguins — we need direct evidence.",rule:"Syllogism – Invalid Generalization"},
+  {q:"All members of the club pay dues. John pays dues. Is John a member of the club?",answer:"Not necessarily — this is an invalid conclusion (affirming the consequent)",distractors:["Yes, John is definitely a member","No, John cannot be a member","Yes, because he pays dues"],hint:"Just because members pay dues doesn't mean everyone who pays dues is a member — someone else could pay dues too.",rule:"Logical Fallacy – Affirming the Consequent"},
+  {q:"No reptiles are warm-blooded. All snakes are reptiles. Therefore:",answer:"No snakes are warm-blooded",distractors:["All snakes are warm-blooded","Some snakes are warm-blooded","All warm-blooded animals are snakes"],hint:"If no A is B, and all C are A, then no C is B.",rule:"Syllogism – Universal Negative"},
+  {q:"All athletes are healthy. Some healthy people are vegetarians. Can we conclude all athletes are vegetarians?",answer:"No — this is an invalid conclusion",distractors:["Yes, definitely","Yes, because health relates to diet","All vegetarians are athletes"],hint:"'Some healthy people are vegetarians' doesn't mean ALL healthy people (including athletes) are vegetarians.",rule:"Syllogism – Invalid Generalization"},
+];
+
+const an_bloodrel = [
+  {q:"Pointing to a man, Rosa said, 'His mother is the only daughter of my mother.' How is Rosa related to the man?",answer:"Mother",distractors:["Sister","Aunt","Grandmother"],hint:"The only daughter of Rosa's mother is Rosa herself. So the man's mother is Rosa — Rosa is his MOTHER.",rule:"Blood Relations – Direct Relation"},
+  {q:"A is B's brother. C is B's mother. D is C's father. How is A related to D?",answer:"Grandson",distractors:["Son","Nephew","Brother"],hint:"C is B's mother, so C is also A's mother (since A and B are siblings). D is C's father, so D is A's grandfather → A is D's grandson.",rule:"Blood Relations – Family Tree"},
+  {q:"Introducing a woman, a man said, 'She is the daughter of my grandfather's only son.' How is the woman related to the man?",answer:"Sister",distractors:["Daughter","Mother","Cousin"],hint:"My grandfather's only son = my father (if I have no uncles) or myself. The daughter of my father is my sister.",rule:"Blood Relations – Sibling Relation"},
+  {q:"P is the father of Q and R. Q is the sister of R. How is Q related to P?",answer:"Daughter",distractors:["Son","Sister","Mother"],hint:"Q is the sister of R, meaning Q is female. Since P is the father of Q, Q is P's daughter.",rule:"Blood Relations – Direct Relation"},
+  {q:"Pointing to a photo, Ana said, 'He is the son of my father's only son.' How is the boy in the photo related to Ana?",answer:"Nephew (or Son, if Ana is male) — typically Nephew if Ana is female",distractors:["Brother","Cousin","Grandson"],hint:"My father's only son = my brother (or myself). The son of my brother is my NEPHEW.",rule:"Blood Relations – Nephew Relation"},
+  {q:"M is the son of N. N is the daughter of O. If P is the husband of O, how is P related to M?",answer:"Grandfather",distractors:["Father","Uncle","Brother"],hint:"N is O's daughter, and M is N's son, so O is M's grandmother. P is O's husband → P is M's grandfather.",rule:"Blood Relations – Family Tree"},
+  {q:"X and Y are sisters. Z is X's mother. W is Z's father. How is W related to Y?",answer:"Grandfather",distractors:["Father","Uncle","Brother"],hint:"Z is X's mother (and Y's mother, since they are sisters). W is Z's father → W is Y's grandfather.",rule:"Blood Relations – Family Tree"},
+  {q:"A woman says, 'This man's wife is the only daughter of my father.' How is the woman related to the man?",answer:"Wife",distractors:["Sister","Mother","Daughter"],hint:"The only daughter of my father is myself. So the man's wife is the woman speaking — she is his WIFE.",rule:"Blood Relations – Direct Relation"},
+];
+
+const an_direction = [
+  {q:"Ana walks 5 km North, then turns right and walks 3 km. In which direction is she now facing?",answer:"East",distractors:["West","South","North"],hint:"Facing North, turning right means you now face EAST.",rule:"Direction Sense – Turning Right from North"},
+  {q:"A man walks 10 km East, then turns left and walks 5 km. Then he turns left again and walks 10 km. How far is he from his starting point?",answer:"5 km",distractors:["10 km","15 km","20 km"],hint:"His path forms a shape where his final position is directly aligned 5 km from the start (parallel offset).",rule:"Direction Sense – Distance Calculation"},
+  {q:"If South-East becomes North, and North-East becomes West, what will North become?",answer:"South-East",distractors:["North-West","South-West","East"],hint:"This is a rotation puzzle — each direction shifts by a consistent angle. Track the rotation pattern (135° rotation).",rule:"Direction Sense – Rotation Puzzle"},
+  {q:"Facing North, if you turn 90° clockwise, then 180°, which direction do you face?",answer:"West",distractors:["East","South","North"],hint:"North + 90° clockwise = East. East + 180° = West.",rule:"Direction Sense – Cumulative Turns"},
+  {q:"A boy walks 4 km South, then 3 km West. How far is he from the starting point (straight line)?",answer:"5 km",distractors:["7 km","4 km","3 km"],hint:"This forms a right triangle: 3² + 4² = 5² (Pythagorean theorem). √(9+16)=√25=5.",rule:"Direction Sense – Pythagorean Distance"},
+  {q:"If you are facing West and turn 45° to your right twice, which direction are you now facing?",answer:"North",distractors:["East","South","North-East"],hint:"West + 45° = North-West. North-West + 45° = North.",rule:"Direction Sense – Multiple Turns"},
+  {q:"Ravi walks 6 km North, then 8 km East. What is the shortest distance back to his starting point?",answer:"10 km",distractors:["14 km","12 km","8 km"],hint:"Right triangle: 6² + 8² = 10² (Pythagorean triple 6-8-10).",rule:"Direction Sense – Pythagorean Distance"},
+];
+
+const an_dataInterp = [
+  {q:"A school has 500 students. 60% are girls. How many boys are there?",answer:"200",distractors:["300","250","150"],hint:"60% are girls → 40% are boys. 40% of 500 = 200.",rule:"Data Interpretation – Percentage of Total"},
+  {q:"A company's sales were: Jan=₱50,000, Feb=₱65,000, Mar=₱45,000. What was the average monthly sale?",answer:"₱53,333",distractors:["₱50,000","₱55,000","₱60,000"],hint:"Total=160,000. Average=160,000÷3≈53,333.",rule:"Data Interpretation – Average"},
+  {q:"In a survey of 200 people, 120 preferred coffee and the rest preferred tea. What % preferred tea?",answer:"40%",distractors:["60%","30%","50%"],hint:"Tea drinkers = 200−120=80. 80/200×100=40%.",rule:"Data Interpretation – Percentage"},
+  {q:"A factory produced 1,200 units in 4 days. If production rate stays constant, how many units in 10 days?",answer:"3,000 units",distractors:["2,500 units","3,500 units","2,000 units"],hint:"Rate = 1200÷4=300 units/day. 300×10=3,000.",rule:"Data Interpretation – Rate Extrapolation"},
+  {q:"A pie chart shows Budget allocation: Education 30%, Health 25%, Infrastructure 20%, Others 25%. If total budget is ₱2,000,000, how much goes to Health?",answer:"₱500,000",distractors:["₱400,000","₱600,000","₱450,000"],hint:"25% of ₱2,000,000 = ₱500,000.",rule:"Data Interpretation – Pie Chart"},
+  {q:"Test scores of 5 students: 78, 85, 90, 65, 82. What is the median score?",answer:"82",distractors:["78","85","80"],hint:"Arrange in order: 65,78,82,85,90. The middle value is 82.",rule:"Data Interpretation – Median"},
+  {q:"A bar graph shows monthly rainfall (mm): Jun=150, Jul=200, Aug=180, Sep=120. Which month had the highest rainfall?",answer:"July",distractors:["June","August","September"],hint:"Compare all values: 150, 200, 180, 120. The highest is July at 200mm.",rule:"Data Interpretation – Reading a Bar Graph"},
+  {q:"Population grew from 40,000 to 44,000 in one year. What was the percentage growth?",answer:"10%",distractors:["8%","12%","4%"],hint:"Growth=4,000. %Growth=(4,000/40,000)×100=10%.",rule:"Data Interpretation – Growth Rate"},
+];
+
+const an_pattern = [
+  {q:"Which figure comes next in the pattern: Circle, Square, Triangle, Circle, Square, ___?",answer:"Triangle",distractors:["Circle","Square","Pentagon"],hint:"The pattern repeats every 3 shapes: Circle, Square, Triangle.",rule:"Pattern Recognition – Repeating Sequence"},
+  {q:"A pattern shows dots increasing: 1, 3, 6, 10, 15, ___. What's next?",answer:"21",distractors:["18","20","24"],hint:"These are triangular numbers. Differences increase by 1 each time: +2,+3,+4,+5,+6. 15+6=21.",rule:"Pattern Recognition – Triangular Numbers"},
+  {q:"In a pattern of shaded boxes, every 4th box is shaded starting from box 1. Which of these boxes will be shaded: box 17?",answer:"Yes, box 17 is shaded",distractors:["No, box 17 is not shaded","Cannot be determined","Only box 16 is shaded"],hint:"Shaded boxes: 1,5,9,13,17,21... (every 4th, starting at 1). 17 fits: (17-1)/4=4, a whole number.",rule:"Pattern Recognition – Modular Pattern"},
+  {q:"If the pattern is: 2 squares, 1 circle, 4 squares, 1 circle, 6 squares, 1 circle... how many squares come before the 4th circle?",answer:"8 squares",distractors:["6 squares","10 squares","4 squares"],hint:"The squares increase by 2 each time: 2,4,6,8. Before the 4th circle comes 8 squares.",rule:"Pattern Recognition – Increasing Groups"},
+  {q:"Which shape is the odd one out: Circle, Circle, Square, Circle, Circle?",answer:"Square",distractors:["First Circle","Last Circle","None"],hint:"All shapes are circles except one square — the square doesn't match the group.",rule:"Pattern Recognition – Odd One Out"},
+  {q:"A wallpaper pattern repeats every 5 tiles: Red, Blue, Blue, Green, Yellow. What color is tile #23?",answer:"Blue",distractors:["Red","Green","Yellow"],hint:"23 ÷ 5 = 4 remainder 3. The 3rd tile in the pattern (Red,Blue,Blue,Green,Yellow) is Blue.",rule:"Pattern Recognition – Modular Cycle"},
+];
+
 // ── FORMULA REFERENCE DATA ──
 const formulaData = [
   {icon:"🔢",title:"PEMDAS – Order of Operations",content:`
@@ -983,7 +1067,7 @@ const formulaData = [
 ];
 
 // ── STATE ──
-let subject='vocab', mode='def2word';
+let subject='gi_constitution', mode='def2word';
 const TOTAL=15;
 let deck=[], qi=0, score=0, answered=false;
 const LETTERS=['A','B','C','D'];
@@ -1243,6 +1327,12 @@ function startQuiz(){
   else if(subject==='gi_intl') deck=shuffle(gi_intl).slice(0,TOTAL);
   else if(subject==='gi_science') deck=shuffle(gi_science).slice(0,TOTAL);
   else if(subject==='gi_mixed') deck=shuffle(gi_mixed).slice(0,TOTAL);
+  else if(subject==='an_series') deck=shuffle(an_series).slice(0,TOTAL);
+  else if(subject==='an_syllogism') deck=shuffle(an_syllogism).slice(0,TOTAL);
+  else if(subject==='an_bloodrel') deck=shuffle(an_bloodrel).slice(0,TOTAL);
+  else if(subject==='an_direction') deck=shuffle(an_direction).slice(0,TOTAL);
+  else if(subject==='an_dataInterp') deck=shuffle(an_dataInterp).slice(0,TOTAL);
+  else if(subject==='an_pattern') deck=shuffle(an_pattern).slice(0,TOTAL);
   else if(mathQ[subject]) deck=shuffle(mathQ[subject]).slice(0,Math.min(TOTAL,mathQ[subject].length));
   renderQ();
 }
@@ -1276,7 +1366,7 @@ function renderVocabQ(){
   renderChoices(shuffle([correct,...distractors]),correct);
 }
 
-const qLabels={vocab:'',analogy:'🔗 Complete the word analogy:',prepplace:'📍 Choose the correct preposition of place:',preptime:'⏰ Choose the correct preposition of time:',sva:'✅ Choose the correct verb form:',antonyms:'🔄 Choose the ANTONYM:',verbtense:'📝 Verb Tenses – choose the correct answer:',grammar:'💬 Grammar – choose the correct answer:',math_divis:'➗ Divisibility Rules:',gi_constitution:'📜 Philippine Constitution:',gi_government:'🏛️ Philippine Government:',gi_laws:'⚖️ Laws & Republic Acts:',gi_environment:'🌿 Environment & Science:',gi_intl:'🌐 International Affairs:',gi_science:'🔬 Science & Technology:',gi_mixed:'🎯 General Information:',math_pemdas:'🔢 Solve (PEMDAS):',math_fractions:'½ Fractions:',math_percent:'% Percentages:',math_ratio:'⚖️ Ratios & Proportions:',math_avg:'📊 Averages:',math_age:'👶 Age Problems:',math_speed:'🚗 Speed, Distance, Time:',math_interest:'💰 Simple Interest:',math_work:'🔧 Work Problems:',math_mixture:'🧪 Mixture Problems:',math_geo:'📐 Geometry:',math_algebra:'🔤 Algebra:',math_seq:'🔢 Number Sequences:'};
+const qLabels={vocab:'',analogy:'🔗 Complete the word analogy:',prepplace:'📍 Choose the correct preposition of place:',preptime:'⏰ Choose the correct preposition of time:',sva:'✅ Choose the correct verb form:',antonyms:'🔄 Choose the ANTONYM:',verbtense:'📝 Verb Tenses – choose the correct answer:',grammar:'💬 Grammar – choose the correct answer:',math_divis:'➗ Divisibility Rules:',gi_constitution:'📜 Philippine Constitution:',gi_government:'🏛️ Philippine Government:',gi_laws:'⚖️ Laws & Republic Acts:',gi_environment:'🌿 Environment & Science:',gi_intl:'🌐 International Affairs:',gi_science:'🔬 Science & Technology:',gi_mixed:'🎯 General Information:',an_series:'🔢 Series & Patterns:',an_syllogism:'🧩 Syllogism / Logical Reasoning:',an_bloodrel:'👪 Blood Relations:',an_direction:'🧭 Direction Sense:',an_dataInterp:'📊 Data Interpretation:',an_pattern:'🔷 Pattern Recognition:',math_pemdas:'🔢 Solve (PEMDAS):',math_fractions:'½ Fractions:',math_percent:'% Percentages:',math_ratio:'⚖️ Ratios & Proportions:',math_avg:'📊 Averages:',math_age:'👶 Age Problems:',math_speed:'🚗 Speed, Distance, Time:',math_interest:'💰 Simple Interest:',math_work:'🔧 Work Problems:',math_mixture:'🧪 Mixture Problems:',math_geo:'📐 Geometry:',math_algebra:'🔤 Algebra:',math_seq:'🔢 Number Sequences:'};
 
 function renderGenericQ(){
   const item=deck[qi];
@@ -1356,7 +1446,7 @@ function showResult(){
 }
 
 // Init
-document.getElementById('modeRow').style.display='';
+document.getElementById('modeRow').style.display=subject==='vocab'?'':'none';
 startQuiz();
 </script>
 </body>
