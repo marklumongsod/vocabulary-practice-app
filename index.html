@@ -128,14 +128,25 @@
     <button class="subject-tab" data-sub="gi_mixed">🎯 Mixed GI</button>
   </div>
 
-  <div class="cat-label" style="margin-top:9px;">📖 Verbal Ability</div>
+  <div class="cat-label" style="margin-top:9px;">📖 Verbal Ability — CSE Scope</div>
+  <div class="subject-tabs">
+    <button class="subject-tab" data-sub="vb_wordmeaning">1️⃣ Word Meaning</button>
+    <button class="subject-tab" data-sub="vb_sentcomp">2️⃣ Sentence Completion</button>
+    <button class="subject-tab" data-sub="vb_error">3️⃣ Error Recognition</button>
+    <button class="subject-tab" data-sub="vb_structure">4️⃣ Sentence Structure</button>
+    <button class="subject-tab" data-sub="vb_paragraph">5️⃣ Paragraph Org.</button>
+    <button class="subject-tab" data-sub="vb_reading">6️⃣ Reading Comp.</button>
+  </div>
+
+  <div class="cat-label" style="margin-top:9px;">📖 Verbal Ability — Drills</div>
   <div class="subject-tabs">
     <button class="subject-tab" data-sub="vocab">📚 Vocabulary</button>
     <button class="subject-tab" data-sub="analogy">🔗 Word Analogy</button>
+    <button class="subject-tab" data-sub="antonyms">🔄 Antonyms</button>
+    <button class="subject-tab" data-sub="vb_prepadv">🎯 Adv. Prepositions</button>
     <button class="subject-tab" data-sub="prepplace">📍 Prep. Place</button>
     <button class="subject-tab" data-sub="preptime">⏰ Prep. Time</button>
     <button class="subject-tab" data-sub="sva">✅ Subject-Verb</button>
-    <button class="subject-tab" data-sub="antonyms">🔄 Antonyms</button>
     <button class="subject-tab" data-sub="verbtense">📝 Verb Tenses</button>
     <button class="subject-tab" data-sub="grammar">💬 Grammar</button>
   </div>
@@ -161,6 +172,7 @@
 
   <div class="cat-label" style="margin-top:9px;">🧠 Analytical Ability</div>
   <div class="subject-tabs">
+    <button class="subject-tab" data-sub="an_numAnalogy">🔢 Number Analogy</button>
     <button class="subject-tab" data-sub="an_series">🔢 Series & Patterns</button>
     <button class="subject-tab" data-sub="an_syllogism">🧩 Syllogism</button>
     <button class="subject-tab" data-sub="an_bloodrel">👪 Blood Relations</button>
@@ -764,7 +776,118 @@ const gi_mixed = [
   {q:"Which entity has the exclusive power to initiate cases of impeachment?",answer:"House of Representatives",distractors:["Senate","Supreme Court","President"],hint:"The House initiates impeachment proceedings; the Senate acts as the impeachment court for trial.",rule:"Impeachment Power"},
 ];
 
+// ── VERBAL: WORD MEANING (synonyms in context) ──
+const vb_wordmeaning = [
+  {q:"The heavy rains began to ABATE, allowing the trapped commuters to finally head home.",answer:"subside",distractors:["intensify","persist","transform"],hint:"Abate = to lessen or die down. The rains subsided so people could leave.",rule:"Word Meaning – Synonym in Context"},
+  {q:"Known for her BENEVOLENT nature, the mayor regularly organizes feeding programs for poor communities.",answer:"charitable",distractors:["malicious","tyrannical","indifferent"],hint:"Benevolent = kind and generous. Feeding programs are a charitable act.",rule:"Word Meaning – Synonym in Context"},
+  {q:"The weather in the region is highly CAPRICIOUS; it can be sunny now and stormy in an hour.",answer:"fickle",distractors:["predictable","pleasant","constant"],hint:"Capricious = changing suddenly and unpredictably. Fickle means the same.",rule:"Word Meaning – Synonym in Context"},
+  {q:"Only the most DILIGENT students managed to pass the highly competitive scholarship exam.",answer:"conscientious",distractors:["negligent","brilliant","fortunate"],hint:"Diligent = hardworking and careful. Conscientious means the same.",rule:"Word Meaning – Synonym in Context"},
+  {q:"The joy of winning the lottery proved to be EPHEMERAL after they realized the heavy taxes involved.",answer:"fleeting",distractors:["permanent","spiritual","internal"],hint:"Ephemeral = short-lived. Fleeting means lasting only briefly.",rule:"Word Meaning – Synonym in Context"},
+  {q:"Which word is NOT a synonym of FRUGAL? (Being frugal with government funds ensures money is spent wisely.)",answer:"extravagant",distractors:["economical","thrifty","stingy"],hint:"Frugal = careful with money. Extravagant is the OPPOSITE — it means wasteful spending.",rule:"Word Meaning – Odd One Out"},
+  {q:"Which word is NOT a synonym of IMPARTIAL? (To ensure a fair trial, the judge must remain impartial.)",answer:"biased",distractors:["neutral","objective","detached"],hint:"Impartial = fair and unbiased. Biased is its OPPOSITE.",rule:"Word Meaning – Odd One Out"},
+  {q:"Which word is NOT a synonym of JUDICIOUS? (The board's judicious distribution of assets saved the company.)",answer:"reckless",distractors:["prudent","wise","fair"],hint:"Judicious = showing good judgment. Reckless is the OPPOSITE — careless and rash.",rule:"Word Meaning – Odd One Out"},
+  {q:"Which word is NOT a synonym of LACONIC? (The manager gave a laconic explanation, leaving staff to figure out the rest.)",answer:"wordy",distractors:["brief","concise","quiet"],hint:"Laconic = using very few words. Wordy is the OPPOSITE.",rule:"Word Meaning – Odd One Out"},
+  {q:"Which word is NOT a synonym of OBSOLETE? (Floppy disks have become completely obsolete.)",answer:"current",distractors:["out-of-date","ancient","useless"],hint:"Obsolete = no longer in use, outdated. Current is the OPPOSITE.",rule:"Word Meaning – Odd One Out"},
+];
+
+// ── VERBAL: SENTENCE COMPLETION (homonyms / commonly confused words) ──
+const vb_sentcomp = [
+  {q:"The HR department implemented a new ___ of passage for regularizing contractual workers.",answer:"rite",distractors:["right","write","ripe"],hint:"'Rite of passage' = a ceremony or process marking a transition. 'Right' = entitlement; 'write' = to put words on paper.",rule:"Homonyms: rite / right / write"},
+  {q:"Public servants are expected to strictly adhere to the ethical ___ of the civil service.",answer:"principles",distractors:["principals","principals'","principled"],hint:"'Principles' = rules or standards. 'Principal' = head of a school, or main/chief.",rule:"Homonyms: principle / principal"},
+  {q:"The sudden change in administration did not ___ the daily operations of the local bureau.",answer:"affect",distractors:["effect","effort","afford"],hint:"AFFECT is usually the VERB (to influence). EFFECT is usually the NOUN (the result).",rule:"Homonyms: affect / effect"},
+  {q:"The legal team advised the director to ___ his rights and remain silent during the investigation.",answer:"waive",distractors:["wave","weave","wafer"],hint:"'Waive' = to give up a right or claim. 'Wave' = to move your hand.",rule:"Homonyms: waive / wave"},
+  {q:"The agency will penalize any contractor who uses ___ materials to build the public school building.",answer:"coarse",distractors:["course","corps","corpse"],hint:"'Coarse' = rough or low quality. 'Course' = a path or a class.",rule:"Homonyms: coarse / course"},
+  {q:"The general public is requested to keep ___ during the official flag-raising ceremony.",answer:"quiet",distractors:["quite","quit","quote"],hint:"'Quiet' = silent. 'Quite' = fairly/completely. 'Quit' = to stop.",rule:"Homonyms: quiet / quite / quit"},
+  {q:"The budget committee had to ensure that the allocated funds were used for ___ purposes only.",answer:"capital",distractors:["capitol","capture","captain"],hint:"'Capital' = money/assets, or a main city. 'Capitol' = the actual government BUILDING.",rule:"Homonyms: capital / capitol"},
+  {q:"Reviewing your files thoroughly before submission is a great way to avoid losing ___ documents.",answer:"loose",distractors:["lose","loss","lost"],hint:"'Loose' (adjective) = not tightly fastened. 'Lose' (verb) = to misplace. Here it describes the documents.",rule:"Homonyms: loose / lose"},
+  {q:"The regional director found it difficult to ___ the new budget constraints imposed by the central office.",answer:"accept",distractors:["except","expect","excerpt"],hint:"'Accept' = to receive or agree to. 'Except' = excluding. 'Expect' = to anticipate.",rule:"Homonyms: accept / except / expect"},
+  {q:"The municipal council is currently searching for an ideal ___ to build the new evacuation center.",answer:"site",distractors:["sight","cite","side"],hint:"'Site' = a location. 'Sight' = vision. 'Cite' = to quote a source.",rule:"Homonyms: site / sight / cite"},
+];
+
+// ── VERBAL: ADVANCED PREPOSITIONS (paired) ──
+const vb_prepadv = [
+  {q:"The budget surplus will be divided equally ___ the four local districts, ___ any political interference.",answer:"among / without",distractors:["between / without","between / with","among / against"],hint:"AMONG is used for THREE OR MORE (four districts). BETWEEN is for two. 'Without' = free from interference.",rule:"Between (2) vs Among (3+)"},
+  {q:"___ submitting the late liquidation documents, the clerk must also apologize ___ the department head.",answer:"Besides / to",distractors:["Beside / with","Beside / to","Besides / for"],hint:"BESIDES = 'in addition to'. BESIDE = 'next to'. You apologize TO a person.",rule:"Beside vs Besides"},
+  {q:"All government officials are expected to comply ___ the code of conduct and refrain ___ accepting expensive gifts.",answer:"with / from",distractors:["with / off","to / from","by / in"],hint:"Fixed pairs: 'comply WITH' and 'refrain FROM'. These are idiomatic and must be memorized.",rule:"Fixed Prepositions: comply with / refrain from"},
+  {q:"The internal audit team walked ___ the entire building to search for discrepancies ___ the records.",answer:"throughout / within",distractors:["along / between","through / into","over / among"],hint:"THROUGHOUT = in every part of. WITHIN = inside of. Both fit the whole-coverage meaning.",rule:"Throughout / Within"},
+  {q:"The legal dispute ___ the two administrative assistants was finally settled ___ court mediation.",answer:"between / through",distractors:["among / through","among / cross","between / by"],hint:"BETWEEN is used for exactly TWO people. 'Settled THROUGH mediation' = by means of.",rule:"Between (2) + Through (means)"},
+  {q:"The dynamic new supervisor sat ___ the director ___ the duration of the multi-agency emergency meeting.",answer:"beside / during",distractors:["besides / during","beside / along","besides / throughout"],hint:"BESIDE = physically next to. DURING = throughout a period of time.",rule:"Beside (position) / During (time)"},
+  {q:"The newly bought security cameras were installed ___ the ceiling, directly ___ the main vault door.",answer:"against / above",distractors:["on / over","in / under","at / beneath"],hint:"'Against the ceiling' = pressed up to it. 'Above' = higher than, without touching.",rule:"Against / Above"},
+  {q:"The agency had to choose ___ implementing an automated system ___ maintaining the old manual layout.",answer:"between / and",distractors:["among / or","between / or","among / and"],hint:"The fixed pair is 'choose BETWEEN X AND Y' — never 'between…or'.",rule:"Fixed Pair: between … and"},
+  {q:"Public commuters stood ___ the shade of the terminal building while waiting ___ the delayed shuttle bus.",answer:"in / for",distractors:["under / for","inside / to","below / at"],hint:"The idiom is 'IN the shade' (not under). And you always wait FOR something.",rule:"Idiom: in the shade / wait for"},
+  {q:"The updated memorandum was distributed ___ all regional offices ___ email.",answer:"to / via",distractors:["for / by","towards / through","in / across"],hint:"Distributed TO recipients. VIA = by way of / by means of (email).",rule:"To (recipient) / Via (means)"},
+];
+
+// ── VERBAL: ERROR RECOGNITION ──
+const vb_error = [
+  {q:"Find the error: (a) Not only the supervisor / (b) but also the employees / (c) was required / (d) to attend the seminar. / (e) no error",answer:"(c) was required",distractors:["(a) Not only the supervisor","(b) but also the employees","(e) no error"],hint:"With 'not only…but also', the verb agrees with the NEARER subject. 'Employees' is plural → should be 'WERE required'.",rule:"SVA: Not only…but also = nearer subject"},
+  {q:"Find the error: (a) The data collected from the survey / (b) indicates / (c) that there are fewer applicants / (d) this year. / (e) no error",answer:"(b) indicates",distractors:["(a) The data collected from the survey","(c) that there are fewer applicants","(e) no error"],hint:"'Data' is the PLURAL of 'datum'. In formal usage it takes a plural verb → 'INDICATE'.",rule:"SVA: data = plural"},
+  {q:"Find the error: (a) The manager demanded that the report, / (b) is submitted / (c) before the deadline / (d) tomorrow. / (e) no error",answer:"(b) is submitted",distractors:["(a) The manager demanded that the report,","(c) before the deadline","(e) no error"],hint:"After verbs of demand/request/insist, use the SUBJUNCTIVE: 'that the report BE SUBMITTED'.",rule:"Subjunctive Mood: demand that … be"},
+  {q:"Find the error: (a) Each employee must ensure / that their / (b) identification card / (c) is worn / (d) at all times. / (e) no error",answer:"(b) identification card (pronoun mismatch with 'their')",distractors:["(a) Each employee must ensure","(c) is worn","(e) no error"],hint:"'Each employee' is SINGULAR, so the pronoun should be 'his or her identification card', not 'their'.",rule:"Pronoun Agreement: Each = singular"},
+  {q:"Which is the correct construction?",answer:"Scarcely had she finished her presentation WHEN the panel asked questions.",distractors:["Scarcely had she finished … THAN the panel asked questions.","Scarcely had she finished … AS the panel asked questions.","Scarcely had she finished … THEN the panel asked questions."],hint:"The fixed pairs are: SCARCELY … WHEN, HARDLY … WHEN, and NO SOONER … THAN.",rule:"Correlative Pairs: scarcely…when / no sooner…than"},
+  {q:"Find the error: 'The committee have decided to postpone the hearing.'",answer:"'have' should be 'has'",distractors:["'committee' should be 'committees'","'decided' should be 'decide'","no error"],hint:"'Committee' is a collective noun taking a SINGULAR verb → 'The committee HAS decided'.",rule:"SVA: Collective Nouns = singular"},
+  {q:"Find the error: 'She is interested on joining the training program.'",answer:"'on' should be 'in'",distractors:["'is' should be 'are'","'joining' should be 'to join'","no error"],hint:"The correct idiom is 'interested IN', never 'interested on'.",rule:"Preposition: interested in"},
+  {q:"Find the error: 'Neither the clerks nor the supervisor were present.'",answer:"'were' should be 'was'",distractors:["'Neither' should be 'Either'","'nor' should be 'or'","no error"],hint:"With neither…nor, the verb agrees with the NEARER subject. 'Supervisor' is singular → WAS.",rule:"SVA: Neither…nor = nearer subject"},
+  {q:"Find the error: 'He submitted the report yesterday and completes the form today.'",answer:"'completes' should be 'completed'",distractors:["'submitted' should be 'submits'","'yesterday' should be 'today'","no error"],hint:"Tense consistency — both actions are past, so both verbs should be past tense.",rule:"Tense Consistency"},
+  {q:"Find the error: 'One of the applicants have failed the examination.'",answer:"'have' should be 'has'",distractors:["'applicants' should be 'applicant'","'One' should be 'Ones'","no error"],hint:"The subject is 'ONE' (singular), not 'applicants'. The phrase 'of the applicants' doesn't change it.",rule:"SVA: Subject controls verb, not the phrase"},
+];
+
+// ── VERBAL: SENTENCE STRUCTURE ──
+const vb_structure = [
+  {q:"Which sentence is correctly structured?",answer:"Running late for the meeting, she was delayed by traffic.",distractors:["Running late for the meeting, the traffic was heavy.","Running late for the meeting because traffic.","Running late, the meeting was delayed by her."],hint:"The introductory phrase must describe the SUBJECT that follows. 'She' was running late — not the traffic or the meeting.",rule:"Dangling Modifier"},
+  {q:"Which sentence demonstrates correct coordination?",answer:"The policy was effective; however, it lacked clarity.",distractors:["The policy was effective, however it lacked clarity.","The policy was effective however, it lacked clarity.","The policy was effective however it lacked clarity."],hint:"When 'however' joins two independent clauses, use a SEMICOLON before it and a COMMA after it.",rule:"Punctuation: ; however,"},
+  {q:"Which sentence avoids a fragment?",answer:"Although the manager approved the proposal, funding was still delayed.",distractors:["Although the manager approved the proposal.","While the employees were waiting.","Because the budget was limited."],hint:"A subordinate clause (Although…, While…, Because…) can't stand alone — it needs a main clause to complete it.",rule:"Sentence Fragments"},
+  {q:"Which sentence is free from a run-on error?",answer:"The officer reviewed the case, and he made a decision immediately.",distractors:["The officer reviewed the case he made a decision immediately.","The officer reviewed the case he, made a decision immediately.","The officer reviewed the case made a decision immediately."],hint:"Two independent clauses need a comma + coordinating conjunction (and, but, or…), a semicolon, or a period.",rule:"Run-on Sentences"},
+  {q:"Which sentence is parallel in structure?",answer:"She likes reading, swimming, and biking.",distractors:["She likes reading, to swim, and biking.","She likes to read, swimming, and biking.","She likes reading, swimming, and to bike."],hint:"Items in a series must share the same grammatical form — all gerunds (-ing) or all infinitives (to +verb).",rule:"Parallelism"},
+  {q:"Which sentence correctly uses a subordinating conjunction?",answer:"Because the funds were released late, the project was postponed.",distractors:["Because the funds were released late.","The funds were released late, because.","Because, the funds were released late the project was postponed."],hint:"A subordinate clause must attach to a complete main clause, with a comma when it comes first.",rule:"Subordination"},
+  {q:"Which sentence has NO misplaced modifier?",answer:"Covered in dust, the old files were finally retrieved.",distractors:["Covered in dust, the clerk retrieved the old files.","The clerk retrieved covered in dust the old files.","Retrieved the old files covered the clerk in dust."],hint:"The files were covered in dust, so 'covered in dust' must sit next to 'files'.",rule:"Misplaced Modifier"},
+  {q:"Which sentence uses correct parallel structure with verbs?",answer:"The officer was asked to review, to revise, and to submit the report.",distractors:["The officer was asked to review, revising, and submit the report.","The officer was asked to review, to revise, and submitting the report.","The officer was asked reviewing, to revise, and submit the report."],hint:"Keep all three items in the same form — all infinitives ('to review, to revise, to submit').",rule:"Parallelism – Verb Forms"},
+];
+
+// ── VERBAL: PARAGRAPH ORGANIZATION ──
+const vb_paragraph = [
+  {q:"Arrange: A. One effective way is to diversify his funds into different investments. | B. It is always best to expand money to different investment wheels. | C. A wise investor must not put all his eggs in one basket. | D. He should always consider the risks involved in investing his money.",answer:"CDAB",distractors:["CBAD","CBDA","CDBA"],hint:"C is the general topic sentence (the proverb), D adds the caution, A gives the specific method, B concludes.",rule:"Paragraph Order – General to Specific"},
+  {q:"Arrange: A. It is very vital to have social media presence however personal blogs serve as web domains. | B. Most people including celebrities and businessmen have blogs nowadays. | C. Therefore, building them will help anyone in promoting himself or his business. | D. Apparently blogs are like our offices only they are in the internet.",answer:"BADC",distractors:["BDAC","BACD","BDCA"],hint:"B introduces the topic, A adds contrast, D explains the analogy, and C ('Therefore') concludes.",rule:"Paragraph Order – Transitions"},
+  {q:"Arrange: A. The basic steps in building a website are easy to remember and registering a domain name is the usual priority. | B. Designing a layout will come after that. | C. Finally, adding more content and social media presence are required. | D. Then you need a hosting provider to host your site's content.",answer:"ADBC",distractors:["ABCD","ACBD","ADCB"],hint:"A starts the process, D says 'Then', B says 'after that', C says 'Finally' — follow the sequence words.",rule:"Paragraph Order – Chronological"},
+  {q:"Arrange: A. Speaking in English every day is also proven effective. | B. Another way is watching English movies and TV shows with subtitles. | C. Reading articles in books, newspapers, and magazines is just among the helpful ways. | D. There are many ways to improve and develop English proficiency.",answer:"DCBA",distractors:["DACB","DABC","DCAB"],hint:"D is the topic sentence. Then follow the signal words: C ('just among'), B ('Another way'), A ('also').",rule:"Paragraph Order – Listing Signals"},
+  {q:"Arrange: A. Others don't realize yet what to pursue because they have many dreams. | B. Finding the right course in college is one of the most challenging decisions anyone can make. | C. Some people want to pursue their dreams ever since they were just little. | D. Indeed destiny is a matter of choice.",answer:"BCAD",distractors:["BDAC","BCDA","BADC"],hint:"B is the topic sentence, C and A give the contrasting groups ('Some…Others'), and D ('Indeed') concludes.",rule:"Paragraph Order – Some/Others Contrast"},
+  {q:"Which sentence would most likely be the TOPIC SENTENCE of a paragraph?",answer:"Public service demands both competence and integrity.",distractors:["For instance, he submitted the report on time.","Therefore, the applicant was disqualified.","Moreover, she attended the training last month."],hint:"A topic sentence states the MAIN IDEA. Sentences starting with 'For instance', 'Therefore', or 'Moreover' are supporting or concluding.",rule:"Identifying the Topic Sentence"},
+  {q:"Which transition word signals a CONCLUSION?",answer:"Therefore",distractors:["However","Moreover","Meanwhile"],hint:"'Therefore' signals a result or conclusion. 'However' = contrast, 'Moreover' = addition, 'Meanwhile' = time.",rule:"Transition Words"},
+  {q:"Which transition word signals a CONTRAST?",answer:"However",distractors:["Furthermore","Thus","Similarly"],hint:"'However' introduces an opposing idea. 'Furthermore' adds, 'Thus' concludes, 'Similarly' compares.",rule:"Transition Words"},
+];
+
+// ── VERBAL: READING COMPREHENSION ──
+const vb_reading = [
+  {q:"PASSAGE: Every morning, Maria walks to the park to feed the birds. She enjoys watching them gather around the benches and listening to their cheerful chirping. On weekends, she sometimes brings her little brother along, who likes to chase the squirrels. — QUESTION: Why does Maria's brother come to the park on weekends?",answer:"To chase the squirrels",distractors:["To feed the birds with Maria","To listen to the birds chirping","To have a picnic"],hint:"The passage directly states the brother 'likes to chase the squirrels'. This is a literal detail question.",rule:"Reading – Literal Detail"},
+  {q:"PASSAGE: The Sahara Desert is the largest hot desert in the world. It covers most of North Africa and has very little rainfall each year. Despite the harsh conditions, some plants and animals, like cacti and camels, have adapted to survive there. — QUESTION: Which is the most accurate inference?",answer:"Plants and animals have developed ways to live with minimal water.",distractors:["Only cacti can survive in the Sahara Desert.","The Sahara Desert is located in South America.","Rainfall is abundant in the Sahara Desert."],hint:"'Adapted to survive' + 'very little rainfall' logically implies they can live with minimal water.",rule:"Reading – Inference"},
+  {q:"PASSAGE: Alex enjoys reading mystery novels. He likes trying to solve the case before the detective does. Last week, he finished a book about a missing painting and was very proud of guessing the ending correctly. — QUESTION: What does the passage suggest about Alex's personality?",answer:"He enjoys solving problems and challenges",distractors:["He prefers science fiction over mysteries","He avoids reading about art-related mysteries","He dislikes guessing endings in books"],hint:"Trying to solve cases first and being proud of guessing correctly shows he enjoys mental challenges.",rule:"Reading – Character Inference"},
+  {q:"PASSAGE: The rainforest is home to thousands of species of plants and animals. The thick trees provide shelter and food for monkeys, birds, and insects. Unfortunately, deforestation is destroying many habitats, which threatens the survival of these species. — QUESTION: What is the main threat to rainforest wildlife?",answer:"Deforestation",distractors:["Excess rainfall","Animal hunting","Overpopulation"],hint:"The passage explicitly names deforestation as what destroys habitats and threatens survival.",rule:"Reading – Literal Detail"},
+  {q:"PASSAGE: Liam planted a small garden in his backyard. He grew tomatoes, carrots, and lettuce. Every morning, he watered the plants and removed weeds. After a few weeks, he was able to harvest fresh vegetables for his family. — QUESTION: What can be inferred about Liam's character?",answer:"He is patient and responsible.",distractors:["He dislikes physical activity.","He prefers buying vegetables instead.","He only grows flowers."],hint:"Daily watering and weeding over several weeks shows patience and consistent responsibility.",rule:"Reading – Character Inference"},
+  {q:"When answering reading comprehension, what makes a choice a 'trap' answer?",answer:"It is partially true but not actually supported by the passage",distractors:["It is very long","It uses words not in the passage","It appears as the last option"],hint:"Trap answers sound reasonable and may be true in real life, but the passage itself doesn't support them.",rule:"Reading Strategy – Traps"},
+  {q:"PASSAGE: The office implemented a four-day work week last quarter. Employee absences dropped noticeably, and the quarterly output report showed a slight increase. However, some clients complained about slower response times on Fridays. — QUESTION: Which statement is best supported?",answer:"The policy had both positive and negative effects.",distractors:["The policy was a complete failure.","Clients were entirely satisfied with the change.","Output decreased after the change."],hint:"The passage lists benefits (fewer absences, higher output) AND a drawback (client complaints) — a balanced result.",rule:"Reading – Main Idea"},
+  {q:"What should you do FIRST when tackling a long reading comprehension passage?",answer:"Skim to get the gist, then read carefully for the answer",distractors:["Read every word slowly from the start","Read the last paragraph only","Guess based on the choices alone"],hint:"Skim first for the overall idea, then go back and locate the specific details the question asks about.",rule:"Reading Strategy"},
+];
+
 // ── ANALYTICAL ABILITY QUESTIONS ──
+
+// ── NUMBER ANALOGY (Coach Jeff live session pattern) ──
+const an_numAnalogy = [
+  {q:"24 : 36 :: 13 : ___",answer:"17",distractors:["12","14","16"],hint:"24 and 36 are even; 13 is odd, so the answer must also be odd.",rule:"Even and Odd Numbers based Analogy"},
+  {q:"36 : 25 :: 27 : ___",answer:"30",distractors:["31","33","35"],hint:"36 is even, 25 is odd; 27 is odd, so the answer must be even.",rule:"Even and Odd Numbers based Analogy"},
+  {q:"5 : 8 :: 9 : ___",answer:"6",distractors:["11","13","15"],hint:"5 is odd, 8 is even; 9 is odd, so the answer must be even.",rule:"Even and Odd Numbers based Analogy"},
+  {q:"4 : 24 :: 6 : ___",answer:"36",distractors:["24","30","42"],hint:"Multiply the first number by 6: 4×6=24, so 6×6=36.",rule:"Multiplication and Division of Numbers based Analogy"},
+  {q:"12 : 4 :: 18 : ___",answer:"6",distractors:["3","4","5"],hint:"Divide the first number by 3: 12÷3=4, so 18÷3=6.",rule:"Multiplication and Division of Numbers based Analogy"},
+  {q:"84 : 2 :: 93 : ___",answer:"3",distractors:["4","5","6"],hint:"Subtract the digits and divide by 2: (8−4)÷2=2, so (9−3)÷2=3.",rule:"Multiplication and Division of Numbers based Analogy"},
+  {q:"123 : 6 :: 234 : ___",answer:"9",distractors:["7","8","10"],hint:"Add the digits of the first number: 1+2+3=6, so 2+3+4=9.",rule:"Addition and Subtraction of Numbers based Analogy"},
+  {q:"513 : 7 :: 934 : ___",answer:"10",distractors:["7","8","9"],hint:"Add and subtract the digits alternately: 5−1+3=7, so 9−3+4=10.",rule:"Addition and Subtraction of Numbers based Analogy"},
+  {q:"36 : 15 :: 25 : ___",answer:"9",distractors:["7","8","12"],hint:"Square the first digit and add the second digit: 3²+6=15, so 2²+5=9.",rule:"Square and Cube Roots of Numbers based Analogy"},
+  {q:"48 : 56 :: 52 : ___",answer:"123",distractors:["120","121","122"],hint:"Cube the first digit and subtract the second digit: 4³−8=56, so 5³−2=123.",rule:"Square and Cube Roots of Numbers based Analogy"},
+  {q:"165 : 120 :: 273 : ___",answer:"120",distractors:["130","140","150"],hint:"Add the digits and multiply by 10: (1+6+5)×10=120, so (2+7+3)×10=120.",rule:"Addition and Subtraction of Numbers based Analogy"},
+  {q:"4/5 : 20/25 :: 6/7 : ___",answer:"42/49",distractors:["30/45","30/49","42/35"],hint:"Multiply both numerator and denominator by the same number: 4×5/5×5=20/25, so 6×7/7×7=42/49.",rule:"Multiplication and Division of Numbers based Analogy"},
+  {q:"5/6 : 48/58 :: 3/7 : ___",answer:"28/68",distractors:["18/58","38/68","38/58"],hint:"Apply the same multiply-and-add transformation used to get from the first fraction to the second.",rule:"Multiplication and Division of Numbers based Analogy"},
+  {q:"15676 : 37898 :: 25671 : ___",answer:"47893",distractors:["58893","48765","58764"],hint:"Follow the same digit-by-digit transformation pattern used in the first pair.",rule:"Addition and Subtraction of Numbers based Analogy"},
+  {q:"9 : 81 :: 11 : ___",answer:"121",distractors:["100","110","144"],hint:"Each number is squared: 9²=81, so 11²=121.",rule:"Square and Cube Roots of Numbers based Analogy"},
+];
 
 const an_series = [
   {q:"Find the next number: 2, 4, 8, 16, ___",answer:"32",distractors:["24","30","36"],hint:"Each number is multiplied by 2 (geometric pattern).",rule:"Number Series – ×2 pattern"},
@@ -827,6 +950,20 @@ const an_dataInterp = [
   {q:"Test scores of 5 students: 78, 85, 90, 65, 82. What is the median score?",answer:"82",distractors:["78","85","80"],hint:"Arrange in order: 65,78,82,85,90. The middle value is 82.",rule:"Data Interpretation – Median"},
   {q:"A bar graph shows monthly rainfall (mm): Jun=150, Jul=200, Aug=180, Sep=120. Which month had the highest rainfall?",answer:"July",distractors:["June","August","September"],hint:"Compare all values: 150, 200, 180, 120. The highest is July at 200mm.",rule:"Data Interpretation – Reading a Bar Graph"},
   {q:"Population grew from 40,000 to 44,000 in one year. What was the percentage growth?",answer:"10%",distractors:["8%","12%","4%"],hint:"Growth=4,000. %Growth=(4,000/40,000)×100=10%.",rule:"Data Interpretation – Growth Rate"},
+  {q:"A pie chart on investment sources shows: Japan 17%, USA 14%, China 12%, Hong Kong 10%, Singapore 9%, and Others 38%. Which region has the highest percentage share?",answer:"Others",distractors:["Japan","USA","China"],hint:"Compare all percentages: 38% (Others) is the largest single share.",rule:"Data Interpretation – Pie Chart"},
+  {q:"Using the same investment pie chart (Japan 17%, USA 14%, China 12%, Hong Kong 10%, Singapore 9%, Others 38%), what percentage does Japan represent?",answer:"17%",distractors:["12%","14%","9%"],hint:"Read the percentage directly from the chart.",rule:"Data Interpretation – Pie Chart"},
+  {q:"In the investment pie chart, how does China's share (12%) compare to the USA's share (14%)?",answer:"It's 2% less",distractors:["It's 2% more","It's equal","It's 5% more"],hint:"14% − 12% = 2%. China's share is smaller than the USA's.",rule:"Data Interpretation – Pie Chart"},
+  {q:"If the total investment shown in the pie chart is ₱2,000,000, how much was invested in Japan (17%)?",answer:"₱340,000",distractors:["₱320,000","₱360,000","₱300,000"],hint:"17% × ₱2,000,000 = ₱340,000.",rule:"Data Interpretation – Pie Chart"},
+  {q:"From the same ₱2,000,000 total, how much was invested in Hong Kong (10%) and Singapore (9%) combined?",answer:"₱380,000",distractors:["₱350,000","₱360,000","₱370,000"],hint:"(10%+9%) × ₱2,000,000 = 19% × 2,000,000 = ₱380,000.",rule:"Data Interpretation – Pie Chart"},
+  {q:"A pictograph shows a customer satisfaction survey (1 icon = 100 people): Extremely Satisfied = 5 icons, Satisfied = 8 icons, Somewhat Satisfied = 10 icons, Dissatisfied = 6 icons, Extremely Dissatisfied = 3 icons. How many customers are Extremely Satisfied?",answer:"500",distractors:["5","50","800"],hint:"5 icons × 100 people per icon = 500.",rule:"Data Interpretation – Pictograph"},
+  {q:"Using the same pictograph, which satisfaction level has the highest number of people?",answer:"Somewhat Satisfied",distractors:["Extremely Satisfied","Satisfied","Dissatisfied"],hint:"Somewhat Satisfied has the most icons (10) — 1,000 people.",rule:"Data Interpretation – Pictograph"},
+  {q:"From the same pictograph, what is the total number of people who are either Dissatisfied or Extremely Dissatisfied?",answer:"900",distractors:["9","90","600"],hint:"Dissatisfied (600) + Extremely Dissatisfied (300) = 900.",rule:"Data Interpretation – Pictograph"},
+  {q:"From the same pictograph, how many more people are Somewhat Satisfied compared to Extremely Dissatisfied?",answer:"700",distractors:["7","70","7000"],hint:"Somewhat Satisfied (1,000) − Extremely Dissatisfied (300) = 700.",rule:"Data Interpretation – Pictograph"},
+  {q:"A bar graph shows monthly sales across four product shades. January has the shortest bars overall while the other months are noticeably taller. Which month most likely has the fewest total sales?",answer:"January",distractors:["February","March","April"],hint:"Look for the month where all four bars are shortest overall.",rule:"Data Interpretation – Bar Graph"},
+  {q:"In the same bar graph, April shows the tallest combined bars among all months. Which month has the highest overall sales volume?",answer:"April",distractors:["January","February","March"],hint:"The month with the tallest total bars has the highest overall sales.",rule:"Data Interpretation – Bar Graph"},
+  {q:"A line graph tracks cars manufactured (2020–2035) by China, UK, Japan, and USA. Japan's line stays high until 2030, then drops sharply toward 2035. In which year did Japan see a significant decline?",answer:"2035",distractors:["2020","2025","2030"],hint:"Look for the steepest downward slope on Japan's line, which occurs between 2030 and 2035.",rule:"Data Interpretation – Line Graph"},
+  {q:"In the same line graph, China's line steadily rises from 2020 to 2035 while UK, Japan, and USA decline. Which country shows an increasing trend?",answer:"China",distractors:["UK","Japan","USA"],hint:"Only one line moves consistently upward across all years shown.",rule:"Data Interpretation – Line Graph"},
+  {q:"By 2035 in the same line graph, China's line ends up higher than all the others. Which country will produce the greatest number of cars in 2035?",answer:"China",distractors:["UK","Japan","USA"],hint:"Compare the final (rightmost) points of each line — China's is highest by 2035.",rule:"Data Interpretation – Line Graph"},
 ];
 
 const an_pattern = [
@@ -1327,6 +1464,14 @@ function startQuiz(){
   else if(subject==='gi_intl') deck=shuffle(gi_intl).slice(0,TOTAL);
   else if(subject==='gi_science') deck=shuffle(gi_science).slice(0,TOTAL);
   else if(subject==='gi_mixed') deck=shuffle(gi_mixed).slice(0,TOTAL);
+  else if(subject==='vb_wordmeaning') deck=shuffle(vb_wordmeaning).slice(0,TOTAL);
+  else if(subject==='vb_sentcomp') deck=shuffle(vb_sentcomp).slice(0,TOTAL);
+  else if(subject==='vb_prepadv') deck=shuffle(vb_prepadv).slice(0,TOTAL);
+  else if(subject==='vb_error') deck=shuffle(vb_error).slice(0,TOTAL);
+  else if(subject==='vb_structure') deck=shuffle(vb_structure).slice(0,TOTAL);
+  else if(subject==='vb_paragraph') deck=shuffle(vb_paragraph).slice(0,TOTAL);
+  else if(subject==='vb_reading') deck=shuffle(vb_reading).slice(0,TOTAL);
+  else if(subject==='an_numAnalogy') deck=shuffle(an_numAnalogy).slice(0,TOTAL);
   else if(subject==='an_series') deck=shuffle(an_series).slice(0,TOTAL);
   else if(subject==='an_syllogism') deck=shuffle(an_syllogism).slice(0,TOTAL);
   else if(subject==='an_bloodrel') deck=shuffle(an_bloodrel).slice(0,TOTAL);
@@ -1366,12 +1511,15 @@ function renderVocabQ(){
   renderChoices(shuffle([correct,...distractors]),correct);
 }
 
-const qLabels={vocab:'',analogy:'🔗 Complete the word analogy:',prepplace:'📍 Choose the correct preposition of place:',preptime:'⏰ Choose the correct preposition of time:',sva:'✅ Choose the correct verb form:',antonyms:'🔄 Choose the ANTONYM:',verbtense:'📝 Verb Tenses – choose the correct answer:',grammar:'💬 Grammar – choose the correct answer:',math_divis:'➗ Divisibility Rules:',gi_constitution:'📜 Philippine Constitution:',gi_government:'🏛️ Philippine Government:',gi_laws:'⚖️ Laws & Republic Acts:',gi_environment:'🌿 Environment & Science:',gi_intl:'🌐 International Affairs:',gi_science:'🔬 Science & Technology:',gi_mixed:'🎯 General Information:',an_series:'🔢 Series & Patterns:',an_syllogism:'🧩 Syllogism / Logical Reasoning:',an_bloodrel:'👪 Blood Relations:',an_direction:'🧭 Direction Sense:',an_dataInterp:'📊 Data Interpretation:',an_pattern:'🔷 Pattern Recognition:',math_pemdas:'🔢 Solve (PEMDAS):',math_fractions:'½ Fractions:',math_percent:'% Percentages:',math_ratio:'⚖️ Ratios & Proportions:',math_avg:'📊 Averages:',math_age:'👶 Age Problems:',math_speed:'🚗 Speed, Distance, Time:',math_interest:'💰 Simple Interest:',math_work:'🔧 Work Problems:',math_mixture:'🧪 Mixture Problems:',math_geo:'📐 Geometry:',math_algebra:'🔤 Algebra:',math_seq:'🔢 Number Sequences:'};
+const qLabels={vocab:'',vb_wordmeaning:'1️⃣ Word Meaning — choose the closest in meaning:',vb_sentcomp:'2️⃣ Sentence Completion — choose the correct word:',vb_prepadv:'🎯 Advanced Prepositions — choose the correct pair:',vb_error:'3️⃣ Error Recognition — find the error:',vb_structure:'4️⃣ Sentence Structure — choose the correct sentence:',vb_paragraph:'5️⃣ Paragraph Organization — arrange the sentences:',vb_reading:'6️⃣ Reading Comprehension:',analogy:'🔗 Complete the word analogy:',prepplace:'📍 Choose the correct preposition of place:',preptime:'⏰ Choose the correct preposition of time:',sva:'✅ Choose the correct verb form:',antonyms:'🔄 Choose the ANTONYM:',verbtense:'📝 Verb Tenses – choose the correct answer:',grammar:'💬 Grammar – choose the correct answer:',math_divis:'➗ Divisibility Rules:',gi_constitution:'📜 Philippine Constitution:',gi_government:'🏛️ Philippine Government:',gi_laws:'⚖️ Laws & Republic Acts:',gi_environment:'🌿 Environment & Science:',gi_intl:'🌐 International Affairs:',gi_science:'🔬 Science & Technology:',gi_mixed:'🎯 General Information:',an_numAnalogy:'🔢 Number Analogy — find the pattern:',an_series:'🔢 Series & Patterns:',an_syllogism:'🧩 Syllogism / Logical Reasoning:',an_bloodrel:'👪 Blood Relations:',an_direction:'🧭 Direction Sense:',an_dataInterp:'📊 Data Interpretation:',an_pattern:'🔷 Pattern Recognition:',math_pemdas:'🔢 Solve (PEMDAS):',math_fractions:'½ Fractions:',math_percent:'% Percentages:',math_ratio:'⚖️ Ratios & Proportions:',math_avg:'📊 Averages:',math_age:'👶 Age Problems:',math_speed:'🚗 Speed, Distance, Time:',math_interest:'💰 Simple Interest:',math_work:'🔧 Work Problems:',math_mixture:'🧪 Mixture Problems:',math_geo:'📐 Geometry:',math_algebra:'🔤 Algebra:',math_seq:'🔢 Number Sequences:'};
 
 function renderGenericQ(){
   const item=deck[qi];
   document.getElementById('qTypeLabel').textContent=qLabels[subject]||'Choose the correct answer:';
-  document.getElementById('questionText').innerHTML=item.q.replace('___','<span class="analogy-blank">___</span>');
+  const qt=document.getElementById('questionText');
+  qt.innerHTML=item.q.replace('___','<span class="analogy-blank">___</span>');
+  qt.style.fontSize = item.q.length>420 ? '14px' : item.q.length>200 ? '16px' : '';
+  qt.style.fontFamily = item.q.length>200 ? "'Sora', sans-serif" : '';
   renderChoices(shuffle([item.answer,...item.distractors]),item.answer,item);
 }
 
