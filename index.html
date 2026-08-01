@@ -108,6 +108,22 @@
   .f-kw-item { background: var(--surface2); border-radius: 8px; padding: 8px 10px; border: 0.5px solid var(--border); }
   .f-kw-word { font-size: 12px; color: var(--accent); font-weight: 600; }
   .f-kw-op { font-size: 11px; color: var(--muted); }
+
+  /* Word Bank */
+  .wb-search-wrap { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-bottom: 10px; }
+  .wb-search { width: 100%; background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 14px; font-family: 'Sora', sans-serif; color: var(--text); outline: none; }
+  .wb-search:focus { border-color: rgba(110,231,183,0.4); }
+  .wb-count { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .wb-table-wrap { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .wb-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 11px 14px; border-bottom: 0.5px solid var(--border); }
+  .wb-row:last-child { border-bottom: none; }
+  .wb-row.header { background: var(--surface2); }
+  .wb-row.header .wb-cell { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent2); }
+  .wb-cell { font-size: 12.5px; line-height: 1.4; color: var(--text); word-break: break-word; }
+  .wb-cell.word { font-weight: 600; color: var(--accent); font-family: 'DM Serif Display', serif; font-size: 14px; }
+  .wb-cell.syn { color: #a7f3d0; }
+  .wb-cell.ant { color: #fca5a5; }
+  .wb-empty { text-align: center; padding: 30px 16px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
 <body>
@@ -117,7 +133,12 @@
     <div class="score-badge">Score: <b id="scoreDisplay">0</b>/<span id="totalDisplay">0</span></div>
   </div>
 
-  <div class="cat-label">🇵🇭 General Information</div>
+  <div class="cat-label">📋 Reference</div>
+  <div class="subject-tabs">
+    <button class="subject-tab" data-sub="wordbank">📋 Word Bank (Synonyms &amp; Antonyms)</button>
+  </div>
+
+  <div class="cat-label" style="margin-top:9px;">🇵🇭 General Information</div>
   <div class="subject-tabs">
     <button class="subject-tab active" data-sub="gi_constitution">📜 Constitution</button>
     <button class="subject-tab" data-sub="gi_government">🏛️ Government</button>
@@ -218,6 +239,7 @@
   </div>
 
   <div class="formula-screen" id="formulaScreen"></div>
+  <div class="formula-screen" id="wordBankScreen"></div>
 </div>
 
 <script>
@@ -304,6 +326,210 @@ const vocabWords = [
   ["substantial","of considerable importance or size; real and tangible"]
 ];
 
+// ── WORD BANK: SYNONYMS & ANTONYMS (all reviewer words + new words) ──
+const wordBank = [
+  ["accomplice","partner-in-crime, associate","rival, opponent"],
+  ["adamant","firm, unyielding","flexible, compliant"],
+  ["aloof","distant, reserved","friendly, sociable"],
+  ["ambivalent","uncertain, torn","decisive, certain"],
+  ["amorphous","shapeless, formless","defined, structured"],
+  ["annihilate","destroy, obliterate","create, build"],
+  ["apathy","indifference","enthusiasm, passion"],
+  ["apathetic","indifferent, unconcerned","concerned, enthusiastic"],
+  ["arduous","strenuous, tough","easy, effortless"],
+  ["audacious","bold, daring","timid, cautious"],
+  ["awe","wonder, admiration","disgust, contempt"],
+  ["barren","infertile, bare","fertile, fruitful"],
+  ["bedlam","chaos, pandemonium","order, calm"],
+  ["behemoth","giant, colossus","dwarf, tiny thing"],
+  ["belligerent","hostile, combative","peaceful, friendly"],
+  ["bequeath","leave, pass on","withhold, keep"],
+  ["catharsis","release, purging","suppression"],
+  ["cognizant","aware, informed","unaware, oblivious"],
+  ["colloquial","informal, conversational","formal"],
+  ["contemporaneous","simultaneous, concurrent","unrelated in time"],
+  ["deleterious","harmful, injurious","beneficial"],
+  ["detrimental","damaging, harmful","helpful, advantageous"],
+  ["diabolical","wicked, fiendish","virtuous, saintly"],
+  ["disparaging","belittling, damaging","praising, complimentary"],
+  ["dissipate","scatter, disperse","gather, concentrate"],
+  ["docile","obedient, compliant","rebellious, unruly"],
+  ["dubious","doubtful, questionable","certain, trustworthy"],
+  ["dwindle","shrink, decrease","grow, increase"],
+  ["effervescent","bubbly, lively","dull, lifeless"],
+  ["egotistical","self-centered, conceited","selfless, humble"],
+  ["enigma","mystery, puzzle","certainty, obvious fact"],
+  ["ephemeral","fleeting, short-lived","permanent, enduring"],
+  ["euphemism","mild expression","blunt/direct term"],
+  ["euphoria","elation, bliss","misery, despair"],
+  ["exacerbate","worsen, aggravate","alleviate, improve"],
+  ["exorbitant","excessive, outrageous","reasonable, modest"],
+  ["extemporaneous","improvised, impromptu","rehearsed, prepared"],
+  ["fallacy","misconception, error","fact, truth"],
+  ["fastidious","choosy, particular","undemanding, easygoing"],
+  ["feign","pretend, fake","reveal, be genuine"],
+  ["flabbergasted","astonished, stunned","unsurprised, indifferent"],
+  ["forlorn","hopeless, desolate","hopeful, cheerful"],
+  ["furtive","secretive, sly","open, obvious"],
+  ["gargantuan","gigantic, huge","tiny, minuscule"],
+  ["halcyon","peaceful, calm","turbulent, chaotic"],
+  ["haughty","arrogant, proud","humble, modest"],
+  ["hearsay","rumor, gossip","fact, evidence"],
+  ["hiatus","pause, break","continuation"],
+  ["hoax","trick, deception","truth, fact"],
+  ["hysteria","frenzy, panic","calm, composure"],
+  ["idyllic","serene, picturesque","chaotic, unpleasant"],
+  ["ignominious","disgraceful, shameful","honorable, respectable"],
+  ["impediment","obstruction, hindrance","aid, facilitation"],
+  ["impromptu","unplanned, spontaneous","planned, rehearsed"],
+  ["impudent","rude, insolent","respectful, polite"],
+  ["infamous","notorious","reputable, honored"],
+  ["infinitesimal","microscopic, tiny","enormous, huge"],
+  ["insidious","treacherous, deceptive","trustworthy, honest"],
+  ["irascible","hot-tempered, short-tempered","even-tempered, calm"],
+  ["jeopardize","endanger, risk","protect, secure"],
+  ["juxtapose","place side by side","separate, isolate"],
+  ["kindle","ignite, spark","extinguish, smother"],
+  ["laconic","brief, terse","wordy, verbose"],
+  ["lethargic","sluggish, listless","energetic, lively"],
+  ["loquacious","talkative, chatty","reticent, quiet"],
+  ["malaise","unease, discomfort","wellbeing, comfort"],
+  ["melancholy","sad, gloomy","cheerful, joyful"],
+  ["mirage","illusion","reality"],
+  ["mnemonic","memory aid","forgettable device"],
+  ["monotonous","repetitive, dull","varied, exciting"],
+  ["mundane","ordinary, dull","extraordinary, exciting"],
+  ["myopic","nearsighted, shortsighted","farsighted"],
+  ["myriad","countless, numerous","few, scarce"],
+  ["naive","innocent, unworldly","sophisticated, worldly"],
+  ["noble","honorable, dignified","ignoble, base"],
+  ["nonchalant","casual, unconcerned","anxious, concerned"],
+  ["notion","idea, concept","certainty, fact"],
+  ["oblivious","unaware, unmindful","aware, mindful"],
+  ["odyssey","journey, adventure","settled stay"],
+  ["omnipotent","all-powerful","powerless"],
+  ["omniscient","all-knowing","ignorant, uninformed"],
+  ["opaque","non-transparent, cloudy","transparent, clear"],
+  ["ornithologist","bird scientist","—"],
+  ["patriotism","nationalism, love of country","treason, disloyalty"],
+  ["philanthropist","benefactor, donor","miser, skinflint"],
+  ["piquant","sharp, clever, spicy","bland, dull"],
+  ["plausible","reasonable, believable","implausible, unlikely"],
+  ["poignant","touching, moving","unemotional, dull"],
+  ["pristine","pure, unspoiled","contaminated, spoiled"],
+  ["prudent","wise, cautious","reckless, foolish"],
+  ["queue","line, file","scatter, disperse"],
+  ["rampant","widespread, unchecked","controlled, rare"],
+  ["rapport","bond, connection","hostility, discord"],
+  ["rendezvous","meeting, tryst","parting, separation"],
+  ["sacrilegious","irreverent, blasphemous","reverent, pious"],
+  ["satirical","mocking, ironic","sincere, earnest"],
+  ["scrupulous","careful, meticulous","careless, negligent"],
+  ["solace","comfort, consolation","distress, grief"],
+  ["sporadic","occasional, irregular","constant, regular"],
+  ["squander","waste, misspend","save, conserve"],
+  ["supersede","replace, supplant","retain, keep"],
+  ["surreal","dreamlike, bizarre","realistic, ordinary"],
+  ["tantamount","equivalent","different, unequal"],
+  ["threshold","entrance, starting point","exit, endpoint"],
+  ["tranquility","peace, calm","chaos, turmoil"],
+  ["tremulous","shaky, trembling","steady, firm"],
+  ["tyranny","oppression, despotism","freedom, democracy"],
+  ["ubiquitous","omnipresent, everywhere","rare, scarce"],
+  ["unanimous","united, in agreement","divided, disputed"],
+  ["unfathomable","incomprehensible, immeasurable","understandable, shallow"],
+  ["unscathed","unharmed, unhurt","injured, damaged"],
+  ["upbraided","scolded, reprimanded","praised, commended"],
+  ["urbane","sophisticated, well-mannered","uncouth, boorish"],
+  ["vague","unclear, hazy","clear, precise"],
+  ["vapid","dull, lifeless","lively, vibrant"],
+  ["verbatim","word-for-word, exact","paraphrased, summarized"],
+  ["vivid","lifelike, vibrant","dull, faded"],
+  ["wayward","unruly, rebellious","obedient, compliant"],
+  ["wither","shrivel, fade","flourish, bloom"],
+  ["wrath","fury, rage","calm, serenity"],
+  ["yearning","longing, craving","indifference, satisfaction"],
+  ["yonder","distant, faraway","nearby, close"],
+  ["zealous","passionate, enthusiastic","apathetic, indifferent"],
+  ["zest","enthusiasm, relish","apathy, boredom"],
+  ["sagacious","wise, shrewd","foolish, unwise"],
+  ["incongruous","inconsistent, out of place","fitting, harmonious"],
+  ["veracious","truthful, honest","dishonest, lying"],
+  ["trite","overused, clichéd","original, fresh"],
+  ["obstinate","stubborn, headstrong","compliant, flexible"],
+  ["elocution","speaking skill, delivery","inarticulateness"],
+  ["imperative","essential, urgent","optional, unimportant"],
+  ["adjourn","suspend, postpone","convene, continue"],
+  ["altruistic","selfless, charitable","selfish, self-serving"],
+  ["altruism","selflessness","selfishness"],
+  ["candid","honest, frank","devious, dishonest"],
+  ["devious","dishonest, sly","honest, candid"],
+  ["extolled","praised, lauded","criticized, condemned"],
+  ["afflicted","tormented, distressed","unaffected, comforted"],
+  ["akin","similar, related","different, unrelated"],
+  ["scrutiny","examination, inspection","neglect, disregard"],
+  ["haled","dragged, forced","released, freed"],
+  ["kin","relatives, family","strangers"],
+  ["rubbish","nonsense, trash","sense, treasure"],
+  ["gossip","rumor, chatter","fact, truth"],
+  ["stinginess","frugality, miserliness","generosity"],
+  ["non-verbatim","summarized, paraphrased","verbatim, exact"],
+  ["non-sequitur","illogical statement","logical conclusion"],
+  ["macabre","gruesome, grim","pleasant, cheerful"],
+  ["compliant","obedient, agreeable","defiant, obstinate"],
+  ["rigorous","strict, thorough","lax, careless"],
+  ["conservative","cautious, traditional","liberal, radical"],
+  ["methodical","systematic, organized","chaotic, disorganized"],
+  ["scarce","rare, limited","abundant, plentiful"],
+  ["abundant","plentiful, ample","scarce, rare"],
+  ["lenient","tolerant, permissive","strict, harsh"],
+  ["hesitant","uncertain, reluctant","decisive, confident"],
+  ["avarice","greed","generosity"],
+  ["pragmatic","practical, realistic","idealistic"],
+  ["obsolete","outdated, out-of-use","modern, current"],
+  ["conundrum","puzzle, dilemma","solution, certainty"],
+  ["meticulous","careful, precise","careless, sloppy"],
+  ["ambiguous","unclear, vague","clear, definite"],
+  ["ointment","salve, lotion","irritant"],
+  ["gloom","darkness, despondency","brightness, joy"],
+  ["moist","damp","dry"],
+  ["abandon","desert, forsake","retain, keep"],
+  ["zenith","peak, summit","nadir, lowest point"],
+  ["expound","explain, elaborate","obscure, confuse"],
+  ["awkward","clumsy, ungraceful","graceful, elegant"],
+  ["gift","talent, present","curse, liability"],
+  ["ease","facilitate, comfort","difficulty, hardship"],
+  ["colossal","huge, immense","tiny, minute"],
+  ["feeble","weak, frail","strong, robust"],
+  ["excess","surplus, surfeit","shortage, deficiency"],
+  ["luminous","bright, glowing","dim, dark"],
+  ["jolly","cheerful, merry","gloomy, somber"],
+  ["mischievous","playful, naughty","well-behaved, good"],
+  ["insolent","rude, impudent","polite, respectful"],
+  ["prowess","skill, expertise","ineptitude, incompetence"],
+  ["splendid","magnificent, excellent","ordinary, poor"],
+  ["ominous","threatening, foreboding","reassuring, promising"],
+  ["labyrinth","maze, complex network","straight path"],
+  ["penchant","liking, inclination","aversion, dislike"],
+  ["haphazard","random, disorganized","systematic, orderly"],
+  ["plethoric","excessive, overabundant","scant, insufficient"],
+  ["blurb","teaser, short description","full text"],
+  ["surfeit","excess, overabundance","scarcity, shortage"],
+  ["nadir","lowest point, worst point","zenith, peak"],
+  ["ineptitude","incompetence, clumsiness","prowess, skill"],
+  ["phrase","expression, saying","—"],
+  ["mend","repair, fix","break, damage"],
+  ["proscribe","forbid, ban, prohibit","permit, allow"],
+  ["substantial","considerable, significant","insignificant, trivial"],
+  ["aphorism","proverb, maxim, saying","lengthy explanation"],
+  ["deportment","behavior, conduct","misconduct"],
+  ["enmity","hostility, mutual hatred","friendship, amity"],
+  ["fortitude","endurance, courage","weakness, cowardice"],
+  ["common","usual, ordinary","strange, rare"],
+  ["withdraw","remove, retract","insert, deposit"],
+  ["expect","anticipate, hope for","despair"]
+];
+
 // ── ANALOGY ──
 const analogyQ = [
   {q:"pretty : beautiful :: big : ___",answer:"huge",distractors:["small","short","thin"],hint:"Synonyms – pretty means beautiful, big means...",rule:"Synonyms"},
@@ -331,7 +557,6 @@ const analogyQ = [
   {q:"thermometer : temperature :: scale : ___",answer:"weight",distractors:["height","speed","distance"],hint:"A thermometer measures temperature, a scale measures...",rule:"Measurement"},
   {q:"Tokyo : Japan :: Paris : ___",answer:"France",distractors:["Germany","Italy","Spain"],hint:"Tokyo is in Japan, Paris is in...",rule:"Places"},
   {q:"build : house :: cook : ___",answer:"hot food",distractors:["raw food","ingredients","recipe"],hint:"Building results in a house, cooking results in...",rule:"Effort & Result"},
-  // ── NEW CSE ANALOGY QUESTIONS ──
   {q:"Mend : Repair :: Erase : ___",answer:"Remove",distractors:["Build","Cover","Hide"],hint:"Mend and repair are synonyms. Erase and ___ are synonyms.",rule:"Synonyms"},
   {q:"Whisper : Speak :: Jog : ___",answer:"Run",distractors:["Sprint","Rest","Walk"],hint:"Whisper is a lighter form of speaking. Jog is a lighter form of...",rule:"Degrees of Characteristic"},
   {q:"Teacher : Classroom :: Chef : ___",answer:"Kitchen",distractors:["Market","Menu","Oven"],hint:"A teacher works in a classroom. A chef works in a...",rule:"Person : Place of Work"},
@@ -394,187 +619,48 @@ const prepTimeQ = [
 
 // ── SVA ──
 const svaQ = [
-  // ── RULE 1: AND = Plural ──
   {q:"She and her friends ___ at the fair.",answer:"are",distractors:["is","was","were"],hint:"Two or more subjects joined by 'and' always take a PLURAL verb.",rule:"Rule 1: AND = Plural Verb"},
   {q:"The manager and his secretary ___ already left.",answer:"have",distractors:["has","is","was"],hint:"Two subjects joined by 'and' → plural verb ('have', not 'has').",rule:"Rule 1: AND = Plural Verb"},
   {q:"Rico and his brother ___ planning a vacation.",answer:"are",distractors:["is","was","were"],hint:"Two subjects connected by 'and' require a plural verb.",rule:"Rule 1: AND = Plural Verb"},
-
-  // ── RULE 2: OR/NOR + singular = singular ──
   {q:"The book or the pen ___ in the drawer.",answer:"is",distractors:["are","were","have"],hint:"Two singular nouns joined by 'or' → singular verb.",rule:"Rule 2: OR/NOR + Singular = Singular Verb"},
   {q:"Either the principal or the teacher ___ responsible.",answer:"is",distractors:["are","were","have"],hint:"'Either…or' with two singular subjects → singular verb nearest to verb.",rule:"Rule 2: Either/Or + Singular = Singular Verb"},
   {q:"Neither the dog nor the cat ___ allowed inside.",answer:"is",distractors:["are","were","have"],hint:"'Neither…nor' with two singular subjects → singular verb.",rule:"Rule 2: Neither/Nor + Singular = Singular Verb"},
-
-  // ── RULE 3: OR/NOR – nearer subject decides ──
   {q:"Neither the dogs nor the cat ___ going outside.",answer:"is",distractors:["are","were","have"],hint:"'Neither…nor': verb agrees with the NEARER subject. 'cat' (singular) is closer → 'is'.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
   {q:"Neither the cat nor the dogs ___ going outside.",answer:"are",distractors:["is","was","has"],hint:"'Neither…nor': 'dogs' (plural) is closer to the verb → 'are'.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
   {q:"Either the students or the teacher ___ to blame.",answer:"is",distractors:["are","were","have"],hint:"'Either…or': 'teacher' (singular) is the nearer subject → singular verb.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
   {q:"Either the teacher or the students ___ to blame.",answer:"are",distractors:["is","was","has"],hint:"'Either…or': 'students' (plural) is the nearer subject → plural verb.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
   {q:"The boy or his friends ___ every day.",answer:"run",distractors:["runs","running","to run"],hint:"'Friends' (plural) is nearer to the verb → plural verb.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
   {q:"His friends or the boy ___ every day.",answer:"runs",distractors:["run","running","to run"],hint:"'The boy' (singular) is nearer to the verb → singular verb.",rule:"Rule 3: Nearer Subject Rule (OR/NOR)"},
-
-  // ── RULE 4: EITHER / NEITHER alone (without or/nor) = Singular ──
   {q:"Either ___ correct.",answer:"is",distractors:["are","were","have"],hint:"'Either' used ALONE (without or/nor) is always singular → singular verb.",rule:"Rule 4: Either/Neither alone = Singular"},
   {q:"Neither of the two stores ___ open.",answer:"is",distractors:["are","were","have"],hint:"'Neither of the…' is singular. It refers to 'not one, not the other' → singular verb.",rule:"Rule 4: Either/Neither alone = Singular"},
   {q:"Either store ___ fine with me.",answer:"is",distractors:["are","were","have"],hint:"'Either store' used without 'or/nor' → singular verb.",rule:"Rule 4: Either/Neither alone = Singular"},
   {q:"Neither of the answers ___ correct.",answer:"is",distractors:["are","were","have"],hint:"'Neither of' + noun → singular verb. Think of it as 'not one of them'.",rule:"Rule 4: Either/Neither alone = Singular"},
-
-  // ── RULE 5: Phrase between subject and verb ──
   {q:"One of the boxes ___ open.",answer:"is",distractors:["are","were","have"],hint:"Don't be misled by the phrase 'of the boxes'. The subject is 'one' (singular).",rule:"Rule 5: Subject controls verb, not the phrase"},
   {q:"The team captain, as well as his players, ___ anxious.",answer:"is",distractors:["are","were","have"],hint:"'As well as his players' is a parenthetical phrase. The subject is 'team captain' (singular).",rule:"Rule 5: Subject controls verb, not the phrase"},
   {q:"The woman with all the dogs ___ down my street.",answer:"walks",distractors:["walk","walking","walked"],hint:"The subject is 'the woman' (singular), not 'the dogs'.",rule:"Rule 5: Subject controls verb, not the phrase"},
   {q:"The bouquet of roses ___ beautiful.",answer:"is",distractors:["are","were","have"],hint:"The subject is 'bouquet' (singular), not 'roses'.",rule:"Rule 5: Subject controls verb, not the phrase"},
-
-  // ── RULE 6: Each, Everyone, Nobody, etc. = Singular ──
   {q:"Each of these hot dogs ___ juicy.",answer:"is",distractors:["are","were","have"],hint:"'Each' is always singular → singular verb.",rule:"Rule 6: Each/Everyone/Nobody = Singular"},
   {q:"Everybody ___ Mr. Jones.",answer:"knows",distractors:["know","knowing","have known"],hint:"'Everybody' is always singular → singular verb.",rule:"Rule 6: Each/Everyone/Nobody = Singular"},
   {q:"Nobody ___ how to solve the problem.",answer:"knows",distractors:["know","have known","are knowing"],hint:"'Nobody' is always singular → singular verb.",rule:"Rule 6: Each/Everyone/Nobody = Singular"},
   {q:"Someone ___ left their bag on the chair.",answer:"has",distractors:["have","are","were"],hint:"'Someone' is an indefinite pronoun → always singular.",rule:"Rule 6: Each/Everyone/Nobody = Singular"},
-
-  // ── RULE 7: Civics, Mathematics, News, etc. = Singular ──
   {q:"The news ___ on at six.",answer:"is",distractors:["are","were","have"],hint:"'News', 'mathematics', 'civics', 'dollars (as amount)' → singular verb.",rule:"Rule 7: News/Mathematics = Singular"},
   {q:"Mathematics ___ my favorite subject.",answer:"is",distractors:["are","were","have"],hint:"'Mathematics' ends in -s but is singular in meaning → singular verb.",rule:"Rule 7: News/Mathematics = Singular"},
   {q:"Five dollars ___ a lot of money.",answer:"is",distractors:["are","were","have"],hint:"When referring to an amount of money, use singular verb.",rule:"Rule 7: Amount of money = Singular"},
-
-  // ── RULE 8: Scissors, Trousers = Plural ──
   {q:"These scissors ___ dull.",answer:"are",distractors:["is","was","has"],hint:"Scissors, tweezers, trousers, shears always take plural verbs (two-part objects).",rule:"Rule 8: Scissors/Trousers = Plural"},
   {q:"Those trousers ___ made of fine wool.",answer:"are",distractors:["is","was","has"],hint:"'Trousers' always require a plural verb.",rule:"Rule 8: Scissors/Trousers = Plural"},
-
-  // ── RULE 9: There is / There are ──
   {q:"There ___ many questions on the board.",answer:"are",distractors:["is","was","were"],hint:"In 'there is/are', the verb agrees with what follows. 'Questions' is plural → 'are'.",rule:"Rule 9: There is/are = Agree with what follows"},
   {q:"There ___ a question on the board.",answer:"is",distractors:["are","were","have"],hint:"'A question' is singular → 'there is'.",rule:"Rule 9: There is/are = Agree with what follows"},
-
-  // ── RULE 10: Collective Nouns = Singular ──
   {q:"The team ___ during practice.",answer:"runs",distractors:["run","running","have run"],hint:"Collective nouns (team, committee, family, class, crew) take singular verbs.",rule:"Rule 10: Collective Nouns = Singular"},
   {q:"The committee ___ how to proceed.",answer:"decides",distractors:["decide","decided","are deciding"],hint:"'Committee' is a collective noun → singular verb.",rule:"Rule 10: Collective Nouns = Singular"},
   {q:"The family ___ a long history.",answer:"has",distractors:["have","are","were"],hint:"'Family' is a collective noun → singular verb.",rule:"Rule 10: Collective Nouns = Singular"},
-
-  // ── RULE 11: With/Together With/Including ──
   {q:"The President, accompanied by his wife, ___ traveling to India.",answer:"is",distractors:["are","were","have"],hint:"'Accompanied by his wife' is a phrase, not a second subject. 'The President' is still singular.",rule:"Rule 11: With/Including doesn't change subject"},
   {q:"All of the books, including yours, ___ in that box.",answer:"are",distractors:["is","was","has"],hint:"The subject is 'all of the books' (plural). 'Including yours' doesn't change it.",rule:"Rule 11: With/Including doesn't change subject"},
-
-  // ── RULE 12: Doesn't / Don't ──
   {q:"He ___ like spicy food.",answer:"doesn't",distractors:["don't","aren't","isn't"],hint:"'Doesn't' = does not → for singular subjects (he, she, it).",rule:"Rule 12: Doesn't = Singular | Don't = Plural"},
   {q:"They ___ agree with the decision.",answer:"don't",distractors:["doesn't","isn't","aren't"],hint:"'Don't' = do not → for plural subjects and I/you.",rule:"Rule 12: Doesn't = Singular | Don't = Plural"},
-
-  // ── CSE-STYLE SENTENCE COMPLETION ──
   {q:"The people who listen to that music ___ few.",answer:"are",distractors:["is","was","has"],hint:"The subject is 'the people' (plural). The relative clause doesn't change the subject.",rule:"Subject, not clause, controls verb"},
   {q:"A number of students ___ absent today.",answer:"are",distractors:["is","was","has"],hint:"'A number of' + plural noun → plural verb. ('The number of' would be singular.)",rule:"A number of = Plural | The number of = Singular"},
   {q:"The number of applicants ___ increasing.",answer:"is",distractors:["are","were","have"],hint:"'The number of' (with 'the') → singular verb. Unlike 'a number of' which is plural.",rule:"The number of = Singular"},
 ];
-
-
-// ── MATH QUESTIONS ──
-const mathQ = {
-  math_pemdas:[
-    {q:"Solve: 15 − 2³ + 4 × 3 = ?",answer:"19",distractors:["7","27","23"],hint:"2³=8. 4×3=12. Then 15−8+12=19.",rule:"PEMDAS"},
-    {q:"Solve: (12 + 8) ÷ 4 × 2 − 3 = ?",answer:"7",distractors:["5","9","1"],hint:"(12+8)=20, 20÷4=5, 5×2=10, 10−3=7.",rule:"PEMDAS"},
-    {q:"Solve: 12 + 3 × (8 − 2)² ÷ 4 = ?",answer:"39",distractors:["27","48","33"],hint:"(8−2)=6, 6²=36, 3×36=108, 108÷4=27, 12+27=39.",rule:"PEMDAS"},
-    {q:"Solve: 5 + (3² − 4) × 2 = ?",answer:"15",distractors:["13","17","9"],hint:"3²=9, 9−4=5, 5×2=10, 5+10=15.",rule:"PEMDAS"},
-    {q:"Solve: 2 × (6 + 4)² ÷ 5 = ?",answer:"40",distractors:["32","25","50"],hint:"(6+4)=10, 10²=100, 2×100=200, 200÷5=40.",rule:"PEMDAS"},
-    {q:"Solve: 50 − 2 × (3 + 4)² ÷ 7 = ?",answer:"36",distractors:["42","28","48"],hint:"(3+4)=7, 7²=49, 2×49=98, 98÷7=14, 50−14=36.",rule:"PEMDAS"},
-    {q:"What operation do you perform FIRST? 4 + 3 × 2",answer:"Multiplication (3 × 2)",distractors:["Addition (4 + 3)","Division","Subtraction"],hint:"In PEMDAS, Multiplication comes before Addition.",rule:"PEMDAS order"},
-    {q:"Solve: 8 + 3 × (4² − 6) ÷ 2 = ?",answer:"23",distractors:["19","21","15"],hint:"4²=16, 16−6=10, 3×10=30, 30÷2=15, 8+15=23.",rule:"PEMDAS"},
-  ],
-  math_fractions:[
-    {q:"2/3 + 1/4 = ?",answer:"11/12",distractors:["3/7","5/7","13/12"],hint:"LCM=12. (8+3)/12=11/12.",rule:"Add Fractions – LCM"},
-    {q:"5/6 × 3/10 = ?",answer:"1/4",distractors:["15/60","8/16","2/5"],hint:"(5×3)/(6×10)=15/60=1/4.",rule:"Multiply Fractions"},
-    {q:"7/8 ÷ 2/3 = ?",answer:"21/16",distractors:["14/24","7/12","16/21"],hint:"7/8 × 3/2 = 21/16.",rule:"Divide Fractions – flip and multiply"},
-    {q:"3/4 + 2/5 = ?",answer:"23/20",distractors:["5/9","1 3/20","6/20"],hint:"LCM=20. (15+8)/20=23/20.",rule:"Add Fractions"},
-    {q:"Which is larger: 3/4 or 5/7?",answer:"3/4",distractors:["5/7","They are equal","Cannot determine"],hint:"3/4=0.75, 5/7≈0.714. So 3/4 is larger.",rule:"Comparing Fractions"},
-    {q:"4/5 − 1/3 = ?",answer:"7/15",distractors:["3/2","3/15","5/8"],hint:"LCM=15. 12/15 − 5/15 = 7/15.",rule:"Subtract Fractions"},
-    {q:"What is 2/3 of 60?",answer:"40",distractors:["30","45","20"],hint:"2/3 × 60 = 120/3 = 40.",rule:"Fraction of a number"},
-    {q:"Simplify: 18/24",answer:"3/4",distractors:["9/12","2/3","6/8"],hint:"GCF of 18 and 24 is 6. 18÷6=3, 24÷6=4.",rule:"Simplify Fractions"},
-  ],
-  math_percent:[
-    {q:"What is 30% of 150?",answer:"45",distractors:["30","50","40"],hint:"0.30 × 150 = 45.",rule:"% of a number"},
-    {q:"₱500 decreased by 20% = ?",answer:"₱400",distractors:["₱480","₱420","₱380"],hint:"500 × (1 − 0.20) = 500 × 0.80 = 400.",rule:"Percent decrease"},
-    {q:"If 85 is increased to 102, what is the % increase?",answer:"20%",distractors:["17%","15%","25%"],hint:"(102−85)/85 × 100 = 17/85 × 100 = 20%.",rule:"% Change = (New−Old)/Old × 100"},
-    {q:"What is 35% of 240?",answer:"84",distractors:["72","90","80"],hint:"0.35 × 240 = 84.",rule:"% of a number"},
-    {q:"₱400 increased by 15% = ?",answer:"₱460",distractors:["₱440","₱415","₱480"],hint:"400 × 1.15 = 460.",rule:"Percent increase"},
-    {q:"25 is what percent of 200?",answer:"12.5%",distractors:["25%","8%","20%"],hint:"25/200 × 100 = 12.5%.",rule:"Finding the rate"},
-    {q:"A price dropped from ₱800 to ₱600. % decrease?",answer:"25%",distractors:["20%","33%","15%"],hint:"(800−600)/800 × 100 = 200/800 × 100 = 25%.",rule:"Percent decrease"},
-    {q:"Convert 0.045 to percent.",answer:"4.5%",distractors:["45%","0.45%","0.045%"],hint:"Multiply by 100: 0.045 × 100 = 4.5%.",rule:"Decimal to percent"},
-  ],
-  math_ratio:[
-    {q:"In a 3:5 ratio, if total is 240, find the SMALLER part.",answer:"90",distractors:["80","150","96"],hint:"Total parts=8. Each part=30. Smaller=3×30=90.",rule:"Ratio → Parts"},
-    {q:"If 4:x = 12:15, find x.",answer:"5",distractors:["4","6","3"],hint:"Cross multiply: 4×15=12×x → 60=12x → x=5.",rule:"Proportion – cross multiply"},
-    {q:"Flour:sugar ratio is 5:2. If 10 cups flour, how much sugar?",answer:"4 cups",distractors:["2 cups","5 cups","8 cups"],hint:"5 parts=10 cups, 1 part=2 cups. Sugar=2×2=4 cups.",rule:"Ratio – find unknown"},
-    {q:"In a 4:3 ratio totaling 210, find the LARGER part.",answer:"120",distractors:["90","140","84"],hint:"Total parts=7. Each=30. Larger=4×30=120.",rule:"Ratio → Parts"},
-    {q:"Boys to girls ratio is 3:4. If there are 28 girls, how many boys?",answer:"21",distractors:["24","18","14"],hint:"If 4 parts=28, 1 part=7. Boys=3×7=21.",rule:"Ratio – find unknown"},
-    {q:"Map scale is 1:50000. Two cities are 3 cm apart on the map. How far in km?",answer:"1.5 km",distractors:["150 km","15 km","0.15 km"],hint:"3 × 50000 = 150000 cm = 1.5 km.",rule:"Scale ratio"},
-  ],
-  math_avg:[
-    {q:"Find the average of 8, 12, 15, 20, 25.",answer:"16",distractors:["15","18","14"],hint:"Sum=80. Count=5. 80÷5=16.",rule:"Average = Sum ÷ Count"},
-    {q:"Average of 5 numbers is 18. Four numbers are 15, 20, 16, 22. Find the 5th.",answer:"17",distractors:["15","19","21"],hint:"Total=18×5=90. Sum of known=73. 5th=90−73=17.",rule:"Missing value from average"},
-    {q:"Scores: 85, 92, 78, 88. What 5th score gives average of 86?",answer:"87",distractors:["85","90","83"],hint:"Target sum=86×5=430. Current sum=343. 5th=430−343=87.",rule:"Missing value from average"},
-    {q:"Find average of 18, 24, 30, 36, 42.",answer:"30",distractors:["28","32","26"],hint:"Sum=150. Count=5. 150÷5=30.",rule:"Average = Sum ÷ Count"},
-    {q:"Maria scored 92, 85, 88, 91. What is her average?",answer:"89",distractors:["90","88","87"],hint:"Sum=356. Count=4. 356÷4=89.",rule:"Average = Sum ÷ Count"},
-  ],
-  math_age:[
-    {q:"Father is 3× his son's age. In 10 years, he'll be 2× his son's age. Find the son's current age.",answer:"10",distractors:["15","20","30"],hint:"Let son=x, father=3x. 3x+10=2(x+10) → x=10.",rule:"Age Problems"},
-    {q:"Sum of two sisters' ages is 44. Older is 8 years older. Find the younger sister's age.",answer:"18",distractors:["22","26","16"],hint:"x+(x+8)=44 → 2x=36 → x=18.",rule:"Age Problems – sum equation"},
-    {q:"5 years ago, Ana was twice Ben's age. Ana is now 25. How old is Ben now?",answer:"15",distractors:["10","12","20"],hint:"Ana 5 years ago=20. Ben 5 years ago=10. Ben now=15.",rule:"Age Problems – past age"},
-    {q:"Maria is 4× her daughter's age. In 20 years, she'll be 2× her daughter's age. Find Maria's current age.",answer:"40",distractors:["32","48","36"],hint:"4x+20=2(x+20) → 2x=20 → x=10. Maria=40.",rule:"Age Problems"},
-    {q:"A is 12 years older than B. In 5 years, A will be twice B's age. How old is B now?",answer:"7",distractors:["12","5","10"],hint:"x+12+5=2(x+5) → x+17=2x+10 → x=7.",rule:"Age Problems"},
-  ],
-  math_speed:[
-    {q:"How far in 4 hours at 65 km/h?",answer:"260 km",distractors:["240 km","280 km","300 km"],hint:"D = S × T = 65 × 4 = 260 km.",rule:"D = S × T"},
-    {q:"A train travels 450 km at 90 km/h. How long is the journey?",answer:"5 hours",distractors:["4 hours","6 hours","4.5 hours"],hint:"T = D ÷ S = 450 ÷ 90 = 5 hours.",rule:"T = D ÷ S"},
-    {q:"Travel 180 km in 2.5 hours. What speed is required?",answer:"72 km/h",distractors:["60 km/h","80 km/h","90 km/h"],hint:"S = D ÷ T = 180 ÷ 2.5 = 72 km/h.",rule:"S = D ÷ T"},
-    {q:"A bus travels 315 km in 4.5 hours. Find its speed.",answer:"70 km/h",distractors:["75 km/h","65 km/h","80 km/h"],hint:"S = D ÷ T = 315 ÷ 4.5 = 70 km/h.",rule:"S = D ÷ T"},
-    {q:"Convert 72 km/h to m/s.",answer:"20 m/s",distractors:["25 m/s","18 m/s","72 m/s"],hint:"Divide by 3.6: 72 ÷ 3.6 = 20 m/s.",rule:"km/h → m/s: ÷ 3.6"},
-    {q:"Convert 15 m/s to km/h.",answer:"54 km/h",distractors:["45 km/h","60 km/h","50 km/h"],hint:"Multiply by 3.6: 15 × 3.6 = 54 km/h.",rule:"m/s → km/h: × 3.6"},
-  ],
-  math_interest:[
-    {q:"₱8,000 at 4% for 2 years. Find the INTEREST.",answer:"₱640",distractors:["₱320","₱800","₱480"],hint:"I = P×R×T = 8000×0.04×2 = 640.",rule:"I = P × R × T"},
-    {q:"₱8,000 at 4% for 2 years. Find the TOTAL AMOUNT.",answer:"₱8,640",distractors:["₱8,320","₱8,800","₱9,000"],hint:"Total = P + I = 8000 + 640 = 8640.",rule:"Total = P + I"},
-    {q:"Principal at 5% for 4 years earns ₱1,200 interest. Find principal.",answer:"₱6,000",distractors:["₱5,000","₱7,200","₱4,800"],hint:"P = I/(R×T) = 1200/(0.05×4) = 1200/0.2 = 6000.",rule:"P = I ÷ (R×T)"},
-    {q:"₱12,000 becomes ₱15,000 in 5 years. Find the interest rate.",answer:"5%",distractors:["4%","6%","3%"],hint:"I=3000. R = I/(P×T) = 3000/(12000×5) = 5%.",rule:"R = I ÷ (P×T)"},
-    {q:"₱6,000 at 7% for 3 years. Find total amount.",answer:"₱7,260",distractors:["₱7,000","₱7,560","₱6,840"],hint:"I=6000×0.07×3=1260. Total=6000+1260=7260.",rule:"Total = P + I"},
-    {q:"₱10,000 at 6% for 18 months. Find interest.",answer:"₱900",distractors:["₱600","₱1,200","₱1,800"],hint:"T=1.5 years. I=10000×0.06×1.5=900.",rule:"I = P×R×T (T in years)"},
-  ],
-  math_work:[
-    {q:"Pipe A fills tank in 12 hrs, Pipe B in 18 hrs. Working together?",answer:"7.2 hours",distractors:["6 hours","8 hours","9 hours"],hint:"1/12+1/18=5/36. Time=36/5=7.2 hrs.",rule:"Work: 1/x + 1/y = combined rate"},
-    {q:"Worker A finishes in 6 days, B in 8 days. Working together?",answer:"≈3.43 days",distractors:["4 days","3 days","7 days"],hint:"1/6+1/8=7/24. Time=24/7≈3.43.",rule:"Work: 1/x + 1/y"},
-    {q:"Printer A: 50 pages in 10 min. Printer B: 50 pages in 15 min. Together, how long for 50 pages?",answer:"6 minutes",distractors:["5 minutes","8 minutes","12 minutes"],hint:"Rate A=5/min, Rate B=10/3/min. Combined=25/3/min. Time=50÷(25/3)=6.",rule:"Work: rates add up"},
-  ],
-  math_mixture:[
-    {q:"Mix 8 kg of tea at ₱120/kg with 12 kg at ₱180/kg. Find average price.",answer:"₱156/kg",distractors:["₱150/kg","₱160/kg","₱148/kg"],hint:"Total=(8×120)+(12×180)=3120. Total=20 kg. Avg=3120÷20=156.",rule:"Avg Price = Total Value ÷ Total Amount"},
-    {q:"How much water must be added to 20L of 40% alcohol to make it 25%?",answer:"12 liters",distractors:["8 liters","10 liters","16 liters"],hint:"Alcohol=8L. 8=0.25(20+x) → x=12.",rule:"Mixture – concentration"},
-    {q:"Nuts at ₱300/kg and ₱500/kg in ratio 3:2. Find mixture price per kg.",answer:"₱380/kg",distractors:["₱400/kg","₱360/kg","₱420/kg"],hint:"3×300+2×500=900+1000=1900÷5=380.",rule:"Mixture – weighted average"},
-    {q:"Mix 4L of 20% salt solution with 6L of 30% salt. Find final concentration.",answer:"26%",distractors:["25%","28%","24%"],hint:"Salt=0.8+1.8=2.6L. Total=10L. 2.6/10=26%.",rule:"Mixture – concentration"},
-    {q:"₱150/kg rice mixed with 10kg of ₱200/kg rice to get ₱180/kg. How much ₱150 rice?",answer:"≈6.67 kg",distractors:["5 kg","8 kg","10 kg"],hint:"150x+2000=180(x+10) → 200=30x → x≈6.67.",rule:"Mixture – find unknown"},
-  ],
-  math_geo:[
-    {q:"Area of a rectangle 15m × 8m.",answer:"120 m²",distractors:["100 m²","46 m²","90 m²"],hint:"A = L × W = 15 × 8 = 120.",rule:"Rectangle: A = L × W"},
-    {q:"Circular garden radius 7m. Find area. (π≈3.14)",answer:"153.86 m²",distractors:["43.96 m²","44 m²","154 m²"],hint:"A = πr² = 3.14 × 49 = 153.86.",rule:"Circle: A = πr²"},
-    {q:"Circular garden radius 7m. Find circumference. (π≈3.14)",answer:"43.96 m",distractors:["154 m","21.98 m","87.92 m"],hint:"C = 2πr = 2 × 3.14 × 7 = 43.96.",rule:"Circle: C = 2πr"},
-    {q:"Cylinder: radius 3m, height 10m. Find volume. (π≈3.14)",answer:"282.6 m³",distractors:["271.4 m³","300 m³","94.2 m³"],hint:"V = πr²h = 3.14 × 9 × 10 = 282.6 m³.",rule:"Cylinder: V = πr²h"},
-    {q:"Triangle with base 16 cm and height 12 cm. Find area.",answer:"96 cm²",distractors:["192 cm²","48 cm²","108 cm²"],hint:"A = ½ × b × h = ½ × 16 × 12 = 96.",rule:"Triangle: A = ½bh"},
-    {q:"Find the volume of a cube with side 4 m.",answer:"64 m³",distractors:["16 m³","48 m³","96 m³"],hint:"V = s³ = 4³ = 64 m³.",rule:"Cube: V = s³"},
-    {q:"Perimeter of a rectangle: L=12m, W=7m.",answer:"38 m",distractors:["84 m","19 m","26 m"],hint:"P = 2(L+W) = 2(12+7) = 38.",rule:"Rectangle: P = 2(L+W)"},
-    {q:"Area of a trapezoid: bases 10m and 6m, height 4m.",answer:"32 m²",distractors:["24 m²","40 m²","48 m²"],hint:"A = ½ × (b₁+b₂) × h = ½ × 16 × 4 = 32.",rule:"Trapezoid: A = ½(b₁+b₂)h"},
-  ],
-  math_algebra:[
-    {q:"Solve: 3x + 5 = 20",answer:"x = 5",distractors:["x = 4","x = 6","x = 8"],hint:"3x = 15, x = 5.",rule:"Isolate the variable"},
-    {q:"Expand: (x + 4)(x − 2)",answer:"x² + 2x − 8",distractors:["x² − 2x − 8","x² + 6x − 8","x² + 2x + 8"],hint:"FOIL: x²−2x+4x−8 = x²+2x−8.",rule:"FOIL method"},
-    {q:"Factor: x² − 9",answer:"(x + 3)(x − 3)",distractors:["(x−3)²","(x+9)(x−1)","(x+3)²"],hint:"Difference of squares: a²−b²=(a+b)(a−b).",rule:"Difference of squares"},
-    {q:"Solve for x: 5x − 8 = 27",answer:"x = 7",distractors:["x = 5","x = 6","x = 8"],hint:"5x = 35, x = 7.",rule:"Isolate the variable"},
-    {q:"Expand: (x + 3)²",answer:"x² + 6x + 9",distractors:["x² + 9","x² + 3x + 9","x² − 6x + 9"],hint:"(a+b)² = a² + 2ab + b².",rule:"(a+b)² = a²+2ab+b²"},
-    {q:"Solve: 2(x − 4) = 10",answer:"x = 9",distractors:["x = 7","x = 5","x = 3"],hint:"2x−8=10, 2x=18, x=9.",rule:"Distributive property"},
-    {q:"Factor: x² + 5x + 6",answer:"(x + 2)(x + 3)",distractors:["(x + 1)(x + 6)","(x − 2)(x − 3)","(x + 6)(x − 1)"],hint:"Find two numbers that multiply to 6 and add to 5: 2 and 3.",rule:"Factor trinomials"},
-  ],
-  math_seq:[
-    {q:"Find the 10th term of: 3, 7, 11, 15... (arithmetic, d=4)",answer:"39",distractors:["35","43","37"],hint:"aₙ=a₁+(n−1)d. a₁₀=3+9×4=39.",rule:"Arithmetic: aₙ = a₁+(n−1)d"},
-    {q:"Geometric series 2, 6, 18, 54..., find the 6th term.",answer:"486",distractors:["162","1458","324"],hint:"r=3. a₆=2×3⁵=2×243=486.",rule:"Geometric: aₙ = a₁×r^(n−1)"},
-    {q:"Sum of first 8 terms of: 5, 10, 15, 20... (arithmetic)",answer:"180",distractors:["160","200","140"],hint:"d=5. a₈=5+7×5=40. S=8/2×(5+40)=4×45=180.",rule:"Arithmetic Sum: S=n/2×(a₁+aₙ)"},
-    {q:"Find the 12th term of: 7, 12, 17, 22... (arithmetic)",answer:"62",distractors:["57","67","72"],hint:"d=5. a₁₂=7+11×5=62.",rule:"Arithmetic: aₙ = a₁+(n−1)d"},
-    {q:"Sum of consecutive numbers from 51 to 100.",answer:"3775",distractors:["3550","2550","3700"],hint:"n=50. S=50/2×(51+100)=25×151=3775.",rule:"Arithmetic Sum: S=n/2×(A+B)"},
-    {q:"Sum of three consecutive integers is 63. What is the LARGEST?",answer:"22",distractors:["21","20","23"],hint:"Shortcut: 63÷3=21 (middle). Largest=21+1=22.",rule:"Consecutive integers shortcut"},
-    {q:"What is the common difference in: 4, 9, 14, 19?",answer:"5",distractors:["4","6","9"],hint:"9−4=5. Each term increases by 5.",rule:"Arithmetic – common difference d"},
-    {q:"What type of sequence is 3, 6, 12, 24?",answer:"Geometric (r = 2)",distractors:["Arithmetic (d=3)","Fibonacci","Neither"],hint:"Each term is multiplied by 2.",rule:"Geometric vs Arithmetic"},
-  ],
-};
 
 // ── ANTONYMS QUIZ ──
 const antonymsQ = [
@@ -870,7 +956,6 @@ const vb_reading = [
 
 // ── ANALYTICAL ABILITY QUESTIONS ──
 
-// ── NUMBER ANALOGY (Coach Jeff live session pattern) ──
 const an_numAnalogy = [
   {q:"24 : 36 :: 13 : ___",answer:"17",distractors:["12","14","16"],hint:"24 and 36 are even; 13 is odd, so the answer must also be odd.",rule:"Even and Odd Numbers based Analogy"},
   {q:"36 : 25 :: 27 : ___",answer:"30",distractors:["31","33","35"],hint:"36 is even, 25 is odd; 27 is odd, so the answer must be even.",rule:"Even and Odd Numbers based Analogy"},
@@ -974,6 +1059,119 @@ const an_pattern = [
   {q:"Which shape is the odd one out: Circle, Circle, Square, Circle, Circle?",answer:"Square",distractors:["First Circle","Last Circle","None"],hint:"All shapes are circles except one square — the square doesn't match the group.",rule:"Pattern Recognition – Odd One Out"},
   {q:"A wallpaper pattern repeats every 5 tiles: Red, Blue, Blue, Green, Yellow. What color is tile #23?",answer:"Blue",distractors:["Red","Green","Yellow"],hint:"23 ÷ 5 = 4 remainder 3. The 3rd tile in the pattern (Red,Blue,Blue,Green,Yellow) is Blue.",rule:"Pattern Recognition – Modular Cycle"},
 ];
+
+// ── MATH QUESTIONS ──
+const mathQ = {
+  math_pemdas:[
+    {q:"Solve: 15 − 2³ + 4 × 3 = ?",answer:"19",distractors:["7","27","23"],hint:"2³=8. 4×3=12. Then 15−8+12=19.",rule:"PEMDAS"},
+    {q:"Solve: (12 + 8) ÷ 4 × 2 − 3 = ?",answer:"7",distractors:["5","9","1"],hint:"(12+8)=20, 20÷4=5, 5×2=10, 10−3=7.",rule:"PEMDAS"},
+    {q:"Solve: 12 + 3 × (8 − 2)² ÷ 4 = ?",answer:"39",distractors:["27","48","33"],hint:"(8−2)=6, 6²=36, 3×36=108, 108÷4=27, 12+27=39.",rule:"PEMDAS"},
+    {q:"Solve: 5 + (3² − 4) × 2 = ?",answer:"15",distractors:["13","17","9"],hint:"3²=9, 9−4=5, 5×2=10, 5+10=15.",rule:"PEMDAS"},
+    {q:"Solve: 2 × (6 + 4)² ÷ 5 = ?",answer:"40",distractors:["32","25","50"],hint:"(6+4)=10, 10²=100, 2×100=200, 200÷5=40.",rule:"PEMDAS"},
+    {q:"Solve: 50 − 2 × (3 + 4)² ÷ 7 = ?",answer:"36",distractors:["42","28","48"],hint:"(3+4)=7, 7²=49, 2×49=98, 98÷7=14, 50−14=36.",rule:"PEMDAS"},
+    {q:"What operation do you perform FIRST? 4 + 3 × 2",answer:"Multiplication (3 × 2)",distractors:["Addition (4 + 3)","Division","Subtraction"],hint:"In PEMDAS, Multiplication comes before Addition.",rule:"PEMDAS order"},
+    {q:"Solve: 8 + 3 × (4² − 6) ÷ 2 = ?",answer:"23",distractors:["19","21","15"],hint:"4²=16, 16−6=10, 3×10=30, 30÷2=15, 8+15=23.",rule:"PEMDAS"},
+  ],
+  math_fractions:[
+    {q:"2/3 + 1/4 = ?",answer:"11/12",distractors:["3/7","5/7","13/12"],hint:"LCM=12. (8+3)/12=11/12.",rule:"Add Fractions – LCM"},
+    {q:"5/6 × 3/10 = ?",answer:"1/4",distractors:["15/60","8/16","2/5"],hint:"(5×3)/(6×10)=15/60=1/4.",rule:"Multiply Fractions"},
+    {q:"7/8 ÷ 2/3 = ?",answer:"21/16",distractors:["14/24","7/12","16/21"],hint:"7/8 × 3/2 = 21/16.",rule:"Divide Fractions – flip and multiply"},
+    {q:"3/4 + 2/5 = ?",answer:"23/20",distractors:["5/9","1 3/20","6/20"],hint:"LCM=20. (15+8)/20=23/20.",rule:"Add Fractions"},
+    {q:"Which is larger: 3/4 or 5/7?",answer:"3/4",distractors:["5/7","They are equal","Cannot determine"],hint:"3/4=0.75, 5/7≈0.714. So 3/4 is larger.",rule:"Comparing Fractions"},
+    {q:"4/5 − 1/3 = ?",answer:"7/15",distractors:["3/2","3/15","5/8"],hint:"LCM=15. 12/15 − 5/15 = 7/15.",rule:"Subtract Fractions"},
+    {q:"What is 2/3 of 60?",answer:"40",distractors:["30","45","20"],hint:"2/3 × 60 = 120/3 = 40.",rule:"Fraction of a number"},
+    {q:"Simplify: 18/24",answer:"3/4",distractors:["9/12","2/3","6/8"],hint:"GCF of 18 and 24 is 6. 18÷6=3, 24÷6=4.",rule:"Simplify Fractions"},
+  ],
+  math_percent:[
+    {q:"What is 30% of 150?",answer:"45",distractors:["30","50","40"],hint:"0.30 × 150 = 45.",rule:"% of a number"},
+    {q:"₱500 decreased by 20% = ?",answer:"₱400",distractors:["₱480","₱420","₱380"],hint:"500 × (1 − 0.20) = 500 × 0.80 = 400.",rule:"Percent decrease"},
+    {q:"If 85 is increased to 102, what is the % increase?",answer:"20%",distractors:["17%","15%","25%"],hint:"(102−85)/85 × 100 = 17/85 × 100 = 20%.",rule:"% Change = (New−Old)/Old × 100"},
+    {q:"What is 35% of 240?",answer:"84",distractors:["72","90","80"],hint:"0.35 × 240 = 84.",rule:"% of a number"},
+    {q:"₱400 increased by 15% = ?",answer:"₱460",distractors:["₱440","₱415","₱480"],hint:"400 × 1.15 = 460.",rule:"Percent increase"},
+    {q:"25 is what percent of 200?",answer:"12.5%",distractors:["25%","8%","20%"],hint:"25/200 × 100 = 12.5%.",rule:"Finding the rate"},
+    {q:"A price dropped from ₱800 to ₱600. % decrease?",answer:"25%",distractors:["20%","33%","15%"],hint:"(800−600)/800 × 100 = 200/800 × 100 = 25%.",rule:"Percent decrease"},
+    {q:"Convert 0.045 to percent.",answer:"4.5%",distractors:["45%","0.45%","0.045%"],hint:"Multiply by 100: 0.045 × 100 = 4.5%.",rule:"Decimal to percent"},
+  ],
+  math_ratio:[
+    {q:"In a 3:5 ratio, if total is 240, find the SMALLER part.",answer:"90",distractors:["80","150","96"],hint:"Total parts=8. Each part=30. Smaller=3×30=90.",rule:"Ratio → Parts"},
+    {q:"If 4:x = 12:15, find x.",answer:"5",distractors:["4","6","3"],hint:"Cross multiply: 4×15=12×x → 60=12x → x=5.",rule:"Proportion – cross multiply"},
+    {q:"Flour:sugar ratio is 5:2. If 10 cups flour, how much sugar?",answer:"4 cups",distractors:["2 cups","5 cups","8 cups"],hint:"5 parts=10 cups, 1 part=2 cups. Sugar=2×2=4 cups.",rule:"Ratio – find unknown"},
+    {q:"In a 4:3 ratio totaling 210, find the LARGER part.",answer:"120",distractors:["90","140","84"],hint:"Total parts=7. Each=30. Larger=4×30=120.",rule:"Ratio → Parts"},
+    {q:"Boys to girls ratio is 3:4. If there are 28 girls, how many boys?",answer:"21",distractors:["24","18","14"],hint:"If 4 parts=28, 1 part=7. Boys=3×7=21.",rule:"Ratio – find unknown"},
+    {q:"Map scale is 1:50000. Two cities are 3 cm apart on the map. How far in km?",answer:"1.5 km",distractors:["150 km","15 km","0.15 km"],hint:"3 × 50000 = 150000 cm = 1.5 km.",rule:"Scale ratio"},
+  ],
+  math_avg:[
+    {q:"Find the average of 8, 12, 15, 20, 25.",answer:"16",distractors:["15","18","14"],hint:"Sum=80. Count=5. 80÷5=16.",rule:"Average = Sum ÷ Count"},
+    {q:"Average of 5 numbers is 18. Four numbers are 15, 20, 16, 22. Find the 5th.",answer:"17",distractors:["15","19","21"],hint:"Total=18×5=90. Sum of known=73. 5th=90−73=17.",rule:"Missing value from average"},
+    {q:"Scores: 85, 92, 78, 88. What 5th score gives average of 86?",answer:"87",distractors:["85","90","83"],hint:"Target sum=86×5=430. Current sum=343. 5th=430−343=87.",rule:"Missing value from average"},
+    {q:"Find average of 18, 24, 30, 36, 42.",answer:"30",distractors:["28","32","26"],hint:"Sum=150. Count=5. 150÷5=30.",rule:"Average = Sum ÷ Count"},
+    {q:"Maria scored 92, 85, 88, 91. What is her average?",answer:"89",distractors:["90","88","87"],hint:"Sum=356. Count=4. 356÷4=89.",rule:"Average = Sum ÷ Count"},
+  ],
+  math_age:[
+    {q:"Father is 3× his son's age. In 10 years, he'll be 2× his son's age. Find the son's current age.",answer:"10",distractors:["15","20","30"],hint:"Let son=x, father=3x. 3x+10=2(x+10) → x=10.",rule:"Age Problems"},
+    {q:"Sum of two sisters' ages is 44. Older is 8 years older. Find the younger sister's age.",answer:"18",distractors:["22","26","16"],hint:"x+(x+8)=44 → 2x=36 → x=18.",rule:"Age Problems – sum equation"},
+    {q:"5 years ago, Ana was twice Ben's age. Ana is now 25. How old is Ben now?",answer:"15",distractors:["10","12","20"],hint:"Ana 5 years ago=20. Ben 5 years ago=10. Ben now=15.",rule:"Age Problems – past age"},
+    {q:"Maria is 4× her daughter's age. In 20 years, she'll be 2× her daughter's age. Find Maria's current age.",answer:"40",distractors:["32","48","36"],hint:"4x+20=2(x+20) → 2x=20 → x=10. Maria=40.",rule:"Age Problems"},
+    {q:"A is 12 years older than B. In 5 years, A will be twice B's age. How old is B now?",answer:"7",distractors:["12","5","10"],hint:"x+12+5=2(x+5) → x+17=2x+10 → x=7.",rule:"Age Problems"},
+  ],
+  math_speed:[
+    {q:"How far in 4 hours at 65 km/h?",answer:"260 km",distractors:["240 km","280 km","300 km"],hint:"D = S × T = 65 × 4 = 260 km.",rule:"D = S × T"},
+    {q:"A train travels 450 km at 90 km/h. How long is the journey?",answer:"5 hours",distractors:["4 hours","6 hours","4.5 hours"],hint:"T = D ÷ S = 450 ÷ 90 = 5 hours.",rule:"T = D ÷ S"},
+    {q:"Travel 180 km in 2.5 hours. What speed is required?",answer:"72 km/h",distractors:["60 km/h","80 km/h","90 km/h"],hint:"S = D ÷ T = 180 ÷ 2.5 = 72 km/h.",rule:"S = D ÷ T"},
+    {q:"A bus travels 315 km in 4.5 hours. Find its speed.",answer:"70 km/h",distractors:["75 km/h","65 km/h","80 km/h"],hint:"S = D ÷ T = 315 ÷ 4.5 = 70 km/h.",rule:"S = D ÷ T"},
+    {q:"Convert 72 km/h to m/s.",answer:"20 m/s",distractors:["25 m/s","18 m/s","72 m/s"],hint:"Divide by 3.6: 72 ÷ 3.6 = 20 m/s.",rule:"km/h → m/s: ÷ 3.6"},
+    {q:"Convert 15 m/s to km/h.",answer:"54 km/h",distractors:["45 km/h","60 km/h","50 km/h"],hint:"Multiply by 3.6: 15 × 3.6 = 54 km/h.",rule:"m/s → km/h: × 3.6"},
+  ],
+  math_interest:[
+    {q:"₱8,000 at 4% for 2 years. Find the INTEREST.",answer:"₱640",distractors:["₱320","₱800","₱480"],hint:"I = P×R×T = 8000×0.04×2 = 640.",rule:"I = P × R × T"},
+    {q:"₱8,000 at 4% for 2 years. Find the TOTAL AMOUNT.",answer:"₱8,640",distractors:["₱8,320","₱8,800","₱9,000"],hint:"Total = P + I = 8000 + 640 = 8640.",rule:"Total = P + I"},
+    {q:"Principal at 5% for 4 years earns ₱1,200 interest. Find principal.",answer:"₱6,000",distractors:["₱5,000","₱7,200","₱4,800"],hint:"P = I/(R×T) = 1200/(0.05×4) = 1200/0.2 = 6000.",rule:"P = I ÷ (R×T)"},
+    {q:"₱12,000 becomes ₱15,000 in 5 years. Find the interest rate.",answer:"5%",distractors:["4%","6%","3%"],hint:"I=3000. R = I/(P×T) = 3000/(12000×5) = 5%.",rule:"R = I ÷ (P×T)"},
+    {q:"₱6,000 at 7% for 3 years. Find total amount.",answer:"₱7,260",distractors:["₱7,000","₱7,560","₱6,840"],hint:"I=6000×0.07×3=1260. Total=6000+1260=7260.",rule:"Total = P + I"},
+    {q:"₱10,000 at 6% for 18 months. Find interest.",answer:"₱900",distractors:["₱600","₱1,200","₱1,800"],hint:"T=1.5 years. I=10000×0.06×1.5=900.",rule:"I = P×R×T (T in years)"},
+  ],
+  math_work:[
+    {q:"Pipe A fills tank in 12 hrs, Pipe B in 18 hrs. Working together?",answer:"7.2 hours",distractors:["6 hours","8 hours","9 hours"],hint:"1/12+1/18=5/36. Time=36/5=7.2 hrs.",rule:"Work: 1/x + 1/y = combined rate"},
+    {q:"Worker A finishes in 6 days, B in 8 days. Working together?",answer:"≈3.43 days",distractors:["4 days","3 days","7 days"],hint:"1/6+1/8=7/24. Time=24/7≈3.43.",rule:"Work: 1/x + 1/y"},
+    {q:"Printer A: 50 pages in 10 min. Printer B: 50 pages in 15 min. Together, how long for 50 pages?",answer:"6 minutes",distractors:["5 minutes","8 minutes","12 minutes"],hint:"Rate A=5/min, Rate B=10/3/min. Combined=25/3/min. Time=50÷(25/3)=6.",rule:"Work: rates add up"},
+  ],
+  math_mixture:[
+    {q:"Mix 8 kg of tea at ₱120/kg with 12 kg at ₱180/kg. Find average price.",answer:"₱156/kg",distractors:["₱150/kg","₱160/kg","₱148/kg"],hint:"Total=(8×120)+(12×180)=3120. Total=20 kg. Avg=3120÷20=156.",rule:"Avg Price = Total Value ÷ Total Amount"},
+    {q:"How much water must be added to 20L of 40% alcohol to make it 25%?",answer:"12 liters",distractors:["8 liters","10 liters","16 liters"],hint:"Alcohol=8L. 8=0.25(20+x) → x=12.",rule:"Mixture – concentration"},
+    {q:"Nuts at ₱300/kg and ₱500/kg in ratio 3:2. Find mixture price per kg.",answer:"₱380/kg",distractors:["₱400/kg","₱360/kg","₱420/kg"],hint:"3×300+2×500=900+1000=1900÷5=380.",rule:"Mixture – weighted average"},
+    {q:"Mix 4L of 20% salt solution with 6L of 30% salt. Find final concentration.",answer:"26%",distractors:["25%","28%","24%"],hint:"Salt=0.8+1.8=2.6L. Total=10L. 2.6/10=26%.",rule:"Mixture – concentration"},
+    {q:"₱150/kg rice mixed with 10kg of ₱200/kg rice to get ₱180/kg. How much ₱150 rice?",answer:"≈6.67 kg",distractors:["5 kg","8 kg","10 kg"],hint:"150x+2000=180(x+10) → 200=30x → x≈6.67.",rule:"Mixture – find unknown"},
+  ],
+  math_geo:[
+    {q:"Area of a rectangle 15m × 8m.",answer:"120 m²",distractors:["100 m²","46 m²","90 m²"],hint:"A = L × W = 15 × 8 = 120.",rule:"Rectangle: A = L × W"},
+    {q:"Circular garden radius 7m. Find area. (π≈3.14)",answer:"153.86 m²",distractors:["43.96 m²","44 m²","154 m²"],hint:"A = πr² = 3.14 × 49 = 153.86.",rule:"Circle: A = πr²"},
+    {q:"Circular garden radius 7m. Find circumference. (π≈3.14)",answer:"43.96 m",distractors:["154 m","21.98 m","87.92 m"],hint:"C = 2πr = 2 × 3.14 × 7 = 43.96.",rule:"Circle: C = 2πr"},
+    {q:"Cylinder: radius 3m, height 10m. Find volume. (π≈3.14)",answer:"282.6 m³",distractors:["271.4 m³","300 m³","94.2 m³"],hint:"V = πr²h = 3.14 × 9 × 10 = 282.6 m³.",rule:"Cylinder: V = πr²h"},
+    {q:"Triangle with base 16 cm and height 12 cm. Find area.",answer:"96 cm²",distractors:["192 cm²","48 cm²","108 cm²"],hint:"A = ½ × b × h = ½ × 16 × 12 = 96.",rule:"Triangle: A = ½bh"},
+    {q:"Find the volume of a cube with side 4 m.",answer:"64 m³",distractors:["16 m³","48 m³","96 m³"],hint:"V = s³ = 4³ = 64 m³.",rule:"Cube: V = s³"},
+    {q:"Perimeter of a rectangle: L=12m, W=7m.",answer:"38 m",distractors:["84 m","19 m","26 m"],hint:"P = 2(L+W) = 2(12+7) = 38.",rule:"Rectangle: P = 2(L+W)"},
+    {q:"Area of a trapezoid: bases 10m and 6m, height 4m.",answer:"32 m²",distractors:["24 m²","40 m²","48 m²"],hint:"A = ½ × (b₁+b₂) × h = ½ × 16 × 4 = 32.",rule:"Trapezoid: A = ½(b₁+b₂)h"},
+  ],
+  math_algebra:[
+    {q:"Solve: 3x + 5 = 20",answer:"x = 5",distractors:["x = 4","x = 6","x = 8"],hint:"3x = 15, x = 5.",rule:"Isolate the variable"},
+    {q:"Expand: (x + 4)(x − 2)",answer:"x² + 2x − 8",distractors:["x² − 2x − 8","x² + 6x − 8","x² + 2x + 8"],hint:"FOIL: x²−2x+4x−8 = x²+2x−8.",rule:"FOIL method"},
+    {q:"Factor: x² − 9",answer:"(x + 3)(x − 3)",distractors:["(x−3)²","(x+9)(x−1)","(x+3)²"],hint:"Difference of squares: a²−b²=(a+b)(a−b).",rule:"Difference of squares"},
+    {q:"Solve for x: 5x − 8 = 27",answer:"x = 7",distractors:["x = 5","x = 6","x = 8"],hint:"5x = 35, x = 7.",rule:"Isolate the variable"},
+    {q:"Expand: (x + 3)²",answer:"x² + 6x + 9",distractors:["x² + 9","x² + 3x + 9","x² − 6x + 9"],hint:"(a+b)² = a² + 2ab + b².",rule:"(a+b)² = a²+2ab+b²"},
+    {q:"Solve: 2(x − 4) = 10",answer:"x = 9",distractors:["x = 7","x = 5","x = 3"],hint:"2x−8=10, 2x=18, x=9.",rule:"Distributive property"},
+    {q:"Factor: x² + 5x + 6",answer:"(x + 2)(x + 3)",distractors:["(x + 1)(x + 6)","(x − 2)(x − 3)","(x + 6)(x − 1)"],hint:"Find two numbers that multiply to 6 and add to 5: 2 and 3.",rule:"Factor trinomials"},
+  ],
+  math_seq:[
+    {q:"Find the 10th term of: 3, 7, 11, 15... (arithmetic, d=4)",answer:"39",distractors:["35","43","37"],hint:"aₙ=a₁+(n−1)d. a₁₀=3+9×4=39.",rule:"Arithmetic: aₙ = a₁+(n−1)d"},
+    {q:"Geometric series 2, 6, 18, 54..., find the 6th term.",answer:"486",distractors:["162","1458","324"],hint:"r=3. a₆=2×3⁵=2×243=486.",rule:"Geometric: aₙ = a₁×r^(n−1)"},
+    {q:"Sum of first 8 terms of: 5, 10, 15, 20... (arithmetic)",answer:"180",distractors:["160","200","140"],hint:"d=5. a₈=5+7×5=40. S=8/2×(5+40)=4×45=180.",rule:"Arithmetic Sum: S=n/2×(a₁+aₙ)"},
+    {q:"Find the 12th term of: 7, 12, 17, 22... (arithmetic)",answer:"62",distractors:["57","67","72"],hint:"d=5. a₁₂=7+11×5=62.",rule:"Arithmetic: aₙ = a₁+(n−1)d"},
+    {q:"Sum of consecutive numbers from 51 to 100.",answer:"3775",distractors:["3550","2550","3700"],hint:"n=50. S=50/2×(51+100)=25×151=3775.",rule:"Arithmetic Sum: S=n/2×(A+B)"},
+    {q:"Sum of three consecutive integers is 63. What is the LARGEST?",answer:"22",distractors:["21","20","23"],hint:"Shortcut: 63÷3=21 (middle). Largest=21+1=22.",rule:"Consecutive integers shortcut"},
+    {q:"What is the common difference in: 4, 9, 14, 19?",answer:"5",distractors:["4","6","9"],hint:"9−4=5. Each term increases by 5.",rule:"Arithmetic – common difference d"},
+    {q:"What type of sequence is 3, 6, 12, 24?",answer:"Geometric (r = 2)",distractors:["Arithmetic (d=3)","Fibonacci","Neither"],hint:"Each term is multiplied by 2.",rule:"Geometric vs Arithmetic"},
+  ],
+};
 
 // ── FORMULA REFERENCE DATA ──
 const formulaData = [
@@ -1223,15 +1421,76 @@ document.querySelectorAll('.subject-tab').forEach(btn=>{
 function setSubject(s){
   subject=s;
   document.getElementById('modeRow').style.display=s==='vocab'?'':'none';
-  if(s==='math_formulas'){showFormulaScreen('math');}
-  else if(s==='verbtense'){showFormulaScreen('verbtense');}
-  else{hideFormulaScreen();startQuiz();}
+  if(s==='wordbank'){hideFormulaScreen();showWordBank();}
+  else if(s==='math_formulas'){hideWordBank();showFormulaScreen('math');}
+  else{hideWordBank();hideFormulaScreen();startQuiz();}
 }
 
 function setMode(m){
   mode=m;
   ['def2word','word2def','mixed'].forEach((v,i)=>{document.getElementById('modeBtn'+i).classList.toggle('active',v===m);});
   startQuiz();
+}
+
+// ── WORD BANK TAB ──
+let wbFilter='all';
+function showWordBank(){
+  document.getElementById('progressWrap').style.display='none';
+  document.getElementById('questionCard').style.display='none';
+  document.getElementById('choices').style.display='none';
+  document.getElementById('hintBox').className='hint-box';
+  document.getElementById('feedback').style.display='none';
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('resultScreen').style.display='none';
+  document.getElementById('scoreDisplay').textContent='—';
+  document.getElementById('totalDisplay').textContent='—';
+  const wb=document.getElementById('wordBankScreen');
+  wb.className='formula-screen show';
+  const sorted=[...wordBank].sort((a,b)=>a[0].localeCompare(b[0]));
+  wb.innerHTML = `
+    <div class="wb-search-wrap">
+      <input class="wb-search" id="wbSearch" type="text" placeholder="Search a word, synonym, or antonym…" oninput="renderWordBank()">
+      <div class="wb-count" id="wbCount"></div>
+    </div>
+    <div class="wb-table-wrap">
+      <div class="wb-row header">
+        <div class="wb-cell">Word</div>
+        <div class="wb-cell">Synonym</div>
+        <div class="wb-cell">Antonym</div>
+      </div>
+      <div id="wbBody"></div>
+    </div>`;
+  renderWordBank();
+}
+
+function renderWordBank(){
+  const box=document.getElementById('wbSearch');
+  const q=(box?box.value:'').trim().toLowerCase();
+  const sorted=[...wordBank].sort((a,b)=>a[0].localeCompare(b[0]));
+  const rows=sorted.filter(r=>{
+    if(!q) return true;
+    return r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q) || r[2].toLowerCase().includes(q);
+  });
+  document.getElementById('wbCount').textContent = `${rows.length} of ${wordBank.length} words`;
+  const body=document.getElementById('wbBody');
+  if(rows.length===0){
+    body.innerHTML='<div class="wb-empty">No words match your search.</div>';
+    return;
+  }
+  body.innerHTML = rows.map(r=>`
+    <div class="wb-row">
+      <div class="wb-cell word">${r[0]}</div>
+      <div class="wb-cell syn">${r[1]}</div>
+      <div class="wb-cell ant">${r[2]}</div>
+    </div>`).join('');
+}
+
+function hideWordBank(){
+  document.getElementById('wordBankScreen').className='formula-screen';
+  document.getElementById('progressWrap').style.display='';
+  document.getElementById('questionCard').style.display='';
+  document.getElementById('choices').style.display='';
+  document.getElementById('feedback').style.display='';
 }
 
 // ── FORMULA / REVIEWER SCREEN ──
@@ -1549,7 +1808,6 @@ function pick(btn,chosen,correct,item){
   fb.textContent=ok?'✓ Correct!':`✗ Answer: "${correct}"`;
   fb.className='feedback show '+(ok?'ok':'no');
 
-  // For vocab wrong answers: show brief meaning of the word you picked
   const hb=document.getElementById('hintBox');
   if(!ok && subject==='vocab'){
     const chosenWord=vocabWords.find(w=>w[0]===chosen||w[1]===chosen);
